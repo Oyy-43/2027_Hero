@@ -23,10 +23,15 @@ class Class_Shoot
 
     inline void Set_Shoot_Fire_Torque(const float &__Fire_Torque);
 
+    inline void Set_Shoot_Connect_Flag(const bool &__Connect_Flag);
+
+    inline bool Get_Shoot_Connect_Flag() const;
+
+    inline uint16_t Get_Shoot_Num(float &__Shoot_Num) const;
+
     bool Check_Shoot_Speed_Up_Flag();
 
     bool Check_Shoot_Success_Flag();
-
 
     private:
     //电机示例
@@ -38,7 +43,7 @@ class Class_Shoot
     float Target_Motor_Omega;
     
     //射出弹丸数量
-    float Shoot_Num;
+    uint16_t Shoot_Num;
 
     uint8_t Shoot_Success_Count = 0;
 
@@ -47,6 +52,9 @@ class Class_Shoot
 
     //发射力矩，用于判断是否成功将弹丸发射出去
     float Fire_Torque = 0.0f; 
+
+    //连接标志位，在物理连接成功后再尝试电气连接
+    bool Connect_Flag = false;
 
 };
 /* Exported constants --------------------------------------------------------*/
@@ -62,4 +70,19 @@ inline void Class_Shoot::Set_Target_Motor_Omega(const float &__Target_Motor_Omeg
 inline void Class_Shoot::Set_Shoot_Fire_Torque(const float &__Fire_Torque)
 {
     Fire_Torque = __Fire_Torque;
+}
+
+inline uint16_t Class_Shoot::Get_Shoot_Num(float &__Shoot_Num) const
+{
+    return Shoot_Num;
+}
+
+inline void Class_Shoot::Set_Shoot_Connect_Flag(const bool &__Connect_Flag)
+{
+    Connect_Flag = __Connect_Flag;
+}
+
+inline bool Class_Shoot::Get_Shoot_Connect_Flag() const
+{
+    return Connect_Flag;
 }

@@ -141,15 +141,17 @@ void Task500ms_Callback()
  */
 void Task1ms_Callback()
 {
-    //发射模块控制
-    Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
+    if(Shoot_Control.Get_Shoot_Connect_Flag())
+    {
+        //发射模块控制
+        Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
 
-    //电机pid输出计算
-    Motor_TIM_Calculate_PeriodElapsedCallback();
+        //电机pid输出计算
+        Motor_TIM_Calculate_PeriodElapsedCallback();
 
-    // CAN发送数据
-    TIM_1ms_CAN_PeriodElapsedCallback();
-
+        // CAN发送数据
+        TIM_1ms_CAN_PeriodElapsedCallback();
+    }
     BSP_WS2812.Set_RGB(0, 0, 0);
 
     // 发送实例
@@ -300,8 +302,8 @@ void Wave_Output()
     {
         press_count++;
     }
-     if(press_count%2==1)
-     {
+    if(press_count%2==1)
+    {
         // ALG_Sin_Generate(&Sin_Out, sin_outp, -6.28f, 1000.0f);
         // ALG_Value_Toggle_Periodic(&Sin_Out, 500.0f,-500.0f,2.0f,1000.0f);
         // ALG_Sin_Generate(&Sin_Out, 10.0f, -100.0f, 1000.0f);
@@ -309,7 +311,7 @@ void Wave_Output()
         Shoot_Control.Set_Target_Motor_Omega(200.0f);
         // Motor_LK[0].Set_To_Zero_Nearest_Flag();
 
-     }
+    }
     else
     {
         Sin_Out = 0.0f;

@@ -35,6 +35,7 @@ void Class_Shoot::Shoot_Init(Class_Motor_DJI_C620 __Motor_Instances[3],const flo
     }
     Target_Motor_Omega = 0.0f;
     Speed_Up_Flag = false;
+    Connect_Flag = false;
     Shoot_Num = 0.0f;
     Shoot_Success_Count = 0;
 }
@@ -65,8 +66,8 @@ void Class_Shoot::Shoot_TIM_Calculate_PeriodElapsedCallback()
 bool Class_Shoot::Check_Shoot_Speed_Up_Flag()
 {
     bool Speed_Down = (Motor_Instances[0]->Get_Now_Omega() < -Target_Motor_Omega*Check_Rate);
-    bool Speed_Left = (Motor_Instances[2]->Get_Now_Omega() > Target_Motor_Omega*Check_Rate);
     bool Speed_Right = (Motor_Instances[1]->Get_Now_Omega() < -Target_Motor_Omega*Check_Rate);
+    bool Speed_Left = (Motor_Instances[2]->Get_Now_Omega() > Target_Motor_Omega*Check_Rate);
     if(Speed_Down && Speed_Left && Speed_Right)
     {
         return true;
@@ -82,8 +83,8 @@ bool Class_Shoot::Check_Shoot_Success_Flag()
     if(Speed_Up_Flag == true)
     {
         bool Shoot_Down = (Motor_Instances[0]->Get_Now_Torque() < -Fire_Torque);
-        bool Shoot_Left = (Motor_Instances[2]->Get_Now_Torque() > Fire_Torque);
         bool Shoot_Right = (Motor_Instances[1]->Get_Now_Torque() < -Fire_Torque);
+        bool Shoot_Left = (Motor_Instances[2]->Get_Now_Torque() > Fire_Torque);
         if(Shoot_Down && Shoot_Left && Shoot_Right)
         {
             if(Shoot_Success_Count < 5)
