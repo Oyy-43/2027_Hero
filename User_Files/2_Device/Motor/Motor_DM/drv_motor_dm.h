@@ -7,6 +7,7 @@
 #include "1_Middleware/Algorithm/PID/alg_pid.h"
 #include "1_Middleware/Algorithm/Basic/alg_basic.h"
 #include "1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.h"
+#include "1_Middleware/Algorithm/SMC/alg_smc.h"
 
 
 /* Exported macros -----------------------------------------------------------*/
@@ -63,6 +64,7 @@ enum Enum_Motor_DM_Control_Method
 {
     Motor_DM_Control_Method_NORMAL_MIT = 0,
     Motor_DM_Control_Method_NORMAL_MIT_Position,
+    Motor_DM_Control_Method_NORMAL_MIT_Position_SMC,
     Motor_DM_Control_Method_NORMAL_MIT_Omega,
     Motor_DM_Control_Method_NORMAL_ANGLE_OMEGA,
     Motor_DM_Control_Method_NORMAL_OMEGA,
@@ -199,6 +201,8 @@ public:
     PID_TypeDef PID_Angle;
     // PID角速度环控制
     PID_TypeDef PID_Omega;
+
+    Class_SMC SMC;
 
     // 滤波器
     Class_Filter_Frequency<> Filter_Angle;

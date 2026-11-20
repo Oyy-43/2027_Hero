@@ -11,7 +11,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "Shoot_Control.h"
-
+#include "1_Middleware/Algorithm/PID/alg_pid.h"
 
 /* Private macros ------------------------------------------------------------*/
 
@@ -38,6 +38,10 @@ void Class_Shoot::Shoot_Init(Class_Motor_DJI_C620 __Motor_Instances[3],const flo
     Connect_Flag = false;
     Shoot_Num = 0.0f;
     Shoot_Success_Count = 0;
+                                                                 //0.035,0.025
+    PID_Init(&Motor_Instances[0]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&Motor_Instances[1]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&Motor_Instances[2]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
 }
 
 void Class_Shoot::Shoot_TIM_Calculate_PeriodElapsedCallback()
@@ -52,7 +56,6 @@ void Class_Shoot::Shoot_TIM_Calculate_PeriodElapsedCallback()
     }
     else
     {
-
         Motor_Instances[0]->Set_Target_Omega(-Target_Motor_Omega);
         Slope_Motor_Omega[0].Reset(-Target_Motor_Omega);
         Motor_Instances[1]->Set_Target_Omega(-Target_Motor_Omega);

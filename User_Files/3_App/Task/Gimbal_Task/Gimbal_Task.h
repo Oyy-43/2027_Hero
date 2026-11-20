@@ -36,6 +36,8 @@ void Gimbal_Control_Task();
 
 void Gimbal_Task_Func(void *argument);  
 
+void Motor_TIM_Calculate_PeriodElapsedCallback();
+
 #ifdef __cplusplus
 };
 #endif

@@ -5,7 +5,7 @@
 #include "1_Middleware/Algorithm/Slope/alg_slope.h"
 
 /* Exported macros -----------------------------------------------------------*/
-#define Check_Rate 0.9f
+#define Check_Rate 0.85f
 
 /* Exported types ------------------------------------------------------------*/
 class Class_Shoot
@@ -14,6 +14,8 @@ class Class_Shoot
     // 初始化函数,绑定三个摩擦轮电机,和检测射出的力矩阈值
     void Shoot_Init(Class_Motor_DJI_C620 __Motor_Instances[3],const float &__Fire_Torque,const float &__Increase_Value,const float &__Decrease_Value,
     const Enum_Slope_First &__Slope_First = Slope_First_REAL);
+
+    void Dial_Init (void);
 
     // 定时器回调函数，用于控制
     void Shoot_TIM_Calculate_PeriodElapsedCallback();
@@ -26,6 +28,8 @@ class Class_Shoot
     inline void Set_Shoot_Connect_Flag(const bool &__Connect_Flag);
 
     inline bool Get_Shoot_Connect_Flag() const;
+
+    inline bool Get_Shoot_Speed_Up_Flag() const;
 
     inline uint16_t Get_Shoot_Num(float &__Shoot_Num) const;
 
@@ -85,4 +89,9 @@ inline void Class_Shoot::Set_Shoot_Connect_Flag(const bool &__Connect_Flag)
 inline bool Class_Shoot::Get_Shoot_Connect_Flag() const
 {
     return Connect_Flag;
+}
+
+inline bool Class_Shoot::Get_Shoot_Speed_Up_Flag() const
+{
+    return Speed_Up_Flag;
 }

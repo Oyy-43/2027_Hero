@@ -244,6 +244,7 @@ void Class_Motor_DM_Normal::Init(const FDCAN_HandleTypeDef *hcan, const uint8_t 
     case (Motor_DM_Control_Method_NORMAL_MIT):
     case (Motor_DM_Control_Method_NORMAL_MIT_Omega):
     case (Motor_DM_Control_Method_NORMAL_MIT_Position):
+    case (Motor_DM_Control_Method_NORMAL_MIT_Position_SMC):
     {
         CAN_Tx_ID = __CAN_Tx_ID;
         break;
@@ -409,6 +410,21 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
             }
             Control_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega))+feedforward_torque;
         }
+        else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position_SMC)
+        {
+            const float angle_period = 2.0f * Angle_Max;
+            // 就近转位按一整圈折算, 结果恒落在 ±PI 内, 不会撞上 ±Angle_Max 的反馈回绕
+            if(Nearest_Flag)
+            {
+                const float target_angle = Rx_Data.Now_Angle + Basic_Math_Modulus_Normalization(Target_Angle - Rx_Data.Now_Angle, angle_period);
+
+                Control_Torque = SMC.SMC_Calculate(target_angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f);
+            }
+            else
+            {
+                Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f);
+            }
+        }
         Basic_Math_Constrain(&Control_Torque, -Torque_Max, Torque_Max);
         Output();
     }
@@ -482,6 +498,7 @@ void Class_Motor_DM_Normal::Output()
     case (Motor_DM_Control_Method_NORMAL_MIT):
     case (Motor_DM_Control_Method_NORMAL_MIT_Omega):
     case (Motor_DM_Control_Method_NORMAL_MIT_Position):
+    case (Motor_DM_Control_Method_NORMAL_MIT_Position_SMC):
     {
         Struct_Motor_DM_CAN_Tx_Data_Normal_MIT *tmp_buffer = (Struct_Motor_DM_CAN_Tx_Data_Normal_MIT *) Tx_Data;
 
