@@ -43,14 +43,16 @@ float Class_SMC::SMC_Calculate(float target,float current,float current_dot,floa
     {
         case SMC_Control_Type_Position:
         {
+            float error_delta = Error - Last_Err;
             float target_delta = target - Last_Target;
             if (Angle_Period > 0.0f)
             {
                 Error = Basic_Math_Modulus_Normalization(Error, Angle_Period);
+                error_delta = Basic_Math_Modulus_Normalization(Error - Last_Err, Angle_Period);
                 target_delta = Basic_Math_Modulus_Normalization(target_delta, Angle_Period);
             }
+            Err_Dot = error_delta / d_t;
             Target_Dot = target_delta / d_t;
-            Err_Dot = Target_Dot - current_dot;
             Target_DDot = (Target_Dot - Last_Target_Dot) / d_t;
             S = C * Error + Err_Dot;
 
