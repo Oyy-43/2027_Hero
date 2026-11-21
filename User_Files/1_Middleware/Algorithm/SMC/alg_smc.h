@@ -26,17 +26,24 @@ enum  SMC_Improvement_e
     ERRHandle = 0x80,                 //1000 0000(异常处理)
 };
 
+enum SMC_Control_Type
+{
+    SMC_Control_Type_Position = 0,                 //位置环
+    SMC_Control_Type_Velocity = 1,                 //速度环
+};
 class Class_SMC
 { 
 public:
     //初始化滑膜控制器参数
-    void Init(float C,float Eta,float K,float J,float __Sta,float __Err_Zone,float __Max_Out,BoundaryLayerType __type,SMC_Improvement_e __improvement);  
+    void Init(float C,float Eta,float K,float J,float __Sta,float __Err_Zone,float __Max_Out,
+        SMC_Control_Type __control_type,BoundaryLayerType __type,SMC_Improvement_e __improvement);  
 
     //定时调用计算函数
-    float SMC_Calculate(float target,float current,float current_dot,float d_t);
+    float SMC_Calculate(float target,float current,float current_dot,float d_t,float angle_period = 0.0f);
 
     float SMC_Phi_Calculate(float Current_S);
 private:
+    
     float C = 0.0f;                     //滑膜面上调整参数C
     float Eta = 0.0f;                   //切换面强度
     float K = 0.0f;                     //逼近滑膜面强度,K越大，在相平面上趋近滑膜面的速度越快
@@ -55,6 +62,7 @@ private:
     float Sta = 0.0f;                   //边界层厚度设置
     float S = 0.0f;                     //滑膜面
 
+    SMC_Control_Type Control_Type = SMC_Control_Type_Position;  //控制器类型
     BoundaryLayerType type = Exponential_rate;          //边界层类型
     SMC_Improvement_e improvement = None;            //改进方式
 };

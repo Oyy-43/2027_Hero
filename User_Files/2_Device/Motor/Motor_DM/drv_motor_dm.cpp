@@ -412,18 +412,8 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
         }
         else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position_SMC)
         {
-            const float angle_period = 2.0f * Angle_Max;
-            // 就近转位按一整圈折算, 结果恒落在 ±PI 内, 不会撞上 ±Angle_Max 的反馈回绕
-            if(Nearest_Flag)
-            {
-                const float target_angle = Rx_Data.Now_Angle + Basic_Math_Modulus_Normalization(Target_Angle - Rx_Data.Now_Angle, angle_period);
-
-                Control_Torque = SMC.SMC_Calculate(target_angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f);
-            }
-            else
-            {
-                Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f);
-            }
+            const float angle_period = Nearest_Flag ? 2.0f * Angle_Max : 0.0f;
+            Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f, angle_period);
         }
         Basic_Math_Constrain(&Control_Torque, -Torque_Max, Torque_Max);
         Output();

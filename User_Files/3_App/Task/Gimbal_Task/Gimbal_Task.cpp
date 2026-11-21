@@ -217,7 +217,7 @@ void Task_Init()
     //电机的初始化
     Motor_Init();
 
-    Motor_DM_8009.SMC.Init(0.0f, 0.0f, 0.0f, 0.00019869f, 0.001f, 0.0f,20.0f,Exponential_rate,None);
+    Motor_DM_8009.SMC.Init(45.0f, 14375.0f, 17250.0f, 0.00019869f, 2.5f, 0.0f,5.0f,SMC_Control_Type_Position,Exponential_rate,None);
 
     //电源ADC的初始化
     HAL_ADCEx_Calibration_Start(&hadc1, ADC_CALIB_OFFSET, ADC_SINGLE_ENDED);
@@ -307,17 +307,21 @@ void Wave_Output()
     {
         // ALG_Sin_Generate(&Sin_Out, sin_outp, -6.28f, 1000.0f);
         // ALG_Value_Toggle_Periodic(&Sin_Out, 500.0f,-500.0f,2.0f,1000.0f);
-        // ALG_Sin_Generate(&Sin_Out, 10.0f, -100.0f, 1000.0f);
+        ALG_Sin_Generate(&Sin_Out, 2.0f, -1.0f, 1000.0f);
+        // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,2.0f,1000.0f);
         // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.435f, 1000.0f);
-        Shoot_Control.Set_Target_Motor_Omega(250.0f);
-        // Motor_LK[0].Set_To_Zero_Nearest_Flag();
+        // Shoot_Control.Set_Target_Motor_Omega(250.0f);
+        // Motor_DM_8009.Set_Control_Torque(Sin_Out);
+        Motor_DM_8009.Set_Target_Angle(Sin_Out);
 
     }
     else
     {
         Sin_Out = 0.0f;
+        Motor_DM_8009.Set_Target_Angle(0.0f);
         // Motor_DJI_C620[0].Set_Target_Torque(0.0f);
-        Shoot_Control.Set_Target_Motor_Omega(0.0f);
+        // Motor_DM_8009.Set_Control_Torque(0.0f);
+        // Shoot_Control.Set_Target_Motor_Omega(0.0f);
         // Motor_DM_6220[0].Set_Target_Angle(0.0f);
         // Motor_DM_6220[0].Set_Target_Omega(0.0f);
         // Motor_DM_4340P.Set_Target_Omega(0.0f);
@@ -332,7 +336,7 @@ void Gimbal_Task_Func(void *argument)
     Dial_Control.Dial_Motor_Enable();
     for(;;)
     { 
-        Motor_DM_8009.Set_Target_Angle(test_Target_Angle);
+        // Motor_DM_8009.Set_Target_Angle(test_Target_Angle);
 
         Motor_DM_8009.TIM_Send_PeriodElapsedCallback();
 

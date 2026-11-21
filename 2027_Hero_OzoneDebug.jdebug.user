@@ -1,10 +1,9 @@
 
 
-GraphedExpression="((Motor_DJI_C620[1]).PID_Omega).Target", Color=#e56a6f
-GraphedExpression="((Motor_DJI_C620[1]).PID_Omega).Measure", Color=#35792b
-GraphedExpression="((Motor_DJI_C620[1]).Rx_Data).Now_Torque", Color=#769dda, Show=0
+GraphedExpression="((Motor_DM_8009).Rx_Data).Now_Angle", Color=#e56a6f
+GraphedExpression="(Motor_DM_8009).Target_Angle", Color=#35792b
 OpenDocument="Shoot_Control.cpp", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/User_Files/3_App/Task/Gimbal_Task/Shoot/Shoot_Control.cpp", Line=42
-OpenDocument="Gimbal_Task.cpp", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/User_Files/3_App/Task/Gimbal_Task/Gimbal_Task.cpp", Line=63
+OpenDocument="Gimbal_Task.cpp", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/User_Files/3_App/Task/Gimbal_Task/Gimbal_Task.cpp", Line=48
 OpenDocument="tasks.c", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=2075
 OpenDocument="App_DataTransfer.cpp", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp", Line=52
 OpenDocument="main.c", FilePath="D:/A New RM/2027_HeroProject/Hero_2027/Core/Src/main.c", Line=74
@@ -20,12 +19,12 @@ OpenWindow="Find Results", DockArea=RIGHT, x=0, y=2, w=672, h=183, FilterBarShow
 SmartViewPlugin="", Page="", Toolbar="Hidden", Window="SmartView 1"
 TableHeader="Call Stack", SortCol="Function", SortOrder="ASCENDING", VisibleCols=["Function";"Stack Frame";"Source";"PC";"Return Address";"Stack Used"], ColWidths=[317;190;261;100;121;101]
 TableHeader="Source Files", SortCol="File", SortOrder="ASCENDING", VisibleCols=["File";"Status";"Size";"#Insts";"Path"], ColWidths=[223;100;100;100;1094]
-TableHeader="Data Sampling Table", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time"], ColWidths=[100;100]
-TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes"], ColWidths=[115;100;100;100;100;100;113]
+TableHeader="Data Sampling Table", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";" ((Motor_DM_8009).Rx_Data).Now_Angle";" (Motor_DM_8009).Target_Angle"], ColWidths=[100;100;100;100]
+TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes"], ColWidths=[115;100;124;124;104;124;113]
 TableHeader="Power Sampling", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
 TableHeader="Task List", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Name";"Run Count";"Priority";"Status";"Timeout";"Stack Info";"ID";"Mutex Count";"Notified Value";"Notify State"], ColWidths=[110;110;110;110;110;110;110;110;110;110]
 TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[207;144;329]
-TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh";"Access"], ColWidths=[213;251;111;100;100]
+TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh";"Access"], ColWidths=[213;251;111;100;104]
 TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
 TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[200;100;100;351]
 WatchedExpression="test_count", RefreshRate=5, Window=Watched Data 1
@@ -43,3 +42,5 @@ WatchedExpression="Remote_Data_Transfer", RefreshRate=5, Window=Watched Data 1
 WatchedExpression="Motor_DJI_C620", RefreshRate=5, Window=Watched Data 1
 WatchedExpression="test_count100", Window=Watched Data 1
 WatchedExpression="Shoot_Control", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="Motor_DM_8009", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="test_Target_Angle", RefreshRate=5, Window=Watched Data 1

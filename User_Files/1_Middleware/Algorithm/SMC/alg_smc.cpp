@@ -19,7 +19,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* Private function declarations ---------------------------------------------*/
-void Class_SMC::Init(float C,float Eta,float K,float J,float __Sta,float __Err_Zone,float __Max_Out,BoundaryLayerType __type,SMC_Improvement_e __improvement)
+void Class_SMC::Init(float C,float Eta,float K,float J,float __Sta,float __Err_Zone,float __Max_Out,
+        SMC_Control_Type __control_type,BoundaryLayerType __type,SMC_Improvement_e __improvement)
 {
     this->C = C;
     this->Eta = Eta;
@@ -29,18 +30,42 @@ void Class_SMC::Init(float C,float Eta,float K,float J,float __Sta,float __Err_Z
     this->Err_Zone = __Err_Zone;
     this->Max_Output = __Max_Out;
     this->type = __type;
+    this->Control_Type = __control_type;
     this->improvement = __improvement;
     this->Last_Err = 0.0f;
     this->Last_Target = 0.0f;
 }
 
-float Class_SMC::SMC_Calculate(float target,float current,float current_dot,float d_t)
+float Class_SMC::SMC_Calculate(float target,float current,float current_dot,float d_t,float Angle_Period)
 {
     Error = target - current;
-    Err_Dot = (Error - Last_Err) / d_t;
-    Target_Dot = (target - Last_Target) / d_t;
-    Target_DDot = (Target_Dot - Last_Target_Dot)/ d_t;
-    S = C*Error + Err_Dot;
+    switch (Control_Type)
+    {
+        case SMC_Control_Type_Position:
+        {
+            float target_delta = target - Last_Target;
+            if (Angle_Period > 0.0f)
+            {
+                Error = Basic_Math_Modulus_Normalization(Error, Angle_Period);
+                target_delta = Basic_Math_Modulus_Normalization(target_delta, Angle_Period);
+            }
+            Target_Dot = target_delta / d_t;
+            Err_Dot = Target_Dot - current_dot;
+            Target_DDot = (Target_Dot - Last_Target_Dot) / d_t;
+            S = C * Error + Err_Dot;
+
+            Last_Target = target;
+            Last_Target_Dot = Target_Dot;
+            Last_Err = Error;
+            break;
+        }
+        case SMC_Control_Type_Velocity:
+            S = Error;
+            break;
+        default:
+            Output = 0.0f;
+            return Output;
+    }
 
     if (fabs(Error) < Err_Zone)
     {
@@ -52,21 +77,49 @@ float Class_SMC::SMC_Calculate(float target,float current,float current_dot,floa
         {
             case (Constant_rate):
             {
-                Output = J * (C*Err_Dot + Target_DDot + Eta * SMC_Phi_Calculate(S));
+                switch (Control_Type)
+                {
+                    case SMC_Control_Type_Position:
+                    {
+                        Output = J * (C * Err_Dot + Target_DDot + Eta * SMC_Phi_Calculate(S));
+                        break;
+                    }
+                    case SMC_Control_Type_Velocity:
+                    {
+                        Output = J * (Eta * SMC_Phi_Calculate(S));
+                        break;
+                    }
+                    default:
+                        Output = 0.0f;
+                        break;
+                }
                 break;
             }
             case (Exponential_rate):
             {
-                Output = J * (C*Err_Dot + Target_DDot + Eta * SMC_Phi_Calculate(S) + K * S);
+                switch (Control_Type)
+                {
+                    case SMC_Control_Type_Position:
+                    {
+                        Output = J * (C * Err_Dot + Target_DDot + Eta * SMC_Phi_Calculate(S) + K * S);
+                        break;
+                    }
+                    case SMC_Control_Type_Velocity:
+                    {
+                        Output = J * (Eta * SMC_Phi_Calculate(S) + K * S);
+                        break;
+                    }
+                    default:
+                        Output = 0.0f;
+                        break;
+                }
                 break;
             }
+            default:
+                Output = 0.0f;
+                break;
         }
     }
-
-    //数据更新
-    Last_Target = target;
-    Last_Target_Dot = Target_Dot;
-    Last_Err = Error;
 
     Basic_Math_Constrain(&Output, -Max_Output, Max_Output);
     return Output;
