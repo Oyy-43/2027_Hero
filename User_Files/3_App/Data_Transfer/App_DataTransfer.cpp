@@ -18,11 +18,18 @@
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
+referee_control_status_s Kb_Data;
 Shoot_Decision Shoot_Decision_Transfer;
 Remote_Data Remote_Data_Transfer;
+referee_VTM_data Referee_VTM_data_Transfer; 
 /* Private variables ---------------------------------------------------------*/
 
+
+
 /* Private function declarations ---------------------------------------------*/
+
+
+
 
 /**
  * @brief 初始化遥控器按键
@@ -43,10 +50,10 @@ void Remote_Data::Remote_Key_Init()
     switch(Remote_Key_Right.Now_Press_State)
     {
         case true:
-        Remote_Key_Right.Key_Status = Remote_Key_Status_PRESSED;
+        Remote_Key_Right.Key_Status = Key_Status_PRESSED;
         break;
         case false:
-        Remote_Key_Right.Key_Status = Remote_Key_Status_FREE;
+        Remote_Key_Right.Key_Status = Key_Status_FREE;
         break;
     }
 }
@@ -71,21 +78,21 @@ void Remote_Data::Remote_Key_Scan()
         case true:
             if(Remote_Key_Right.Now_Press_State == true)
             {
-                Remote_Key_Right.Key_Status = Remote_Key_Status_PRESSED;
+                Remote_Key_Right.Key_Status = Key_Status_PRESSED;
             }
             else
             {
-                Remote_Key_Right.Key_Status = Remote_Key_Status_TRIG_PRESSED_FREE;
+                Remote_Key_Right.Key_Status = Key_Status_TRIG_PRESSED_FREE;
             }
         break;
         case false:
             if(Remote_Key_Right.Now_Press_State == true)
             {
-                Remote_Key_Right.Key_Status = Remote_Key_Status_TRIG_FREE_PRESSED;
+                Remote_Key_Right.Key_Status = Key_Status_TRIG_FREE_PRESSED;
             }
             else
             {
-                Remote_Key_Right.Key_Status = Remote_Key_Status_FREE;
+                Remote_Key_Right.Key_Status = Key_Status_FREE;
             }
         break;
     }
@@ -99,7 +106,7 @@ void Remote_Data::Remote_Key_Scan()
  */
 void Shoot_Decision::Fire_Signal_Decide()
 {
-    if(Remote_Data_Transfer.Get_Remote_Key_Status()==Remote_Key_Status_TRIG_PRESSED_FREE)
+    if(Remote_Data_Transfer.Get_Remote_Key_Status()==Key_Status_TRIG_PRESSED_FREE)
     {
         Fire_Signal = true;
     }
@@ -122,8 +129,10 @@ void Shoot_Decision::Fire_Signal_Decide()
 void Robo_Dec_Fuc(void *argument)
 {
     Remote_Data_Transfer.Remote_Key_Init();
+    Referee_VTM_data_Transfer.Init(&huart1,VT12,&Kb_Data);
     for(;;)
     {   
+        Referee_VTM_data_Transfer.VTM_link_Data_update();
         Remote_Data_Transfer.Remote_Key_Scan();
         Shoot_Decision_Transfer.Fire_Signal_Decide();
         osDelay(1);

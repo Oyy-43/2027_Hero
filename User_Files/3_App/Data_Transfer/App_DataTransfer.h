@@ -2,18 +2,22 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-
+#include "3_App/Data_Transfer/Referee/referee.h"
+#include "3_App/Data_Transfer/Referee/referee_key_data.h"
 
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
+
+
 enum Enum_Remote_Key_Status
 {
-    Remote_Key_Status_FREE = 0,
-    Remote_Key_Status_TRIG_FREE_PRESSED,
-    Remote_Key_Status_TRIG_PRESSED_FREE,
-    Remote_Key_Status_PRESSED,    
+    Key_Status_FREE = 0,
+    Key_Status_TRIG_FREE_PRESSED,
+    Key_Status_TRIG_PRESSED_FREE,
+    Key_Status_PRESSED,    
 };
+
 
 struct Struct_Remote_Press_State
 {
@@ -58,6 +62,7 @@ class Remote_Data
 /* Exported variables --------------------------------------------------------*/
 extern Shoot_Decision Shoot_Decision_Transfer;
 extern Remote_Data Remote_Data_Transfer;
+extern referee_control_status_s Kb_Data;
 /* Exported function declarations --------------------------------------------*/
 
 inline bool* Shoot_Decision::Fire_Signal_Init()

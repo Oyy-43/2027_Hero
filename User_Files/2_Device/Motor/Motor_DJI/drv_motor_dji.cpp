@@ -563,6 +563,10 @@ void Class_Motor_DJI_GM6020::PID_Cal()
 
         break;
     }
+    default:
+    {
+        break;
+    }
     }
 }
 
@@ -763,6 +767,10 @@ void Class_Motor_DJI_C610::PID_Cal()
 
         break;
     }
+    default:
+    {
+        break;
+    }
     }
 }
 
@@ -850,21 +858,48 @@ void Class_Motor_DJI_C620::TIM_100ms_Alive_PeriodElapsedCallback()
  */
 void Class_Motor_DJI_C620:: TIM_Calculate_PeriodElapsedCallback()
 {
-    PID_Cal();
     float T_Feedforward = 0.0f;
-    if(Target_Omega >= 0.0f)
+    switch (Motor_DJI_Control_Method)
     {
-        T_Feedforward = fabs(Feedforward_Torque);
-    }
-    else
-    {
-        T_Feedforward = -fabs(Feedforward_Torque);
-    }
-    Out = (Target_Torque + T_Feedforward + Omega_Out_Torque) / CURRENT_TO_TORQUE / Gearbox_Rate * CURRENT_TO_OUT;
-    Basic_Math_Constrain(&Out, -OUT_MAX, OUT_MAX);
 
+        case (Motor_DJI_Control_Method_OMEGA):
+        {
+                PID_Cal();
+                if(Target_Omega >= 0.0f)
+                {
+                    T_Feedforward = fabs(Feedforward_Torque);
+                }
+                else
+                {
+                    T_Feedforward = -fabs(Feedforward_Torque);
+                }
+                Out = (Target_Torque + T_Feedforward + Omega_Out_Torque) / CURRENT_TO_TORQUE / Gearbox_Rate * CURRENT_TO_OUT;
+                Basic_Math_Constrain(&Out, -OUT_MAX, OUT_MAX);
+            break;
+        }
+        case (Motor_DJI_Control_Method_OMEGA_SMC):
+        {
+            if(Target_Omega != 0.0f)
+            {
+                const float smc_torque = SMC.SMC_Calculate(Target_Omega,Rx_Data.Now_Omega,0.0f,0.001f,0.0f);
+                Out = (smc_torque + Feedforward_Torque) / CURRENT_TO_TORQUE/ Gearbox_Rate * CURRENT_TO_OUT;
+                Basic_Math_Constrain(&Out, -OUT_MAX, OUT_MAX);
+            }
+            else
+            {
+                Out = 0.0f;
+            }
+            break;
+        }
+        default:
+        {
+            Out = 0.0f;
+            break;
+        }
+
+    }
     Output();
-
+    
     T_Feedforward = 0.0f;
     Feedforward_Omega = 0.0f;
 }

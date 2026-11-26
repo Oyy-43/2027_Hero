@@ -276,9 +276,9 @@ void Motor_Init()
 
     Motor_DM_8009.CAN_Send_Enter();
 
-    Motor_DJI_C620[0].Init(&hfdcan1,Motor_DJI_ID_0x201,Motor_DJI_Control_Method_OMEGA,1.0f);
-    Motor_DJI_C620[1].Init(&hfdcan1,Motor_DJI_ID_0x202,Motor_DJI_Control_Method_OMEGA,1.0f);
-    Motor_DJI_C620[2].Init(&hfdcan1,Motor_DJI_ID_0x203,Motor_DJI_Control_Method_OMEGA,1.0f);
+    Motor_DJI_C620[0].Init(&hfdcan1,Motor_DJI_ID_0x201,Motor_DJI_Control_Method_OMEGA_SMC,1.0f);
+    Motor_DJI_C620[1].Init(&hfdcan1,Motor_DJI_ID_0x202,Motor_DJI_Control_Method_OMEGA_SMC,1.0f);
+    Motor_DJI_C620[2].Init(&hfdcan1,Motor_DJI_ID_0x203,Motor_DJI_Control_Method_OMEGA_SMC,1.0f);
 }
 
 /**
@@ -306,24 +306,26 @@ void Wave_Output()
     if(press_count%2==1)
     {
         // ALG_Sin_Generate(&Sin_Out, sin_outp, -6.28f, 1000.0f);
-        // ALG_Value_Toggle_Periodic(&Sin_Out, 500.0f,-500.0f,2.0f,1000.0f);
-        ALG_Sin_Generate(&Sin_Out, 2.0f, -1.0f, 1000.0f);
-        // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,2.0f,1000.0f);
+        ALG_Value_Toggle_Periodic(&Sin_Out, 50.0f,-50.0f,2.0f,1000.0f);
+        // ALG_Sin_Generate(&Sin_Out, 2.0f, -100.0f, 1000.0f);
+        // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,0.885f,1000.0f);
         // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.435f, 1000.0f);
         // Shoot_Control.Set_Target_Motor_Omega(250.0f);
+        // Motor_DJI_C620[1].Set_Target_Torque(Sin_Out);
+        Motor_DJI_C620[1].Set_Target_Omega(Sin_Out);
         // Motor_DM_8009.Set_Control_Torque(Sin_Out);
-        Motor_DM_8009.Set_Target_Angle(Sin_Out);
+        // Motor_DM_8009.Set_Target_Angle(Sin_Out);
 
     }
     else
     {
         Sin_Out = 0.0f;
-        Motor_DM_8009.Set_Target_Angle(0.0f);
-        // Motor_DJI_C620[0].Set_Target_Torque(0.0f);
+        // Motor_DM_8009.Set_Target_Angle(0.0f);
+        // Motor_DJI_C620[1].Set_Target_Torque(0.0f);
         // Motor_DM_8009.Set_Control_Torque(0.0f);
         // Shoot_Control.Set_Target_Motor_Omega(0.0f);
         // Motor_DM_6220[0].Set_Target_Angle(0.0f);
-        // Motor_DM_6220[0].Set_Target_Omega(0.0f);
+        Motor_DJI_C620[1].Set_Target_Omega(0.0f);
         // Motor_DM_4340P.Set_Target_Omega(0.0f);
         return;
     }
@@ -347,7 +349,7 @@ void Gimbal_Task_Func(void *argument)
         Dial_Control.Barrel_Heat_Update_100ms();
 
         //发射模块控制
-        Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
+        // Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
 
         //电机pid输出计算
         Motor_TIM_Calculate_PeriodElapsedCallback();

@@ -7,6 +7,7 @@
 #include "1_Middleware/Algorithm/PID/alg_pid.h"
 #include "1_Middleware/Algorithm/Basic/alg_basic.h"
 #include "1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.h"
+#include "1_Middleware/Algorithm/SMC/alg_smc.h"
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
@@ -47,6 +48,7 @@ enum Enum_Motor_DJI_Control_Method
 {
     Motor_DJI_Control_Method_TORQUE = 0,
     Motor_DJI_Control_Method_OMEGA,
+    Motor_DJI_Control_Method_OMEGA_SMC,
     Motor_DJI_Control_Method_ANGLE,
 };
 
@@ -384,6 +386,8 @@ public:
 
     _PID_TypeDef PID_Omega;
 
+    Class_SMC SMC;
+
     Class_Filter_Frequency<> Filter_Angle;
 
     Class_Filter_Frequency<12> Filter_Omega;
@@ -391,7 +395,7 @@ public:
     // 前馈的扭矩, Nm
     float Feedforward_Torque = 0.0f;
 
-    void Init(const FDCAN_HandleTypeDef *hcan, const Enum_Motor_DJI_ID &__CAN_Rx_ID, const Enum_Motor_DJI_Control_Method &__Motor_DJI_Control_Method = Motor_DJI_Control_Method_OMEGA, const float &__Gearbox_Rate = 1.0f,const float &__Feedforward_Torque = 0.0f);
+    void Init(const FDCAN_HandleTypeDef *hcan, const Enum_Motor_DJI_ID &__CAN_Rx_ID, const Enum_Motor_DJI_Control_Method &__Motor_DJI_Control_Method = Motor_DJI_Control_Method_OMEGA,const float &__Gearbox_Rate = 1.0f,const float &__Feedforward_Torque = 0.0f);
 
     inline Enum_Motor_DJI_Status Get_Status() const;
 

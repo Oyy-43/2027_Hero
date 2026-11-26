@@ -39,9 +39,15 @@ void Class_Shoot::Shoot_Init(Class_Motor_DJI_C620 __Motor_Instances[3],const flo
     Shoot_Num = 0.0f;
     Shoot_Success_Count = 0;
                                                                  //0.035,0.025
-    PID_Init(&Motor_Instances[0]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
-    PID_Init(&Motor_Instances[1]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
-    PID_Init(&Motor_Instances[2]->PID_Omega,5.9f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&Motor_Instances[0]->PID_Omega,6.0f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&Motor_Instances[1]->PID_Omega,6.0f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&Motor_Instances[2]->PID_Omega,6.0f,1.45f,0.0f,0.001f,0.175f,0.125f,0.0f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+
+    for(int i = 0; i < 3; i++)
+    {
+        Motor_Instances[i]->SMC.Init(1.0f, 1000.0f, 7000.0f, 0.00008388f, 10.0f, 0.0f, 6.0f,SMC_Control_Type_Velocity, Exponential_rate, None);
+        // Motor_Instances[i]->SMC.Init(1.0f, 1200.0f, 8500.0f, 0.00008388f, 8.0f, 0.0f, 6.0f,SMC_Control_Type_Velocity, Exponential_rate, None);
+    }
 }
 
 void Class_Shoot::Shoot_TIM_Calculate_PeriodElapsedCallback()
