@@ -46,11 +46,11 @@ struct referee_control_status_s
 
     bool mouse_left_key_status;                             //鼠标左键状态
     bool mouse_last_left_key_status;                        //鼠标左键状态
-    Enum_Key_Status mouse_left_key_event;            //鼠标左键
+    Enum_Key_Status mouse_left_key_event;                   //鼠标左键
 
     bool mouse_right_key_status;                            //鼠标右键状态
     bool mouse_last_right_key_status;                       //鼠标右键状态
-    Enum_Key_Status mouse_right_key_event;           //鼠标右键    
+    Enum_Key_Status mouse_right_key_event;                  //鼠标右键    
     /*
     bit 0： W 键                bit 8： R 键
     bit 1： S 键                bit 9： F 键
@@ -63,7 +63,7 @@ struct referee_control_status_s
     */
     bool key_board_status[3][16];                            //16个按键当前状态
     bool key_board_last_status[3][16];                       //16个按键上次状态
-    Enum_Key_Status key_board_event[3][16];           //16个按键触发事件
+    Enum_Key_Status key_board_event[3][16];                  //16个按键触发事件
 
     uint8_t key_count[3][16];                                //按键计数
 

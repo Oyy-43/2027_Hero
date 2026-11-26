@@ -4,27 +4,10 @@
 #include "main.h"
 #include "3_App/Data_Transfer/Referee/referee.h"
 #include "3_App/Data_Transfer/Referee/referee_key_data.h"
-
+#include "3_App/Data_Transfer/EdgeTX_RC/elrs_rc.h"
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
-
-
-enum Enum_Remote_Key_Status
-{
-    Key_Status_FREE = 0,
-    Key_Status_TRIG_FREE_PRESSED,
-    Key_Status_TRIG_PRESSED_FREE,
-    Key_Status_PRESSED,    
-};
-
-
-struct Struct_Remote_Press_State
-{
-    Enum_Remote_Key_Status Key_Status;
-    bool Pre_Press_State;
-    bool Now_Press_State;
-};
 
 class Shoot_Decision 
 {
@@ -45,23 +28,11 @@ class Shoot_Decision
     bool Enable_Signal;                 //使能信号
 };
 
-class Remote_Data
-{
-    public:
-
-    void Remote_Key_Scan();                      //遥控器按键扫描
-
-    void Remote_Key_Init();                      //遥控器按键初始化
-
-    Struct_Remote_Press_State Remote_Key_Right;        //遥控器右侧按键状态
-
-    inline Enum_Remote_Key_Status Get_Remote_Key_Status() const;
-};
 /* Exported constants --------------------------------------------------------*/
 
 /* Exported variables --------------------------------------------------------*/
 extern Shoot_Decision Shoot_Decision_Transfer;
-extern Remote_Data Remote_Data_Transfer;
+extern Remote_Control_Data_S RC_Data_Transfer;
 extern referee_control_status_s Kb_Data;
 /* Exported function declarations --------------------------------------------*/
 
@@ -75,10 +46,6 @@ inline bool* Shoot_Decision::Enable_Signal_Init()
     return &Enable_Signal;
 }
 
-inline Enum_Remote_Key_Status Remote_Data::Get_Remote_Key_Status() const
-{
-    return Remote_Key_Right.Key_Status;
-}
 
 extern "C" void Robo_Dec_Fuc(void *argument);
 

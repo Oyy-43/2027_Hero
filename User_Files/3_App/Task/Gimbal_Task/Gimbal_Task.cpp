@@ -38,6 +38,7 @@
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
+Class_Motor_DJI_C610 Motor_DJI_C610[2];
 Class_Motor_DJI_C620 Motor_DJI_C620[3];
 Class_Motor_DM_Normal Motor_DM_4340P;
 Class_Motor_DM_Normal Motor_DM_8009;

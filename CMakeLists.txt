@@ -102,6 +102,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Gimbal_Task.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Shoot/Shoot_Control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Dial/Dial_Control.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Combination/combine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/EdgeTX_RC/elrs_rc.cpp
 )
 
 # Add include paths 
@@ -142,6 +144,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Chassis_Control/Steer_Chassis
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/Referee
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/EdgeTX_RC
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DJI
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DM
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_LK

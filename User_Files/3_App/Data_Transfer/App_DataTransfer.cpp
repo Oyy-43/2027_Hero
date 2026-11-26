@@ -18,87 +18,16 @@
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
-referee_control_status_s Kb_Data;
-Shoot_Decision Shoot_Decision_Transfer;
-Remote_Data Remote_Data_Transfer;
-referee_VTM_data Referee_VTM_data_Transfer; 
+referee_control_status_s Kb_Data;                       //键盘系统图传链路键盘数据结构体
+Shoot_Decision Shoot_Decision_Transfer;                 //开火信号决策类
+referee_VTM_data Referee_VTM_data_Transfer;             //裁判系统图传链路数据类
+Remote_Control_Data_S RC_Data_Transfer;                 //遥控器数据结构体
+Class_RemoteControl Remote_Control_Transfer;            //遥控器数据类
 /* Private variables ---------------------------------------------------------*/
 
 
 
 /* Private function declarations ---------------------------------------------*/
-
-
-
-
-/**
- * @brief 初始化遥控器按键
- * @param void
- * @return void
- */
-void Remote_Data::Remote_Key_Init()
-{
-    if(rc_channels.ch[9]<=10)
-    {
-        Remote_Key_Right.Pre_Press_State = false;
-    }
-    else
-    {
-        Remote_Key_Right.Pre_Press_State = true;
-    }
-    Remote_Key_Right.Now_Press_State = Remote_Key_Right.Pre_Press_State;
-    switch(Remote_Key_Right.Now_Press_State)
-    {
-        case true:
-        Remote_Key_Right.Key_Status = Key_Status_PRESSED;
-        break;
-        case false:
-        Remote_Key_Right.Key_Status = Key_Status_FREE;
-        break;
-    }
-}
-
-/**
- * @brief 扫描遥控器按键
- * @param void
- * @return void
- */
-void Remote_Data::Remote_Key_Scan()
-{
-    if(rc_channels.ch[9]<=10)
-    {
-        Remote_Key_Right.Now_Press_State = false;
-    }
-    else
-    {
-        Remote_Key_Right.Now_Press_State = true;
-    }
-    switch(Remote_Key_Right.Pre_Press_State)
-    {
-        case true:
-            if(Remote_Key_Right.Now_Press_State == true)
-            {
-                Remote_Key_Right.Key_Status = Key_Status_PRESSED;
-            }
-            else
-            {
-                Remote_Key_Right.Key_Status = Key_Status_TRIG_PRESSED_FREE;
-            }
-        break;
-        case false:
-            if(Remote_Key_Right.Now_Press_State == true)
-            {
-                Remote_Key_Right.Key_Status = Key_Status_TRIG_FREE_PRESSED;
-            }
-            else
-            {
-                Remote_Key_Right.Key_Status = Key_Status_FREE;
-            }
-        break;
-    }
-    Remote_Key_Right.Pre_Press_State = Remote_Key_Right.Now_Press_State;
-}
-
 /**
  * @brief 开火信号决策函数
  * @param void
@@ -106,11 +35,11 @@ void Remote_Data::Remote_Key_Scan()
  */
 void Shoot_Decision::Fire_Signal_Decide()
 {
-    if(Remote_Data_Transfer.Get_Remote_Key_Status()==Key_Status_TRIG_PRESSED_FREE)
+    if(RC_Data_Transfer.Right_Botton_Press_Status == Press_status_Click)
     {
         Fire_Signal = true;
     }
-    if(rc_channels.ch[8] > 800)
+    if(RC_Data_Transfer.Left_Botton_Event == PRESSED)
     {
         Enable_Signal = true;
     }
@@ -128,12 +57,12 @@ void Shoot_Decision::Fire_Signal_Decide()
  */
 void Robo_Dec_Fuc(void *argument)
 {
-    Remote_Data_Transfer.Remote_Key_Init();
+    Remote_Control_Transfer.Remote_Control_Data_Init(&RC_Data_Transfer);
     Referee_VTM_data_Transfer.Init(&huart1,VT12,&Kb_Data);
     for(;;)
     {   
         Referee_VTM_data_Transfer.VTM_link_Data_update();
-        Remote_Data_Transfer.Remote_Key_Scan();
+        Remote_Control_Transfer.Remote_Control_Data_Update();
         Shoot_Decision_Transfer.Fire_Signal_Decide();
         osDelay(1);
     }
