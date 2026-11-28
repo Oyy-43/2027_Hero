@@ -45,7 +45,7 @@ void Class_Shoot::Shoot_Init(Class_Motor_DJI_C620 __Motor_Instances[3],const flo
 
     for(int i = 0; i < 3; i++)
     {
-        Motor_Instances[i]->SMC.Init(1.0f, 1000.0f, 7000.0f, 0.00008388f, 10.0f, 0.0f, 6.0f,SMC_Control_Type_Velocity, Exponential_rate, None);
+        Motor_Instances[i]->SMC.Init(1.0f, 1000.0f, 7000.0f, 0.00008388f, 6.0f, 0.0f, 6.0f,SMC_Control_Type_Velocity, Exponential_rate, None);
         // Motor_Instances[i]->SMC.Init(1.0f, 1200.0f, 8500.0f, 0.00008388f, 8.0f, 0.0f, 6.0f,SMC_Control_Type_Velocity, Exponential_rate, None);
     }
 }

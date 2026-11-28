@@ -95,6 +95,12 @@ void CAN1_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 
             break;
         }
+        case (0x21):
+        {
+            Motor_DM_4340P.CAN_RxCpltCallback();
+
+            break;
+        }
         default:
         {
             break;
@@ -154,10 +160,15 @@ void Task500ms_Callback()
  */
 void Task1ms_Callback()
 {
-    // if(Shoot_Control.Get_Shoot_Connect_Flag())
-    // {
+    if(RC_Data_Transfer.Left_Botton_Event == PRESSED)
+    {
+        Shoot_Control.Set_Target_Motor_Omega(150.0f);
+    }
+    else
+    {
+        Shoot_Control.Set_Target_Motor_Omega(0.0f);
+    }
 
-    // }
     BSP_WS2812.Set_RGB(0, 0, 0);
 
     // 发送实例
@@ -195,7 +206,7 @@ void Task1ms_Callback()
     // 喂狗
     TIM_1ms_IWDG_PeriodElapsedCallback();
 
-    Wave_Output();
+    // Wave_Output();
 }
 
 /**
@@ -307,13 +318,14 @@ void Wave_Output()
     if(press_count%2==1)
     {
         // ALG_Sin_Generate(&Sin_Out, sin_outp, -6.28f, 1000.0f);
-        ALG_Value_Toggle_Periodic(&Sin_Out, 50.0f,-50.0f,2.0f,1000.0f);
+        // ALG_Value_Toggle_Periodic(&Sin_Out, 50.0f,-50.0f,2.0f,1000.0f);
         // ALG_Sin_Generate(&Sin_Out, 2.0f, -100.0f, 1000.0f);
-        // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,0.885f,1000.0f);
+        ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,1.35f,1000.0f);
         // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.435f, 1000.0f);
         // Shoot_Control.Set_Target_Motor_Omega(250.0f);
         // Motor_DJI_C620[1].Set_Target_Torque(Sin_Out);
-        Motor_DJI_C620[1].Set_Target_Omega(Sin_Out);
+        // Motor_DJI_C620[1].Set_Target_Omega(Sin_Out);
+        Motor_DM_4340P.Set_Control_Torque(Sin_Out);
         // Motor_DM_8009.Set_Control_Torque(Sin_Out);
         // Motor_DM_8009.Set_Target_Angle(Sin_Out);
 
@@ -326,7 +338,8 @@ void Wave_Output()
         // Motor_DM_8009.Set_Control_Torque(0.0f);
         // Shoot_Control.Set_Target_Motor_Omega(0.0f);
         // Motor_DM_6220[0].Set_Target_Angle(0.0f);
-        Motor_DJI_C620[1].Set_Target_Omega(0.0f);
+        Motor_DM_4340P.Set_Control_Torque(0.0f);
+        // Motor_DJI_C620[1].Set_Target_Omega(0.0f);
         // Motor_DM_4340P.Set_Target_Omega(0.0f);
         return;
     }
@@ -349,8 +362,10 @@ void Gimbal_Task_Func(void *argument)
 
         Dial_Control.Barrel_Heat_Update_100ms();
 
+        // Motor_DM_4340P.TIM_Send_PeriodElapsedCallback();
+
         //发射模块控制
-        // Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
+        Shoot_Control.Shoot_TIM_Calculate_PeriodElapsedCallback();
 
         //电机pid输出计算
         Motor_TIM_Calculate_PeriodElapsedCallback();

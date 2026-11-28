@@ -43,8 +43,10 @@ void Class_Dial::Dial_Init(Class_Motor_DM_Normal *__Dial_Motor_Pointer,bool *__F
     Current_Target_Angle = 0.0f;
     Last_Target_Angle = 0.0f;
     Barrel_Heat = 0;
-    PID_Init(&Dial_Motor_Pointer->PID_Omega,27.0f, 3.0f, 0.0f, 0.015f,3.25f,6.5f,0.0f,7.5f,0,0,0,0,Integral_Limit);
-    PID_Init(&Dial_Motor_Pointer->PID_Angle,5.8f, 2.9f, 0.0f, 0.001f,37.5f,0.0125f,0.0,0.0f,0,0,0,0,Integral_Limit);
+    // PID_Init(&Dial_Motor_Pointer->PID_Omega,27.0f, 3.0f, 0.0f, 0.001f,3.25f,6.5f,0.0f,7.5f,0,0,0,0,Integral_Limit);
+    // PID_Init(&Dial_Motor_Pointer->PID_Angle,5.8f, 2.9f, 0.0f, 0.001f,37.5f,0.0125f,0.0,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Dial_Motor_Pointer->PID_Omega,27.0f, 3.0f, 0.0f, 0.001f,4.0f,10.0f,0.0f,7.5f,0,0,0,0,Integral_Limit);
+    PID_Init(&Dial_Motor_Pointer->PID_Angle,5.8f, 2.9f, 0.0f, 0.001f,40.0f,1.0f,0.0,0.0f,0,0,0,0,Integral_Limit);
 }
 
 /**
@@ -74,7 +76,8 @@ void Class_Dial::Dial_Event_update()
     if(*Fire_Signal == true)
     {
         *Fire_Signal = false;
-        if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100) && Shoot_Control_Pointer->Get_Shoot_Speed_Up_Flag() == true)
+        // if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100) && Shoot_Control_Pointer->Get_Shoot_Speed_Up_Flag() == true)
+        if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100))
         {
             Dial_Event = Dial_Event_Fire;
             Current_Target_Angle = Last_Target_Angle + PI_3;

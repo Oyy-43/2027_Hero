@@ -39,7 +39,7 @@ void Shoot_Decision::Fire_Signal_Decide()
     {
         Fire_Signal = true;
     }
-    if(RC_Data_Transfer.Left_Botton_Event == PRESSED)
+    if(RC_Data_Transfer.Lever_SA_Status == Lever_DOWN)
     {
         Enable_Signal = true;
     }
