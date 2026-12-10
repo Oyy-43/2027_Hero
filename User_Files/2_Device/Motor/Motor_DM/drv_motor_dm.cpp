@@ -26,6 +26,7 @@ uint8_t DM_Motor_CAN_Message_Exit[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
 // 保存当前电机位置为零点, 传统模式有效
 uint8_t DM_Motor_CAN_Message_Save_Zero[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe};
 
+
 /* Private function declarations ---------------------------------------------*/
 
 /* Function prototypes -------------------------------------------------------*/
@@ -372,17 +373,10 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
 
         if(Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Omega)
         {
-            float feedforward_torque = 0.0f;
-            if (Target_Omega > 0.0f)
-            {
-                feedforward_torque = Feedforward_Torque;
-            }
-            else if (Target_Omega < 0.0f)
-            {
-                feedforward_torque = -Feedforward_Torque;
-            }
+
+            Feedforward_Omega = Feedforward_Cal.Feedforward_Calculate(0.0f, Target_Omega);
             Control_Torque = PID_Calculate(&this->PID_Omega, Rx_Data.Now_Omega, Target_Omega + Feedforward_Omega)
-                           + feedforward_torque;
+                           + Feedforward_Torque;
         }
         else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position)
         {
@@ -399,16 +393,9 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
             {
                 Target_Omega = PID_Calculate(&this->PID_Angle, Rx_Data.Now_Angle, Target_Angle);
             }
-            float feedforward_torque = 0.0f;
-            if (Target_Omega > 0.0f)
-            {
-                feedforward_torque = Feedforward_Torque;
-            }
-            else if (Target_Omega < 0.0f)
-            {
-                feedforward_torque = -Feedforward_Torque;
-            }
-            Control_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega))+feedforward_torque;
+            // Basic_Math_Constrain(&Target_Omega, -Omega_Max, Omega_Max);
+            Feedforward_Torque = Feedforward_Cal.Feedforward_Calculate(0.0f,Target_Omega);
+            Control_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega))+Feedforward_Torque;
         }
         else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position_SMC)
         {

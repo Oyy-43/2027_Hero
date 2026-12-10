@@ -73,10 +73,11 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/DataTrans/alg_transData.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SingWave/alg_sin.c
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Slope/alg_slope.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Feedforward/alg_fedfward.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SMC/alg_smc.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CAN/drv_can.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/SPI/drv_spi.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/OSPI/drv_ospi.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/OSPI/drv_ospi.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/UART/drv_uart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CRSF/crsf_utils.c
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CRSF/crsf.cpp
@@ -90,7 +91,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/WS2812/bsp_ws2812.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv_register.cpp        
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv_register.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/IMU/HiPUNC/Hi12_MI1.cpp
+
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/Referee/referee.cpp
@@ -121,6 +124,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SingWave
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Slope
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SMC
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Feedforward
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CAN
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/SPI
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/OSPI
@@ -136,6 +140,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/WS2812
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/Buzzer
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV 
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/IMU/HiPUNC
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Shoot
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Gimbal_Task/Dial            
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Task/Chassis_Task

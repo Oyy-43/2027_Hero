@@ -5,7 +5,7 @@
 #include "3_App/Task/Gimbal_Task/Shoot/Shoot_Control.h"
 
 /* Exported macros -----------------------------------------------------------*/
-#define Stuck_Torque 8.0f                   //堵转扭矩阈值
+#define Stuck_Torque 7.5f                   //堵转扭矩阈值
 #define Barrel_Heat_Cooling 6.6f            //热量冷却每0.1s恢复6.6热量
 #define Barrel_Heat_Max 250.0f              //热量最大值
 /* Exported types ------------------------------------------------------------*/

@@ -13,6 +13,7 @@
 #include "combine.h"
 #include "1_Middleware/System/Timestamp/sys_timestamp.h"
 #include "3_App/Data_Transfer/App_DataTransfer.h"
+#include "1_Middleware/Algorithm/PID/alg_pid.h"
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
@@ -35,6 +36,11 @@ void Combine_FSM::Combine_FSM_Init(Class_Motor_DJI_C610 __Motors[2])
         Stock_Time[i] = 0;
         ZeroPosition[i] = 0.0f;
     }
+    PID_Init(&__Motors[0].PID_Omega,1.8f,0.9f,0.0f,0.001f,0.3656f,0.5949f,0.0f,0.5f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&__Motors[1].PID_Omega,1.8f,0.9f,0.0f,0.001f,0.3656f,0.5949f,0.0f,0.5f,0.0f,0.0f,0,0,Integral_Limit);
+
+    PID_Init(&__Motors[0].PID_Angle,22.5f,0.0f,0.00f,0.001f,3.0f,0.00f,0.00f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
+    PID_Init(&__Motors[1].PID_Angle,22.5f,0.0f,0.00f,0.001f,3.0f,0.00f,0.00f,0.0f,0.0f,0.0f,0,0,Integral_Limit);
 }
 
 void Combine_FSM::Combine_FSM_Run()

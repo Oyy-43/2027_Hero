@@ -5,7 +5,7 @@
 
 
 /* Exported macros -----------------------------------------------------------*/
-#define K_SWEEP_TABLE_SIZE 18U
+#define K_SWEEP_TABLE_SIZE 24U
 /* Exported types ------------------------------------------------------------*/
 
 typedef struct

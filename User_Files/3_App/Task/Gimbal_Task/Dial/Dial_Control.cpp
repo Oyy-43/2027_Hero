@@ -76,8 +76,8 @@ void Class_Dial::Dial_Event_update()
     if(*Fire_Signal == true)
     {
         *Fire_Signal = false;
-        // if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100) && Shoot_Control_Pointer->Get_Shoot_Speed_Up_Flag() == true)
-        if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100))
+        if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100) && Shoot_Control_Pointer->Get_Shoot_Speed_Up_Flag() == true)
+        // if(Dial_Status == Dial_Enable && Barrel_Heat < (Barrel_Heat_Max-100))
         {
             Dial_Event = Dial_Event_Fire;
             Current_Target_Angle = Last_Target_Angle + PI_3;

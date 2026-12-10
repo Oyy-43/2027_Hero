@@ -315,7 +315,8 @@ void PID_Init(
     pid->PID_param_init(pid, max_out, intergral_limit, deadband, d_t,
                         kp, Ki, Kd, Kf, A, B, output_filtering_coefficient, derivative_filtering_coefficient, improve);//连接并调用参数初始化函数
 }
- 
+
+
  /* Function prototypes -------------------------------------------------------*/
  
  

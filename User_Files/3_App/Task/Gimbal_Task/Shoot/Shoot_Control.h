@@ -6,6 +6,7 @@
 
 /* Exported macros -----------------------------------------------------------*/
 #define Check_Rate 0.85f
+#define Check_Torque 5.5
 
 /* Exported types ------------------------------------------------------------*/
 class Class_Shoot

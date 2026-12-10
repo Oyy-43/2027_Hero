@@ -75,6 +75,8 @@ bool Basic_Math_Is_Invalid_Float(float x);
 
 float Basic_Math_Modulus_Normalization(float x, float modulus);
 
+float Basic_Math_Sign(float x);
+
 #ifdef __cplusplus
 }
 #endif

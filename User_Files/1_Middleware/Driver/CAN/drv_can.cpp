@@ -162,7 +162,8 @@ void TIM_100us_CAN_PeriodElapsedCallback()
  */
 void TIM_1ms_CAN_PeriodElapsedCallback()
 {
-    CAN_Transmit_Data(&hfdcan1, 0x200, CAN1_0x200_Tx_Data,8);      
+    CAN_Transmit_Data(&hfdcan1, 0x200, CAN1_0x200_Tx_Data,8);
+    CAN_Transmit_Data(&hfdcan2, 0x200, CAN2_0x200_Tx_Data,8);   
 }
 
 /**

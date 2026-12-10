@@ -1,0 +1,15 @@
+Reliable frequency points: 20/24
+Sweep start estimate: 2.017561 s
+Expected sweep end: 253.420147 s
+Torque input: N*m; speed output: rad/s; s uses rad/s.
+Order 1: weighted relative complex RMS=0.639334; parameters=[5.426531815456369, 2.008600519751676, 4.736700170807739e-14]
+Order 2: weighted relative complex RMS=0.476893; parameters=[56.28951973323739, 21.561114076839036, 0.8172386604606389, 270.6728836252676, 0.009730597854658176]
+Order 3: weighted relative complex RMS=0.416511; parameters=[2212.287187029861, 22.715900980885145, 0.6641287049546115, 105.89733859282887, 0.3343152518923218, 1.200158307464087e-46]
+Best candidate order: 3
+G(s) = speed(s) / torque(s) parameters: [2212.287187029861, 22.715900980885145, 0.6641287049546115, 105.89733859282887, 0.3343152518923218, 1.200158307464087e-46]
+Expanded numerator coefficients: [2212.287187029861, 50254.09668185125]
+Expanded denominator coefficients: [1.0, 71.47031955773076, 11261.270744878067, 7447.70288623713]
+Pure delay: 1.20015831e-46 s
+Expanded G(s) = (b1*s + b0) / (s^3 + a2*s^2 + a1*s + a0), using the coefficients above.
+Model is a frequency-response fit over reliable measured points only.
+The 2.739-5.409 Hz steps failed quality screening; do not treat the model as validated in that gap.
