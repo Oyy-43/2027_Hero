@@ -240,11 +240,13 @@ public:
 
     inline float Get_Control_Angle() const;
 
-    inline float Get_Control_Omega() const;
+    inline float Get_Target_Omega() const;
 
     inline float Get_Control_Torque() const;
 
     inline float Get_Control_Current() const;
+
+    inline float Get_Feedforward_Torque() const;
 
     inline float Get_K_P() const;
 
@@ -261,6 +263,8 @@ public:
     inline void Set_Control_Torque(const float &__Control_Torque);
 
     inline void Set_Control_Current(const float &__Control_Current);
+
+    inline void Set_Feedforward_Torque(const float &__Feedforward_Torque);
 
     inline void Set_Nearest_Flag(const bool &__Nearest_Flag);
     
@@ -281,6 +285,8 @@ public:
     void TIM_100ms_Alive_PeriodElapsedCallback();
 
     void TIM_Send_PeriodElapsedCallback();
+
+    void TIM_IMU_Send_PeriodElapsedCallback(__const float Angle_ref,__const float Omega_ref);
 
 protected:
     // 初始化相关变量
@@ -625,9 +631,9 @@ inline float Class_Motor_DM_Normal::Get_Control_Angle() const
  *
  * @return float 角速度, rad/s, MIT模式和速度模式是目标角速度, 其余模式是限幅
  */
-inline float Class_Motor_DM_Normal::Get_Control_Omega() const
+inline float Class_Motor_DM_Normal::Get_Target_Omega() const
 {
-    return (Control_Omega);
+    return (Target_Omega);
 }
 
 /**
@@ -648,6 +654,11 @@ inline float Class_Motor_DM_Normal::Get_Control_Torque() const
 inline float Class_Motor_DM_Normal::Get_Control_Current() const
 {
     return (Control_Current);
+}
+
+inline float Class_Motor_DM_Normal::Get_Feedforward_Torque() const
+{
+    return (Feedforward_Torque);
 }
 
 /**
@@ -729,6 +740,12 @@ inline void Class_Motor_DM_Normal::Set_Control_Current(const float &__Control_Cu
 {
     Control_Current = __Control_Current;
 }
+
+inline void Class_Motor_DM_Normal::Set_Feedforward_Torque(const float &__Feedforward_Torque)
+{
+    Feedforward_Torque = __Feedforward_Torque;
+}
+
 
 inline void Class_Motor_DM_Normal::Set_Nearest_Flag(const bool &__Nearest_Flag)
 {

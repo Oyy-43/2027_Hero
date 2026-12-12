@@ -72,10 +72,10 @@ void Class_RemoteControl::Remote_Control_Data_Update()
     int16_t last_SC = RC_Data->SC;
     int16_t last_SD = RC_Data->SD;
 
-    RC_Data->Left_Joystick_Y = rc_channels.ch[0];
-    RC_Data->Left_Joystick_X = rc_channels.ch[1];
-    RC_Data->Right_Joystick_X = rc_channels.ch[2];
-    RC_Data->Right_Joystick_Y = rc_channels.ch[3];
+    RC_Data->Left_Joystick_Y = rc_channels.ch[3];
+    RC_Data->Left_Joystick_X = rc_channels.ch[2];
+    RC_Data->Right_Joystick_X = rc_channels.ch[1];
+    RC_Data->Right_Joystick_Y = rc_channels.ch[0];
     RC_Data->SA = rc_channels.ch[4];
     RC_Data->SB = rc_channels.ch[5];
     RC_Data->SC = rc_channels.ch[6];

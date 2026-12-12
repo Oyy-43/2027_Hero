@@ -373,8 +373,6 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
 
         if(Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Omega)
         {
-
-            Feedforward_Omega = Feedforward_Cal.Feedforward_Calculate(0.0f, Target_Omega);
             Control_Torque = PID_Calculate(&this->PID_Omega, Rx_Data.Now_Omega, Target_Omega + Feedforward_Omega)
                            + Feedforward_Torque;
         }
@@ -394,13 +392,12 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
                 Target_Omega = PID_Calculate(&this->PID_Angle, Rx_Data.Now_Angle, Target_Angle);
             }
             // Basic_Math_Constrain(&Target_Omega, -Omega_Max, Omega_Max);
-            Feedforward_Torque = Feedforward_Cal.Feedforward_Calculate(0.0f,Target_Omega);
             Control_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega))+Feedforward_Torque;
         }
         else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position_SMC)
         {
-            const float angle_period = Nearest_Flag ? 2.0f * Angle_Max : 0.0f;
-            Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f, angle_period);
+            // const float angle_period = Nearest_Flag ? 2.0f * Angle_Max : 0.0f;
+            // Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f, angle_period);
         }
         Basic_Math_Constrain(&Control_Torque, -Torque_Max, Torque_Max);
         Output();
@@ -411,6 +408,60 @@ void Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
         CAN_Send_Enter();
     }
 }
+
+void Class_Motor_DM_Normal::TIM_IMU_Send_PeriodElapsedCallback(__const float Angle_ref,__const float Omega_ref)
+{
+ if(Init_Flag != true)
+    {
+        return;
+    }
+    if (Rx_Data.Control_Status == Motor_DM_Control_Status_ENABLE)
+    {
+        // 电机在线, 正常控制
+        Basic_Math_Constrain(&Control_Angle, -Angle_Max, Angle_Max);
+        Basic_Math_Constrain(&Control_Omega, -Omega_Max, Omega_Max);
+        Basic_Math_Constrain(&Control_Torque, -Torque_Max, Torque_Max);
+        Basic_Math_Constrain(&Control_Current, -Current_Max, Current_Max);
+        Basic_Math_Constrain(&K_P, 0.0f, 500.0f);
+        Basic_Math_Constrain(&K_D, 0.0f, 5.0f);
+
+        if(Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Omega)
+        {
+            Control_Torque = PID_Calculate(&this->PID_Omega, Omega_ref, Target_Omega + Feedforward_Omega)
+                           + Feedforward_Torque;
+        }
+        else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position)
+        {
+            const float angle_period = 2.0f * Angle_Max;
+            // 就近转位按一整圈折算, 结果恒落在 ±PI 内, 不会撞上 ±Angle_Max 的反馈回绕
+            if(Nearest_Flag)
+            {
+                const float target_angle = Rx_Data.Now_Angle + Basic_Math_Modulus_Normalization(Target_Angle - Rx_Data.Now_Angle, angle_period);
+                PID_Angle.LastNoneZeroTarget = target_angle + Basic_Math_Modulus_Normalization(PID_Angle.LastNoneZeroTarget - target_angle, angle_period);
+
+                Target_Omega = PID_Calculate(&this->PID_Angle, Angle_ref, target_angle);
+            }
+            else
+            {
+                Target_Omega = PID_Calculate(&this->PID_Angle, Angle_ref, Target_Angle);
+            }
+            Control_Torque = PID_Calculate(&this->PID_Omega,Omega_ref,(Target_Omega + Feedforward_Omega))+Feedforward_Torque;
+        }
+        else if (Motor_DM_Control_Method == Motor_DM_Control_Method_NORMAL_MIT_Position_SMC)
+        {
+            // const float angle_period = Nearest_Flag ? 2.0f * Angle_Max : 0.0f;
+            // Control_Torque = SMC.SMC_Calculate(Target_Angle, Rx_Data.Now_Angle, Rx_Data.Now_Omega, 0.001f, angle_period);
+        }
+        Basic_Math_Constrain(&Control_Torque, -Torque_Max, Torque_Max);
+        Output();
+    }
+    else if (Rx_Data.Control_Status == Motor_DM_Control_Status_DISABLE)
+    {
+        // 电机离线, 发送使能电机指令
+        CAN_Send_Enter();
+    }
+}
+
 
 /**
  * @brief 数据处理过程
