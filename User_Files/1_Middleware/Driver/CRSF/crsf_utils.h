@@ -75,7 +75,7 @@ typedef enum __CRSF_FRAMETYPE_t{
     CRSF_FRAMETYPE_LINK_RX_ID                = 0x1C,   // 回传
     CRSF_FRAMETYPE_LINK_TX_ID                = 0x1D,   // 回传
     CRSF_FRAMETYPE_ATTITUDE                  = 0x1E,   // 回传
-    CRSF_FRAMETYPE_FLIGHT_MODE               = 0x21,   // 回传90000000000000000000
+    CRSF_FRAMETYPE_FLIGHT_MODE               = 0x21,   // 回传9
 } CRSF_FRAMETYPE_t;
 // 后面还有拓展类型待补充
 /* Exported constants --------------------------------------------------------*/
