@@ -153,6 +153,13 @@ void CAN2_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
     }
 }
 
+void CAN3_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
+{
+    if(Header.Identifier == G2C_commun.Return_Rx_ID())
+    {
+        G2C_commun.unpacked_data(Header);
+    }
+}
 /**
  * @brief 每3600s调用一次
  *
@@ -185,10 +192,6 @@ void Task500ms_Callback()
 {
     Tele_TIM_PeriodElapsedCallback();
 }
-
-
-
-
 
 
 /**
@@ -262,6 +265,8 @@ void Task_Init()
     // 电机的CAN
     CAN_Init(&hfdcan1, CAN1_Callback);
     CAN_Init(&hfdcan2, CAN2_Callback);
+    // 云台与底盘板间通信
+    CAN_Init(&hfdcan3, nullptr);
 
     //电机的初始化
     Motor_Init();
@@ -344,9 +349,9 @@ void Motor_Init()
     // Motor_PitchJ2_4340P.Feedforward_Cal.Init(2.8f, 0.0f, 0.425f, 0.0f, 0.0f, 0.01f, 0.6f, -0.557f, 0.6f);
     // PID_Init(&Motor_PitchJ2_4340P.PID_Omega,28.0f,0.0f,0.0f,0.001f,2.625f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
     // PID_Init(&Motor_PitchJ2_4340P.PID_Angle,10.0f,0.0f,0.0f,0.001f,22.5f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
-    Motor_PitchJ2_4340P.Feedforward_Cal.Init(6.0f, 0.0f, 0.55f, 0.0f, 0.0f, 0.01f, 3.146f, -0.0005f, 3.146f);
-    PID_Init(&Motor_PitchJ2_4340P.PID_Omega,28.0f,0.0f,0.0f,0.001f,3.5f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
-    PID_Init(&Motor_PitchJ2_4340P.PID_Angle,5.0f,2.0f,0.0f,0.001f,1.0f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
+    Motor_PitchJ2_4340P.Feedforward_Cal.Init(6.0f, 0.0f, 0.95f, 0.0f, 0.0f, 0.01f, 3.146f, -0.0005f, 3.146f);
+    PID_Init(&Motor_PitchJ2_4340P.PID_Omega,28.0f,0.0f,0.0f,0.001f,4.25,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
+    PID_Init(&Motor_PitchJ2_4340P.PID_Angle,5.0f,2.0f,0.0f,0.001f,12.5f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
 
 
     Motor_DM_8009.CAN_Send_Enter();
@@ -361,6 +366,7 @@ void Motor_Init()
     Motor_DJI_C610[1].Init(&hfdcan2, Motor_DJI_ID_0x202, Motor_DJI_Control_Method_OMEGA, 36.0f);
 }
 
+
 /**
  * @brief 电机定时器周期Elapsed回调函数
  * 
@@ -372,7 +378,6 @@ void Motor_TIM_Calculate_PeriodElapsedCallback()
     Motor_DJI_C620[2].TIM_Calculate_PeriodElapsedCallback();
     Motor_DJI_C610[0].TIM_Calculate_PeriodElapsedCallback();
     Motor_DJI_C610[1].TIM_Calculate_PeriodElapsedCallback();
-
 }
 
 /**
@@ -394,7 +399,7 @@ void Wave_Output()
         // ALG_Sin_Generate(&Sin_Out, 2.0f, -100.0f, 1000.0f);
         // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,1.5f,1000.0f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f, Motor_PitchJ2_4340P.Get_Now_Omega(), eul_pitch));
-        ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 1.25f, 1000.0f);
+        ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.35f, 1000.0f);
         // Motor_PitchJ2_4340P.Set_Target_Angle((RC_Data_Transfer.Left_Joystick_X/1640.0f)*0.7f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
         // if(Sin_Out > 0.0f)
@@ -405,22 +410,21 @@ void Wave_Output()
         // {
         //     Sin_Out = Sin_Out * 0.8f;
         // }
-        // Motor_PitchJ2_4340P.Set_Target_Angle((Sin_Out));
+        Motor_PitchJ2_4340P.Set_Target_Angle((Sin_Out));
         // Shoot_Control.Set_Target_Motor_Omega(250.0f);
         // Motor_DJI_C620[1].Set_Target_Torque(Sin_Out);
         // Motor_DJI_C620[1].Set_Target_Omega(Sin_Out);
         // Motor_DM_4340P.Set_Control_Torque(Sin_Out);
         // Motor_DM_8009.Set_Control_Torque(Sin_Out);
-        Motor_DM_8009.Set_Target_Omega(Sin_Out);
+        // Motor_DM_8009.Set_Target_Omega(Sin_Out);
 
     }
     else
     {
         Sin_Out = 0.0f;
-        Motor_DM_8009.Set_Target_Omega(0.0f);
+        // Motor_DM_8009.Set_Target_Angle(0.0f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
-        // Motor_PitchJ2_4340P.Set_Target_Angle(0.0f);
-        // Motor_PitchJ2_4340P.Set_Target_Angle(0.0f);
+        Motor_PitchJ2_4340P.Set_Target_Angle(0.0f);
         // Motor_DJI_C620[1].Set_Target_Torque(0.0f);
         // Motor_DM_8009.Set_Control_Torque(0.0f);
         // Shoot_Control.Set_Target_Motor_Omega(0.0f);
@@ -458,7 +462,7 @@ void Gimbal_Task_Func(void *argument)
 
 
         Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
-        // Motor_PitchJ2_4340P.TIM_IMU_Send_PeriodElapsedCallback(eul_pitch,gyro_pitch);
+        Motor_PitchJ2_4340P.TIM_IMU_Send_PeriodElapsedCallback(eul_pitch,gyro_pitch);
 
         Dial_Control.Dial_FSM_Run();
 

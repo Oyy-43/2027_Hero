@@ -93,11 +93,11 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv_register.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/IMU/HiPUNC/Hi12_MI1.cpp
-
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/Referee/referee.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/Referee/referee_key_data.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/B2B_communication/app_g2ccommun.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp   
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_LK/drv_motor_lk.cpp
@@ -150,6 +150,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/Referee
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/EdgeTX_RC
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/3_App/Data_Transfer/B2B_communication
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DJI
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_DM
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/2_Device/Motor/Motor_LK

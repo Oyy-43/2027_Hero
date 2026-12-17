@@ -13,7 +13,7 @@
 #define MF_Current_Mapping 0.008056640625               //  33/4096
 #define MG_Current_Mapping 0.01611328125                //  66/4096
 #define MF_Torque_to_Current_Mapping 153.236f           //  2048/0.81/16.5
-#define MG_Torque_to_Current_Mapping 204.8f             //  0.01611328125 * 0.062
+#define MG_Torque_to_Current_Mapping 409.6f             //  1 / (MG_Current_Mapping * 0.15152 Nm/A)
 #define Encoder_To_Rad_18Bit 0.0000958753f              //  2*PI/65535
 /* Exported types ------------------------------------------------------------*/
 /**
@@ -281,7 +281,7 @@ protected:
     // 就近转位的单次最大旋转角度, 其数值一般为圆周的整数倍或纯小数倍, 且纯小数倍时可均分圆周, 0表示不启用就近转位
     float Nearest_Angle;
     // 电流控制最大输出刻度
-    int16_t OUT_MAX = 900;
+    int16_t OUT_MAX = 2048;
     
     //常量
     const float Torque_Current_Mapping = 0.0005f; //电机转矩电流与扭矩的映射关系，单位：Nm/A

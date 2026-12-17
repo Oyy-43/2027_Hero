@@ -18,6 +18,7 @@
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
+Class_B2B_Communication G2C_commun;                     //云台板间通讯类
 referee_control_status_s Kb_Data;                       //键盘系统图传链路键盘数据结构体
 Shoot_Decision Shoot_Decision_Transfer;                 //开火信号决策类
 referee_VTM_data Referee_VTM_data_Transfer;             //裁判系统图传链路数据类
@@ -57,6 +58,7 @@ void Shoot_Decision::Fire_Signal_Decide()
  */
 void Robo_Dec_Fuc(void *argument)
 {
+    G2C_commun.Init(Gimbal_Board,&hfdcan3,0x11,0x01);
     Remote_Control_Transfer.Remote_Control_Data_Init(&RC_Data_Transfer);
     Referee_VTM_data_Transfer.Init(&huart1,VT12,&Kb_Data);
     for(;;)
@@ -64,6 +66,7 @@ void Robo_Dec_Fuc(void *argument)
         Referee_VTM_data_Transfer.VTM_link_Data_update();
         Remote_Control_Transfer.Remote_Control_Data_Update();
         Shoot_Decision_Transfer.Fire_Signal_Decide();
+        G2C_commun.send_data();
         osDelay(1);
     }
 }
