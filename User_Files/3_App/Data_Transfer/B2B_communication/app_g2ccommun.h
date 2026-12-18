@@ -5,7 +5,7 @@
 #include "1_Middleware/Driver/CAN/drv_can.h"
 
 /* Exported macros -----------------------------------------------------------*/
-uint8_t G2C_remotecontrol_data[8] = {0};
+
 
 /* Exported types ------------------------------------------------------------*/
 enum E_boardtype
@@ -39,6 +39,8 @@ struct S_communication_parameters
 /* Exported constants --------------------------------------------------------*/
 
 /* Exported variables --------------------------------------------------------*/
+extern uint8_t G2C_remotecontrol_data[8];
+
 class Class_B2B_Communication
 {
 public:

@@ -17,7 +17,7 @@
 /* Private types -------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-
+uint8_t G2C_remotecontrol_data[8] = {0};
 /* Private function declarations ---------------------------------------------*/
 void Class_B2B_Communication::Init(E_boardtype __boardtype, FDCAN_HandleTypeDef *hcan,const uint8_t &__CAN_Rx_ID, const uint8_t &__CAN_Tx_ID)
 {
