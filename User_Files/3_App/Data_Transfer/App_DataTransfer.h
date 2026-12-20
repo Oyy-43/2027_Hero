@@ -6,6 +6,7 @@
 #include "3_App/Data_Transfer/Referee/referee_key_data.h"
 #include "3_App/Data_Transfer/EdgeTX_RC/elrs_rc.h"
 #include "3_App/Data_Transfer/B2B_communication/app_g2ccommun.h"
+#include "2_Device/Motor/Motor_LK/drv_motor_lk.h"
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
@@ -36,6 +37,8 @@ extern Shoot_Decision Shoot_Decision_Transfer;
 extern Remote_Control_Data_S RC_Data_Transfer;
 extern referee_control_status_s Kb_Data;
 extern Class_B2B_Communication G2C_commun;
+
+extern Class_Motor_LK        Motor_Yaw_MG6010E;
 /* Exported function declarations --------------------------------------------*/
 
 inline bool* Shoot_Decision::Fire_Signal_Init()

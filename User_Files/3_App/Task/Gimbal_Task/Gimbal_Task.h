@@ -14,6 +14,7 @@ extern "C" {
 
 /* Exported variables --------------------------------------------------------*/
 extern bool init_finished;
+
 /* Exported function declarations --------------------------------------------*/
 
 void Task1ms_Callback(void);

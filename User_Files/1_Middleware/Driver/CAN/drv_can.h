@@ -54,7 +54,13 @@ struct Struct_CAN_Manage_Object
 
 /* Exported variables ---------------------------------------------------------*/
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern bool init_finished;
+#ifdef __cplusplus
+}
+#endif
 
 extern struct Struct_CAN_Manage_Object CAN1_Manage_Object;
 extern struct Struct_CAN_Manage_Object CAN2_Manage_Object;

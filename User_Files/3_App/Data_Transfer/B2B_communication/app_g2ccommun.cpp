@@ -11,7 +11,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "app_g2ccommun.h"
 #include "3_App/Data_Transfer/App_DataTransfer.h"
-
+#include "3_App/Task/Gimbal_Task/Gimbal_Task.h"
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
@@ -97,14 +97,16 @@ E_Chassis_targetmode Class_B2B_Communication::Decide_Chassis_TargetMode()
 
 void Class_B2B_Communication::Send_RemoteControl_Data()
 {
+    const uint16_t yaw_encoder = Motor_Yaw_MG6010E.Get_Now_Encoder();
+
     G2C_remotecontrol_data[0] = (uint8_t)(RC_Data_Transfer.Right_Joystick_X >> 8);
     G2C_remotecontrol_data[1] = (uint8_t)(RC_Data_Transfer.Right_Joystick_X & 0xFF);
     G2C_remotecontrol_data[2] = (uint8_t)(RC_Data_Transfer.Right_Joystick_Y >> 8);
     G2C_remotecontrol_data[3] = (uint8_t)(RC_Data_Transfer.Right_Joystick_Y & 0xFF);
     G2C_remotecontrol_data[4] = Decide_Chassis_TargetStatus();
     G2C_remotecontrol_data[5] = Decide_Chassis_TargetMode();
-    G2C_remotecontrol_data[6] = 0;
-    G2C_remotecontrol_data[7] = 0;
+    G2C_remotecontrol_data[6] = (uint8_t)(yaw_encoder >> 8);
+    G2C_remotecontrol_data[7] = (uint8_t)(yaw_encoder & 0xFF);
     CAN_Transmit_Data(Parameters.hcan, Parameters.CAN_Tx_ID, G2C_remotecontrol_data, 8);
 }
 /* Function prototypes -------------------------------------------------------*/

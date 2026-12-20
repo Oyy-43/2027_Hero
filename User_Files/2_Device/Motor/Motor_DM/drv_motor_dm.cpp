@@ -473,8 +473,8 @@ void Class_Motor_DM_Normal::Data_Process()
     uint16_t tmp_encoder, tmp_omega, tmp_torque;
     Struct_Motor_DM_CAN_Rx_Data_Normal *tmp_buffer = (Struct_Motor_DM_CAN_Rx_Data_Normal *) CAN_Manage_Object->Rx_Buffer;
 
-    // 电机ID不匹配, 则不进行处理
-    if (tmp_buffer->CAN_ID != (CAN_Rx_ID & 0x0f))
+    // 反馈数据中的电机ID与发送/电机ID低4位匹配
+    if (tmp_buffer->CAN_ID != (CAN_Tx_ID & 0x0f))
     {
         return;
     }
@@ -484,7 +484,7 @@ void Class_Motor_DM_Normal::Data_Process()
     tmp_omega = (tmp_buffer->Omega_11_4 << 4) | (tmp_buffer->Omega_3_0_Torque_11_8 >> 4);
     tmp_torque = ((tmp_buffer->Omega_3_0_Torque_11_8 & 0x0f) << 8) | (tmp_buffer->Torque_7_0);
 
-    Rx_Data.Control_Status = static_cast<Enum_Motor_DM_Control_Status_Normal>(tmp_buffer->Control_Status_Enum);
+    Rx_Data.Control_Status = static_cast<Enum_Motor_DM_Control_Status_Normal>((CAN_Manage_Object->Rx_Buffer[0] >> 4) & 0x0f);
 
     // 计算电机本身信息
     Rx_Data.Now_Angle = Basic_Math_Int_To_Float(tmp_encoder, 0, (1 << 16) - 1, -Angle_Max, Angle_Max);

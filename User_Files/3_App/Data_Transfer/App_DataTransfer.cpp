@@ -15,6 +15,7 @@
 #include "2_Device/BSP/Key/bsp_key.h"
 #include "cmsis_os2.h"
 #include "crsf.h"
+#include "2_Device/Motor/Motor_LK/drv_motor_lk.h"
 /* Private macros ------------------------------------------------------------*/
 
 /* Private types -------------------------------------------------------------*/
@@ -25,7 +26,7 @@ referee_VTM_data Referee_VTM_data_Transfer;             //裁判系统图传链�
 Remote_Control_Data_S RC_Data_Transfer;                 //遥控器数据结构体
 Class_RemoteControl Remote_Control_Transfer;            //遥控器数据类
 /* Private variables ---------------------------------------------------------*/
-
+Class_Motor_LK        Motor_Yaw_MG6010E;
 
 
 /* Private function declarations ---------------------------------------------*/

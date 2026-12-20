@@ -77,21 +77,11 @@ void Class_Motor_LK::TIM_100ms_Alive_PeriodElapsedCallback()
 }
 
 /**
- * @brief TIM定时器1ms发送CAN报文
- *
- */
-void Class_Motor_LK::TIM_1ms_PeriodElapsedCallback()
-{
-    CAN_Transmit_Data(&hfdcan1,CAN_ID,Tx_Data,8);   //底盘3508    
-}
-
-/**
  * @brief 瓴控电机CAN中断接收回调函数
  * 
  */
 void Class_Motor_LK::Data_Process()
 {
-    bool angle_updated = false;
     switch (CAN_Manage_Object->Rx_Buffer[0])
     { 
         case 0x9A:
@@ -108,8 +98,39 @@ void Class_Motor_LK::Data_Process()
         case 0xA6:
         case 0xA7:
         case 0xA8:
+        {
             Data_Frame2_Process();
-            angle_updated = true;
+            if (Last_Encoder >= 0)
+            {
+                 const int32_t encoder_delta = (int32_t)Rx_Data_Row.Encoder - Last_Encoder;
+                if (encoder_delta > 32768)
+                {
+                    Encoder_Turn_Count--;
+                }
+                else if (encoder_delta < -32768)
+                {
+                    Encoder_Turn_Count++;
+                }
+            }
+            Last_Encoder = Rx_Data_Row.Encoder;
+            const float encoder_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_18Bit / Reducer_Ratio;
+            Rx_Data.Now_Angle = fmodf(2.0f * PI - encoder_angle, 2.0f * PI);
+            if (Rx_Data.Now_Angle < 0.0f)
+            {
+                Rx_Data.Now_Angle += 2.0f * PI;
+            }
+            Rx_Data.Total_Angle = -((float)Encoder_Turn_Count * 65536.0f + (float)Rx_Data_Row.Encoder) * Encoder_To_Rad_18Bit / Reducer_Ratio;
+            if (Filter_Angle.Init_Flag)
+            {
+                Filter_Angle.Set_Now(Rx_Data.Now_Angle);
+                Filter_Angle.TIM_Calculate_PeriodElapsedCallback();
+                Rx_Data.Filtered_Now_Angle = Filter_Angle.Get_Out();
+            }
+            else
+            {
+                Rx_Data.Filtered_Now_Angle = Rx_Data.Now_Angle;
+            }
+        }
         break;
         case 0x9D:
             Data_Frame3_Process();
@@ -119,7 +140,6 @@ void Class_Motor_LK::Data_Process()
         break;
         case 0x90:
             Data_Encoder_Process();
-            angle_updated = true;
         break;   
         case 0x92:
             Data_MultiAngle_Process();
@@ -130,44 +150,21 @@ void Class_Motor_LK::Data_Process()
         default:
         break;
     }
+
     Rx_Data.Motor_Temperature = Rx_Data_Row.Motor_Temperature;
     Rx_Data.Power = Rx_Data_Row.voltage * Rx_Data_Row.current;
     switch (Motor_LK_Type)
     {
     case MF:
-        Rx_Data.Torque = Rx_Data_Row.Torque_Current*MF_Current_Mapping*0.81;
+        Rx_Data.Torque = Rx_Data_Row.Torque_Current*0.81;
         break;
     case MG:
-        Rx_Data.Torque = Rx_Data_Row.Torque_Current*MG_Current_Mapping*0.15152;
+        Rx_Data.Torque = Rx_Data_Row.Torque_Current * MG_Torque_Constant;
         break;
     default:
         break;
     }
 
-    if (angle_updated)
-    {
-        float single_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_18Bit;
-        if (!Angle_Initialized)
-        {
-            Rx_Data.Now_Angle = single_angle;
-            Angle_Initialized = true;
-        }
-        else
-        {
-            Rx_Data.Now_Angle += Basic_Math_Modulus_Normalization(single_angle - Last_Single_Angle, 2.0f * PI);
-        }
-        Last_Single_Angle = single_angle;
-    }
-    if (Filter_Angle.Init_Flag)
-    {
-        Filter_Angle.Set_Now(Rx_Data.Now_Angle);
-        Filter_Angle.TIM_Calculate_PeriodElapsedCallback();
-        Rx_Data.Filtered_Now_Angle = Filter_Angle.Get_Out();
-    }
-    else
-    {
-        Rx_Data.Filtered_Now_Angle = Rx_Data.Now_Angle;
-    }
     Rx_Data.Now_Omega = (float)Rx_Data_Row.Speed*BASIC_MATH_DEGPS_TO_RADPS;
     if (Filter_Omega.Init_Flag)
     {
@@ -186,21 +183,6 @@ void Class_Motor_LK::Data_Process()
 
 void Class_Motor_LK::TIM_Calculate_PeriodElapsedCallback()
 {
-    Motor_To_Zero_Nearest();
-
-    if(Target_Omega>0.0f)
-    {
-        Feedforward_Torque = 0.095f;
-    }
-    else if(Target_Omega<0.0f)
-    {
-        Feedforward_Torque = -0.095f;
-    }
-    else
-    {
-        Feedforward_Torque = 0.0f;
-    }
-
     PID_Cal();
 
     switch (Motor_LK_Type)
@@ -211,20 +193,70 @@ void Class_Motor_LK::TIM_Calculate_PeriodElapsedCallback()
     case MG:
         Out = (Target_Torque + Feedforward_Torque)*MG_Torque_to_Current_Mapping;
         break;
+    default:
+        break;
     }
+
     Basic_Math_Constrain(&Out, (float)-OUT_MAX, (float)OUT_MAX);
+
+    if(Disable_Flag)
+    {
+        Out = 0.0f;
+    }
 
     Output();
 
-    Feedforward_Omega = 0.0f;
+    // Feedforward_Omega = 0.0f;
     // Feedforward_Torque = 0.0f;
-    Feedforward_Current = 0.0f;
+}
 
+void Class_Motor_LK::TIM_Calculate_WithParam_PeriodElapsedCallback(const float __Now_Angle,const float __Now_Omega)
+{
+    
+    switch (Motor_LK_Control_Method)
+    {
+        case Motor_LK_Control_Method_Current:
+            Target_Torque = Target_Torque;
+        break;
+        case Motor_LK_Control_Method_OMEGA:
+            Target_Torque = PID_Calculate(&this->PID_Omega,__Now_Omega,(Target_Omega + Feedforward_Omega));
+        break;
+        case Motor_LK_Control_Method_ANGLE:
+
+            static float angle_error = 0.0f;
+            angle_error = Basic_Math_Modulus_Normalization(Target_Angle - __Now_Angle,2.0f * PI);
+
+            const float nearest_target = __Now_Angle + angle_error;
+            Target_Omega = PID_Calculate(&this->PID_Angle,__Now_Angle,nearest_target);
+            Target_Torque = PID_Calculate(&this->PID_Omega,__Now_Omega,(Target_Omega + Feedforward_Omega));
+        break;
+    }
+
+    switch (Motor_LK_Type)
+    {
+    case MF:
+        Out = (Target_Torque + Feedforward_Torque)*MF_Torque_to_Current_Mapping;
+        break;
+    case MG:
+        Out = (Target_Torque + Feedforward_Torque)*MG_Torque_to_Current_Mapping;
+        break;
+    default:
+        break;
+    }
+
+    Basic_Math_Constrain(&Out, (float)-OUT_MAX, (float)OUT_MAX);
+
+    if(Disable_Flag)
+    {
+        Out = 0.0f;
+    }
+
+    Output();
 }
 
 void Class_Motor_LK::Output()
 {
-    int16_t iq = (int16_t)Out;
+    int16_t iq = -(int16_t)Out;
     Tx_Data[0] = 0xA1;
     Tx_Data[1] = 0x00;
     Tx_Data[2] = 0x00;
@@ -233,6 +265,8 @@ void Class_Motor_LK::Output()
     Tx_Data[5] = (uint8_t)(iq >> 8);  // 高字节
     Tx_Data[6] = 0x00;
     Tx_Data[7] = 0x00;
+
+    CAN_Transmit_Data(CAN_Manage_Object->CAN_Handler,CAN_ID,Tx_Data, 8);
 }
 
 void Class_Motor_LK::PID_Cal()
@@ -240,7 +274,6 @@ void Class_Motor_LK::PID_Cal()
     switch (Motor_LK_Control_Method)
     {
         case Motor_LK_Control_Method_Current:
-            break;
         break;
         case Motor_LK_Control_Method_OMEGA:
             Target_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega));
@@ -248,17 +281,10 @@ void Class_Motor_LK::PID_Cal()
         case Motor_LK_Control_Method_ANGLE:
 
             static float angle_error = 0.0f;
-            angle_error = Target_Angle - Rx_Data.Now_Angle;
-            if (angle_error > 3.14f)
-            {
-                angle_error -= 6.28f;
-            }
-            else if (angle_error < -3.14f)
-            {
-                angle_error += 6.28f;
-            }
-            Target_Angle = Rx_Data.Now_Angle + angle_error;
-            Target_Omega = PID_Calculate(&this->PID_Angle,Rx_Data.Now_Angle,Target_Angle);
+            angle_error = Basic_Math_Modulus_Normalization(Target_Angle - Rx_Data.Now_Angle,2.0f * PI);
+
+            const float nearest_target = Rx_Data.Now_Angle + angle_error;
+            Target_Omega = PID_Calculate(&this->PID_Angle,Rx_Data.Now_Angle,nearest_target);
             Target_Torque = PID_Calculate(&this->PID_Omega,Rx_Data.Now_Omega,(Target_Omega + Feedforward_Omega));
         break;
     }
@@ -380,7 +406,7 @@ void Class_Motor_LK::Data_MultiAngle_Process()
         temp_multiAngle_raw |= 0xFF00000000000000ULL;
     }
     temp_multiAngle = (int64_t)temp_multiAngle_raw;
-    Rx_Data_Row.Motor_multiAngle = (float)(temp_multiAngle+1) * 0.01f/Reducer_Ratio;
+    Rx_Data_Row.Motor_multiAngle = (float)(temp_multiAngle+1) * 0.01f/Reducer_Ratio * BASIC_MATH_DEG_TO_RAD;
 }
 
 /**
@@ -392,20 +418,5 @@ void Class_Motor_LK::Data_CircleAngle_Process()
     Struct_Motor_LK_Data_CircleAngle *tmp_buffer = (Struct_Motor_LK_Data_CircleAngle *)CAN_Manage_Object->Rx_Buffer;
     uint32_t temp_circleAngle_raw = 0;
     temp_circleAngle_raw = (uint32_t)(GET32(&tmp_buffer->CircleAngle));
-    Rx_Data_Row.CircleAngle = (float)(temp_circleAngle_raw+1) *0.01f/Reducer_Ratio;
-}
-
-void Class_Motor_LK::Motor_To_Zero_Nearest()
-{
-    float err = 0.0f - Rx_Data.Now_Angle;
-    float mod_err = Basic_Math_Modulus_Normalization(err, 2.0f * PI);
-    if (To_Zero_Nearest_Flag)
-    {
-        Target_Angle = Rx_Data.Now_Angle + mod_err;
-        To_Zero_Nearest_Flag = false;
-    }
-    else
-    {
-        return;
-    }
+    Rx_Data_Row.CircleAngle = (float)(temp_circleAngle_raw+1) *0.01f/Reducer_Ratio * BASIC_MATH_DEG_TO_RAD;
 }

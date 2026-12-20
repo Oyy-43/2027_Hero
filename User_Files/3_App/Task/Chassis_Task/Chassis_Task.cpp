@@ -52,9 +52,6 @@ bool red_minus_flag = false;
 bool green_minus_flag = false;
 bool blue_minus_flag = true;
 
-// 全局初始化完成标志位
-bool init_finished = false;
-
 RAM_D2_BUFFER uint16_t test_count = 0;
 
 RAM_D2_BUFFER float Sin_Out=0.0f;

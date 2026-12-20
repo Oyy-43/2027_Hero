@@ -7,14 +7,15 @@
 #include "1_Middleware/Algorithm/PID/alg_pid.h"
 #include "1_Middleware/Algorithm/Basic/alg_basic.h"
 #include "1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.h"
-
+#include "1_Middleware/Algorithm/Feedforward/alg_fedfward.h"
 
 /* Exported macros -----------------------------------------------------------*/
 #define MF_Current_Mapping 0.008056640625               //  33/4096
 #define MG_Current_Mapping 0.01611328125                //  66/4096
 #define MF_Torque_to_Current_Mapping 153.236f           //  2048/0.81/16.5
-#define MG_Torque_to_Current_Mapping 409.6f             //  1 / (MG_Current_Mapping * 0.15152 Nm/A)
-#define Encoder_To_Rad_18Bit 0.0000958753f              //  2*PI/65535
+#define MG_Torque_Constant 0.16f                        // MG6010E-i6v3电机轴扭矩常数，单位：Nm/A
+#define MG_Torque_to_Current_Mapping (1.0f / (MG_Current_Mapping * MG_Torque_Constant)) // 单位：协议电流刻度/Nm
+#define Encoder_To_Rad_18Bit 0.0000958738f              //  2*PI/65536，16位编码器每圈65536个计数
 /* Exported types ------------------------------------------------------------*/
 /**
  * @brief 瓴控状态
@@ -122,6 +123,7 @@ struct Struct_Motor_LK_Rx_Data
     float Torque;
     float Now_Angle;
     float Filtered_Now_Angle;
+    float Total_Angle;
     float Now_Omega;
     float Filtered_Now_Omega;
     uint16_t Encoder;
@@ -227,6 +229,8 @@ public:
     // PID角速度环控制
     PID_TypeDef PID_Omega;
 
+    Feedforward Feedforward_Cal;
+
     Class_Filter_Frequency<> Filter_Angle;
 
     Class_Filter_Frequency<> Filter_Omega;
@@ -247,11 +251,11 @@ public:
 
     inline float Get_Now_Omega() const;
 
+    inline float Get_Target_Omega() const;
+
     inline uint16_t Get_Now_Encoder() const;
 
     inline float Get_Now_Angle() const;
-
-    inline void Set_To_Zero_Nearest_Flag();
 
     inline void Set_Target_Torque(const float &__Target_Torque);
 
@@ -259,13 +263,17 @@ public:
 
     inline void Set_Target_Omega(const float &__Target_Omega);
 
+    inline void Set_Feedforward_Torque(const float &__Feedforward_Torque);
+
+    inline void Set_Disableflag(const bool &__Disable_Flag);
+
     void CAN_RxCpltCallback();
 
     void TIM_100ms_Alive_PeriodElapsedCallback();
 
     void TIM_Calculate_PeriodElapsedCallback();
 
-    void TIM_1ms_PeriodElapsedCallback();
+    void TIM_Calculate_WithParam_PeriodElapsedCallback(const float __Now_Angle,const float __Now_Omega);
 
 protected:
     //初始化相关变量
@@ -290,7 +298,10 @@ protected:
     uint8_t Tx_Data[8];
 
     //内部变量
- 
+
+    //失能标志位(置1时，输出力矩为0)
+    bool Disable_Flag = false;
+
     // 当前时刻的电机接收flag
     uint32_t Flag = 0;
     // 前一时刻的电机接收flag
@@ -308,12 +319,12 @@ protected:
     // 写变量
 
     // 读写变量
-    // 电机就近回零标志位
-    bool To_Zero_Nearest_Flag = false;
+
     // 电机接收到的原始数据
     Struct_Motor_LK_CAN_Rx_Data_Row Rx_Data_Row;
-    float Last_Single_Angle = 0.0f;
-    bool Angle_Initialized = false;
+    int32_t Last_Encoder = -1;
+    int32_t Encoder_Turn_Count = 0;
+
     // 电机控制方式
     Enum_Motor_LK_Control_Method Motor_LK_Control_Method = Motor_LK_Control_Method_ANGLE;
     // 目标的角度, rad
@@ -348,8 +359,6 @@ protected:
     void Data_MultiAngle_Process();
 
     void Data_CircleAngle_Process();
-
-    void Motor_To_Zero_Nearest();
 
     void PID_Cal();
 
@@ -432,22 +441,13 @@ inline uint16_t Class_Motor_LK::Get_Now_Encoder() const
 }
 
 /**
- * @brief 获取电机角度 单位：°
+ * @brief 获取电机单圈角度，单位：rad
  *
  * @return float 电机角度
  */
 inline float Class_Motor_LK::Get_Now_Angle() const
 {
     return (Rx_Data.Now_Angle);
-}
-
-/**
- * @brief 设置电机就近回零标志位
- *
- */
-inline void Class_Motor_LK::Set_To_Zero_Nearest_Flag()
-{
-    To_Zero_Nearest_Flag = true;
 }
 
 /**
@@ -478,6 +478,36 @@ inline void Class_Motor_LK::Set_Target_Omega(const float &__Target_Omega)
 inline void Class_Motor_LK::Set_Target_Torque(const float &__Target_Torque)
 {
     Target_Torque = __Target_Torque;
+}
+
+/**
+ * @brief 获取电机目标角度
+ *
+ * @return float 电机目标角度
+ */
+inline float Class_Motor_LK::Get_Target_Omega() const
+{
+    return (Target_Omega);
+}
+
+/**
+ * @brief 设置电机前馈扭矩
+ * 
+ * @param __Feedforward_Torque 前馈扭矩
+ */
+inline void Class_Motor_LK::Set_Feedforward_Torque(const float &__Feedforward_Torque)
+{
+    Feedforward_Torque = __Feedforward_Torque;
+}
+
+/**
+ * @brief 设置电机失能标志位
+ * 
+ * @param __Disable_Flag 失能标志位
+ */
+inline void Class_Motor_LK::Set_Disableflag(const bool &__Disable_Flag)
+{
+    Disable_Flag = __Disable_Flag;
 }
 
 #endif //  __DRV_MOTOR_LK_H__ 

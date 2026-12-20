@@ -45,7 +45,8 @@ Class_Motor_DJI_C620 Motor_DJI_C620[3];
 Class_Motor_DM_Normal Motor_DM_4340P;
 Class_Motor_DM_Normal Motor_PitchJ1_8009P;
 Class_Motor_DM_Normal Motor_PitchJ2_4340P;
-Class_Motor_DM_Normal Motor_DM_8009;
+// Class_Motor_DM_Normal Motor_DM_8009;
+
 Combine_FSM Combine_Control;
 Class_Dial Dial_Control;
 Class_Shoot Shoot_Control;
@@ -55,6 +56,7 @@ float gyro_yaw= 0.0f;
 float eul_pitch = 0.0f;
 float eul_yaw = 0.0f;
 float J1_testtorque = 0.0f;
+float MG_testtorque = 0.0f;
 
 /* Private variables ---------------------------------------------------------*/
     
@@ -67,7 +69,10 @@ bool green_minus_flag = false;
 bool blue_minus_flag = true;
 
 // 全局初始化完成标志位
-bool init_finished = false;
+extern "C"
+{
+    bool init_finished = false;
+}
 
 RAM_D2_BUFFER uint16_t test_count = 0;
 
@@ -129,9 +134,15 @@ void CAN2_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 {
     switch (Header.Identifier)
     {
-        case (0x15):
+        // case (0x15):
+        // {
+        //     Motor_DM_8009.CAN_RxCpltCallback();
+
+        //     break;
+        // }
+        case (0x141):
         {
-            Motor_DM_8009.CAN_RxCpltCallback();
+            Motor_Yaw_MG6010E.CAN_RxCpltCallback();
 
             break;
         }
@@ -199,7 +210,7 @@ void Task500ms_Callback()
 {
     Tele_TIM_PeriodElapsedCallback();
 
-    static uint8_t j1_ticks = 0;
+    // static uint8_t j1_ticks = 0;
     // if (++j1_ticks == 20) // 20 × 500 ms = 10 s
     // {
     //     j1_ticks = 0;
@@ -322,7 +333,7 @@ void Task_Init()
     BSP_Power.Set_Power(true, true, true);
 
     //低速斜坡测试
-    Slope_J1_Angle.Init(0.0006f, 0.0006f, Slope_First_TARGET);
+    Slope_J1_Angle.Init(0.000925f, 0.000925f, Slope_First_TARGET);
 
     //发射模块初始化
     // Shoot_Control.Shoot_Init(&Motor_DJI_C620[0],1.2f,0.05f,0.05f,Slope_First_REAL);
@@ -356,9 +367,14 @@ void Motor_Init()
 {
     Motor_DM_4340P.Init(&hfdcan1,0x21, 0x11, Motor_DM_Control_Method_NORMAL_MIT_Position,12.5f,10.0f,28.0f,0.0f,0.0f,false);
 
-    Motor_DM_8009.Init(&hfdcan2,0x15, 0x05, Motor_DM_Control_Method_NORMAL_MIT_Omega,3.14f,20.0f,45.0f,0.0f,0.0f,true);
+    // Motor_DM_8009.Init(&hfdcan2,0x15, 0x05, Motor_DM_Control_Method_NORMAL_MIT_Omega,3.14f,20.0f,45.0f,0.0f,0.0f,true);
 
-    Motor_PitchJ1_8009P.Init(&hfdcan1,0x22, 0x12, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,45.0f,40.0f,0.0f,0.0f,false);
+    Motor_Yaw_MG6010E.Init(&hfdcan2,Motor_LK_ID_0x141,MG,Motor_LK_Control_Method_ANGLE,0.0f,1.0f);
+    Motor_Yaw_MG6010E.Feedforward_Cal.Init(0.5f,0.0f,0.02f,0.042f,0.065f,0.01f,0.0f,0.0f,0.0f);
+    PID_Init(&Motor_Yaw_MG6010E.PID_Omega,5.28f,0.0f,0.0f,0.001f,0.98f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
+    PID_Init(&Motor_Yaw_MG6010E.PID_Angle,26.0f,0.0f,0.0f,0.001f,16.50f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
+
+    Motor_PitchJ1_8009P.Init(&hfdcan1,0x22, 0xc, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,45.0f,40.0f,0.0f,0.0f,false);
 
     Motor_PitchJ2_4340P.Init(&hfdcan2,0x16,0x06,Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,10.0f,28.0f,0.0f,0.0f,false);
     
@@ -367,8 +383,8 @@ void Motor_Init()
     PID_Init(&Motor_PitchJ1_8009P.PID_Angle,10.0f,0.5f,0.0f,0.001f,15.0f,0.5f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
     // Motor_DM_8009.SMC.Init(20.0f, 1.0f, 20.0f, 1.0f, 1.0f,0.000f,20.0f,0.0f,1.0f,1.5f,SMC_Control_Type_Position,Exponential_rate,Sign,None);
 
-    Motor_DM_8009.Feedforward_Cal.Init(2.0f, 0.0f, 0.225f, 0.2f, 0.1f, 0.05f, 0.0f, 0.0f, 0.0f);
-    PID_Init(&Motor_DM_8009.PID_Omega,20.0f,3.0f,0.0f,0.001f,5.0f,0.0f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
+    // Motor_DM_8009.Feedforward_Cal.Init(2.0f, 0.0f, 0.225f, 0.2f, 0.1f, 0.05f, 0.0f, 0.0f, 0.0f);
+    // PID_Init(&Motor_DM_8009.PID_Omega,20.0f,3.0f,0.0f,0.001f,5.0f,0.0f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
     // PID_Init(&Motor_DM_8009.PID_Angle,10.0f,0.0f,0.0f,0.001f,0.00f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
 
                                                                                      //0.6  -0.557
@@ -381,7 +397,7 @@ void Motor_Init()
 
     Motor_PitchJ1_8009P.CAN_Send_Enter();
 
-    Motor_DM_8009.CAN_Send_Enter();
+    // Motor_DM_8009.CAN_Send_Enter();
     
     Motor_PitchJ2_4340P.CAN_Send_Enter();
 
@@ -426,8 +442,10 @@ void Wave_Output()
         // ALG_Sin_Generate(&Sin_Out, 2.0f, -100.0f, 1000.0f);
         // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 0.415f,1.5f,1000.0f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f, Motor_PitchJ2_4340P.Get_Now_Omega(), eul_pitch));
-        // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.9f, 1000.0f);
-        Motor_PitchJ1_8009P.Set_Target_Angle(Slope_J1_Angle.TIM_Calculate_GetOut(0.9f,Motor_PitchJ1_8009P.Get_Now_Angle()));
+        // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.5f, 1000.0f);
+        // Sin_Out += -((RC_Data_Transfer.Left_Joystick_Y / 820.0f)* 0.001875f);
+        // Motor_Yaw_MG6010E.Set_Target_Angle(Sin_Out);
+        Motor_PitchJ1_8009P.Set_Target_Angle(Slope_J1_Angle.TIM_Calculate_GetOut(1.85f,Motor_PitchJ1_8009P.Get_Now_Angle()));
         // Motor_PitchJ2_4340P.Set_Target_Angle((RC_Data_Transfer.Left_Joystick_X/1640.0f)*0.7f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
         // if(Sin_Out <= 0.35f)
@@ -450,6 +468,7 @@ void Wave_Output()
     }
     else
     {
+        // Motor_Yaw_MG6010E.Set_Target_Angle(Sin_Out);
         Motor_PitchJ1_8009P.Set_Target_Angle(Slope_J1_Angle.TIM_Calculate_GetOut(0.01f,Motor_PitchJ1_8009P.Get_Now_Angle()));
         // Motor_DM_8009.Set_Target_Angle(0.0f);
         // Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
@@ -486,6 +505,24 @@ void J1_8009pControl()
     }
 }
 
+void Yaw_MG6010EControl(const float __NowTarget,const float __NowOmega)
+{
+    if(RC_Data_Transfer.Lever_SA_Status != Lever_DOWN)
+    {
+        Motor_Yaw_MG6010E.Set_Disableflag(true);
+        Motor_Yaw_MG6010E.TIM_Calculate_WithParam_PeriodElapsedCallback(__NowTarget,__NowOmega);
+    }
+    else
+    {
+        Motor_Yaw_MG6010E.Set_Disableflag(false);
+        test_Target_Angle += -((RC_Data_Transfer.Left_Joystick_Y / 820.0f)* 0.001875f);
+        Motor_Yaw_MG6010E.Set_Target_Angle(test_Target_Angle);
+        Motor_Yaw_MG6010E.Set_Feedforward_Torque(Motor_Yaw_MG6010E.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_Yaw_MG6010E.Get_Target_Omega(),0.0f));
+        Motor_Yaw_MG6010E.TIM_Calculate_WithParam_PeriodElapsedCallback(__NowTarget,__NowOmega);
+    }
+
+}
+
 void Gimbal_Task_Func(void *argument)
 {
 
@@ -504,14 +541,10 @@ void Gimbal_Task_Func(void *argument)
 
         eul_yaw = HI12_IMU.Yaw() * BASIC_MATH_DEG_TO_RAD;
 
+        // Motor_Yaw_MG6010E.Set_Target_Torque(MG_testtorque);
+        Yaw_MG6010EControl(eul_yaw,gyro_yaw);
+
         J1_8009pControl();
-
-        Motor_DM_8009.Set_Feedforward_Torque(Motor_DM_8009.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_DM_8009.Get_Target_Omega(),eul_yaw));
-        // Motor_DM_8009.TIM_IMU_Send_PeriodElapsedCallback(HI12_IMU.Yaw() * BASIC_MATH_DEG_TO_RAD,HI12_IMU.GyrZ() * BASIC_MATH_DEG_TO_RAD);
-        Motor_DM_8009.TIM_Send_PeriodElapsedCallback();
-
-        
-
 
         Motor_PitchJ2_4340P.Set_Feedforward_Torque(Motor_PitchJ2_4340P.Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_PitchJ2_4340P.Get_Target_Omega(),-eul_pitch));
         Motor_PitchJ2_4340P.TIM_IMU_Send_PeriodElapsedCallback(eul_pitch,gyro_pitch);

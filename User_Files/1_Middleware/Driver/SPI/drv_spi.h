@@ -62,7 +62,13 @@ struct Struct_SPI_Manage_Object
 
 /* Exported variables ---------------------------------------------------------*/
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern bool init_finished;
+#ifdef __cplusplus
+}
+#endif
 
 extern struct Struct_SPI_Manage_Object SPI1_Manage_Object;
 extern struct Struct_SPI_Manage_Object SPI2_Manage_Object;

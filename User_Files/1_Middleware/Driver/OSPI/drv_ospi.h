@@ -55,7 +55,13 @@ struct Struct_OSPI_Manage_Object
 
 /* Exported variables ---------------------------------------------------------*/
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern bool init_finished;
+#ifdef __cplusplus
+}
+#endif
 
 extern struct Struct_OSPI_Manage_Object OSPI1_Manage_Object;
 extern struct Struct_OSPI_Manage_Object OSPI2_Manage_Object;

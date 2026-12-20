@@ -59,7 +59,13 @@ struct Struct_USB_Manage_Object
 
 /* Exported variables --------------------------------------------------------*/
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern bool init_finished;
+#ifdef __cplusplus
+}
+#endif
 
 extern struct Struct_USB_Manage_Object USB0_Manage_Object;
 
