@@ -140,12 +140,6 @@ void CAN2_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 
         //     break;
         // }
-        case (0x141):
-        {
-            Motor_Yaw_MG6010E.CAN_RxCpltCallback();
-
-            break;
-        }
         case (0x16):
         {
             Motor_PitchJ2_4340P.CAN_RxCpltCallback();
@@ -176,6 +170,10 @@ void CAN3_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
     if(Header.Identifier == G2C_commun.Return_Rx_ID())
     {
         G2C_commun.unpacked_data(Header);
+    }
+    if(Header.Identifier == 0x141)
+    {
+        Motor_Yaw_MG6010E.CAN_RxCpltCallback();
     }
 }
 /**
@@ -299,7 +297,7 @@ void Task_Init()
     CAN_Init(&hfdcan1, CAN1_Callback);
     CAN_Init(&hfdcan2, CAN2_Callback);
     // 云台与底盘板间通信
-    CAN_Init(&hfdcan3, nullptr);
+    CAN_Init(&hfdcan3, CAN3_Callback);
 
     //电机的初始化
     Motor_Init();
@@ -369,7 +367,7 @@ void Motor_Init()
 
     // Motor_DM_8009.Init(&hfdcan2,0x15, 0x05, Motor_DM_Control_Method_NORMAL_MIT_Omega,3.14f,20.0f,45.0f,0.0f,0.0f,true);
 
-    Motor_Yaw_MG6010E.Init(&hfdcan2,Motor_LK_ID_0x141,MG,Motor_LK_Control_Method_ANGLE,0.0f,1.0f);
+    Motor_Yaw_MG6010E.Init(&hfdcan3,Motor_LK_ID_0x141,MG,Motor_LK_Control_Method_ANGLE,0.0f,1.0f);
     Motor_Yaw_MG6010E.Feedforward_Cal.Init(0.5f,0.0f,0.02f,0.042f,0.065f,0.01f,0.0f,0.0f,0.0f);
     PID_Init(&Motor_Yaw_MG6010E.PID_Omega,5.28f,0.0f,0.0f,0.001f,0.98f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
     PID_Init(&Motor_Yaw_MG6010E.PID_Angle,26.0f,0.0f,0.0f,0.001f,16.50f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
