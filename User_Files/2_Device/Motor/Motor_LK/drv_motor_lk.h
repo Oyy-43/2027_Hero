@@ -14,7 +14,7 @@
 #define MG_Current_Mapping 0.01611328125                //  66/4096
 #define MF_Torque_to_Current_Mapping 153.236f           //  2048/0.81/16.5
 #define MG_Torque_to_Current_Mapping 204.8f             //  0.01611328125 * 0.062
-#define Encoder_To_Rad_18Bit 0.0000958753f              //  2*PI/65535
+#define Encoder_To_Rad_16Bit 0.0000958738f              //  2*PI/65536
 /* Exported types ------------------------------------------------------------*/
 /**
  * @brief 瓴控状态

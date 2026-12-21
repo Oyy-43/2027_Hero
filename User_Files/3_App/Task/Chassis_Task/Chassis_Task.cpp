@@ -34,6 +34,8 @@
 #include "steer_control.h"
 #include "Chassis_PowerControl/Chassis_PowerControl.h"
 #include "3_App/Data_Transfer/App_DataTransfer.h"
+#include "3_App/Data_Transfer/B2B_communication/app_c2gcommun.h"
+#include "1_Middleware/Algorithm/Basic/alg_basic.h"
 
 /* Private macros ------------------------------------------------------------*/
 
@@ -46,6 +48,7 @@ Steer_Chassis_Control Steer_Chassis;
 Class_Chassis_PowerControl Chassis_PowerControl;
 Class_Slope Slope_VX,Slope_VY,Slope_VW,Slope_F1,Slope_F2,Slope_B;
 float cmd_vx,cmd_vy,cmd_vw;
+float chassis_vx,chassis_vy;
 float test_angleL, test_angleR = 0.0f;
 /* Private variables ---------------------------------------------------------*/
 
@@ -153,7 +156,15 @@ void CAN2_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 
 void CAN3_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 {
-    return ;
+    switch (Header.Identifier)
+    {
+        case(0x01):
+        {
+            Class_C2G_Communication.unpacked_data(Buffer);
+
+            break;
+        }
+    }
 }
 /**
  * @brief 每3600s调用一次
@@ -276,6 +287,7 @@ void Task_Init()
     // 电机的CAN
     CAN_Init(&hfdcan1, CAN1_Callback);
     CAN_Init(&hfdcan2, CAN2_Callback);
+    CAN_Init(&hfdcan3, CAN3_Callback);
 
     //电源ADC的初始化
     HAL_ADCEx_Calibration_Start(&hadc1, ADC_CALIB_OFFSET, ADC_SINGLE_ENDED);
@@ -283,7 +295,7 @@ void Task_Init()
     // flash的OSPI
 
     //电机滤波器初始化
-    Filter_Init_All();
+    // Filter_Init_All();
 
     //斜波规划器初始化
     Slope_VX.Init(0.08f, 0.8f, Slope_First_REAL);
@@ -322,7 +334,7 @@ void Task_Init()
     BSP_Power.Set_Power(true, true, true);
 
     //底盘初始化
-    Steer_Chassis.Init(6.0f, 0.1f, 0.4f, 0.4f,59.0f);
+    Steer_Chassis.Init(5.8f, 0.1f, 0.4f, 0.4f,59.0f);
 
     // 标记初始化完成
     init_finished = true;
@@ -374,11 +386,11 @@ void Motor_Init()
  */
 void PID_Init_All()
 {   
-    //底盘轮向电机PID参数初始化
-    PID_Init(&Motor_C620[0].PID_Omega,6.0f ,0.55, 0.05, 0.002f,0.175f,1.25f,0.0f,2.5f,0,0,0,0,Integral_Limit);   //0.15
-    PID_Init(&Motor_C620[1].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.175f,1.25f,0.0f,2.5f,0,0,0,0,Integral_Limit);
-    PID_Init(&Motor_C620[2].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.175f,1.25f,0.0f,2.5f,0,0,0,0,Integral_Limit);
-    PID_Init(&Motor_C620[3].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.175f,1.25f,0.0f,2.5f,0,0,0,0,Integral_Limit);
+    //底盘轮向电机PID参数初始化                            //  0.175f 1.25 0.0 2.5f
+    PID_Init(&Motor_C620[0].PID_Omega,6.0f ,0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);   //0.15
+    PID_Init(&Motor_C620[1].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Motor_C620[2].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Motor_C620[3].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
 
     //抬升电机的PID参数初始化
     PID_Init(&Motor_DM_6216[0].PID_Omega,12.0f, 2.5f, 0.00f, 0.002f,3.00f,7.50f,0.00f,0.00f,0.0f,0.0f,0,0,Integral_Limit);
@@ -459,10 +471,16 @@ void Chassis_Control_Task()
     cmd_vy = Slope_VY.TIM_Calculate_GetOut((float)(-rc_channels.ch[0]) / 1640.0f,Steer_Chassis.Get_Chassis_Now_Velocity_Y());
     cmd_vw = Slope_VW.TIM_Calculate_GetOut((float)-rc_channels.ch[3] / 390.0f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
 
-    Steer_Chassis.Set_Target_Velocity(cmd_vx, cmd_vy, cmd_vw);
+    const float yaw_angle = Basic_Math_Modulus_Normalization(Class_C2G_Communication.Return_Yaw_Angle(), 2.0f * PI);
+    const float cos_yaw = arm_cos_f32(yaw_angle);
+    const float sin_yaw = arm_sin_f32(yaw_angle);
+    const float chassis_vx = cos_yaw * cmd_vx + sin_yaw * cmd_vy;
+    const float chassis_vy = -sin_yaw * cmd_vx + cos_yaw * cmd_vy;
 
-    Steer_Chassis.TIM_Calculate_PeriodElapsedCallback(Motor_C620[0].Get_Now_Filtered_Omega(),Motor_C620[1].Get_Now_Filtered_Omega(),-Motor_C620[2].Get_Now_Filtered_Omega(),
-    -Motor_C620[3].Get_Now_Filtered_Omega(),Motor_DM_6220[0].Get_Now_Angle(),Motor_DM_6220[1].Get_Now_Angle(),Motor_DM_6220[2].Get_Now_Angle(),Motor_DM_6220[3].Get_Now_Angle());
+    Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, cmd_vw);
+
+    Steer_Chassis.TIM_Calculate_PeriodElapsedCallback(Motor_C620[0].Get_Now_Omega(),Motor_C620[1].Get_Now_Omega(),-Motor_C620[2].Get_Now_Omega(),
+    -Motor_C620[3].Get_Now_Omega(),Motor_DM_6220[0].Get_Now_Angle(),Motor_DM_6220[1].Get_Now_Angle(),Motor_DM_6220[2].Get_Now_Angle(),Motor_DM_6220[3].Get_Now_Angle());
 
     Motor_C620[0].Set_Target_Torque(Steer_Chassis.Get_Motor_Target_Torque()[0]);
     Motor_C620[1].Set_Target_Torque(Steer_Chassis.Get_Motor_Target_Torque()[1]);

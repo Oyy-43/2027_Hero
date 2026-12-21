@@ -174,7 +174,7 @@ void Class_Chassis_LiftControl::Lift_Event_Update()
     FsmStatus.Current_time = SYS_Timestamp.Get_Now_Microsecond();
     FsmStatus.State_time = FsmStatus.Current_time - FsmStatus.Begin_time;
     FsmStatus.Event = Chassis_lift_event_NONE;
-    if(FsmStatus.Status == Chassis_lift_status_IDLE && Remote_Data_Transfer.Remote_Key_CH12.Key_Status == Remote_Key_Status_TRIG_FREE_PRESSED )
+    if(FsmStatus.Status == Chassis_lift_status_IDLE && (Class_C2G_Communication.Return_Chassis_TargetStatus()) == Chassis_TargetStatus_Frontlift)
     {
         FsmStatus.Event = Chassis_lift_event_Front_UP;
     }
@@ -187,7 +187,7 @@ void Class_Chassis_LiftControl::Lift_Event_Update()
             FsmStatus.Event = Chassis_lift_event_Front_UPdone;
         }
     }
-    if(FsmStatus.Status == Chassis_lift_status_Front_Up && Remote_Data_Transfer.Remote_Key_CH13.Key_Status == Remote_Key_Status_TRIG_FREE_PRESSED)
+    if(FsmStatus.Status == Chassis_lift_status_Front_Up && (Class_C2G_Communication.Return_Chassis_TargetStatus()) == Chassis_TargetStatus_FrontliftBacklift)
     {
         FsmStatus.Event = Chassis_lift_event_Lift_UP;
     }
@@ -201,7 +201,7 @@ void Class_Chassis_LiftControl::Lift_Event_Update()
             FsmStatus.Event = Chassis_lift_event_Lift_UPdone;
         }
     }
-    if(FsmStatus.Status == Chassis_lift_status_Lift_Up && Remote_Data_Transfer.Remote_Key_CH12.Key_Status == Remote_Key_Status_TRIG_PRESSED_FREE)
+    if(FsmStatus.Status == Chassis_lift_status_Lift_Up && (Class_C2G_Communication.Return_Chassis_TargetStatus()) == Chassis_TargetStatus_FrontDoneBacklift)
     {
         FsmStatus.Event = Chassis_lift_event_Front_Down;
     }
@@ -214,7 +214,7 @@ void Class_Chassis_LiftControl::Lift_Event_Update()
             FsmStatus.Event = Chassis_lift_event_Front_DownDone;
         }
     }
-    if(FsmStatus.Status == Chassis_lift_status_Front_Down && Remote_Data_Transfer.Remote_Key_CH13.Key_Status == Remote_Key_Status_TRIG_PRESSED_FREE)
+    if(FsmStatus.Status == Chassis_lift_status_Front_Down && (Class_C2G_Communication.Return_Chassis_TargetStatus()) == Chassis_TargetStatus_Idle)
     {
         FsmStatus.Event = Chassis_lift_event_Back_Revoke; 
     }

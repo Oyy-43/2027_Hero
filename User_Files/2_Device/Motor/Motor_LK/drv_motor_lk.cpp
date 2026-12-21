@@ -146,7 +146,7 @@ void Class_Motor_LK::Data_Process()
 
     if (angle_updated)
     {
-        float single_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_18Bit;
+        float single_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_16Bit;
         if (!Angle_Initialized)
         {
             Rx_Data.Now_Angle = single_angle;
