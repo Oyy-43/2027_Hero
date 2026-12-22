@@ -48,7 +48,7 @@ Steer_Chassis_Control Steer_Chassis;
 Class_Chassis_PowerControl Chassis_PowerControl;
 Class_Slope Slope_VX,Slope_VY,Slope_VW,Slope_F1,Slope_F2,Slope_B;
 float cmd_vx,cmd_vy,cmd_vw;
-
+float chassis_vx,chassis_vy,chassis_vw;
 float test_angleL, test_angleR = 0.0f;
 /* Private variables ---------------------------------------------------------*/
 
@@ -446,18 +446,18 @@ void Wave_Output()
         // ALG_Sin_Generate(&Sin_Out, 1.5f, 3.5f,1000.0f);
         // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 1.66f,1.8f,1000.0f);
         // Motor_DM_6220[0].Set_Target_Angle(Sin_Out);
-        ALG_Value_Toggle_Periodic(&Sin_Out, 3.8f,0.0f,3.0f,1000.0f);
-        // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, sizeof(k_sweep_table)/sizeof(k_sweep_table[0]), 1.8f, 1000.0f);
+        // ALG_Value_Toggle_Periodic(&Sin_Out, 3.8f,0.0f,3.0f,1000.0f);
+        ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.5f, 1000.0f);
         // Motor_DM_6216[2].Set_Target_Omega(Sin_Out);
-        Motor_DM_6216[2].Set_Target_Angle(Sin_Out);
+        chassis_vx = Sin_Out;
         // Motor_DM_6216[2].Set_Control_Torque(Sin_Out+Motor_DM_6216[2].Constant_Feedforward_Torque);        
         // cmd_vy = Sin_Out;
      }
     else
     {
-        Sin_Out = 0.0f;
         // cmd_vy = 0.0f;
-        Motor_DM_6216[2].Set_Target_Angle(0.0f);
+        // Motor_DM_6216[2].Set_Target_Angle(0.0f);
+        chassis_vx = 0.0f;
         // Motor_DM_6220[2].Set_Target_Angle(0.0f);
         // Motor_DM_6216[2].Set_Target_Omega(0.0f);
         // Motor_DM_6216[2].Set_Control_Torque(0.0f+Motor_DM_6216[2].Constant_Feedforward_Torque);     
@@ -473,8 +473,9 @@ void Chassis_Control_Task()
     const float yaw_angle = Basic_Math_Modulus_Normalization(Class_C2G_Communication.Return_Yaw_Angle(), 2.0f * PI);
     const float cos_yaw = arm_cos_f32(yaw_angle);
     const float sin_yaw = arm_sin_f32(yaw_angle);
-    const float chassis_vx = cos_yaw * cmd_vx + sin_yaw * cmd_vy;
-    const float chassis_vy = -sin_yaw * cmd_vx + cos_yaw * cmd_vy;
+    // chassis_vx = cos_yaw * cmd_vx + sin_yaw * cmd_vy;
+    chassis_vy = -sin_yaw * cmd_vx + cos_yaw * cmd_vy;
+
 
 
     Steer_Chassis.Set_Chassis_Control_Mode(Class_C2G_Communication.Return_Chassis_TargetMode());
@@ -488,19 +489,19 @@ void Chassis_Control_Task()
         }
         case Chassis_Control_Mode_Normal:
         {
-            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.0f);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx,0.0f,0.0f);
             break;
         }
         case Chassis_Control_Mode_Follow:
         {
-            const float chassis_vw = PID_Calculate(&Steer_Chassis.PID_Follow, Class_C2G_Communication.Return_Yaw_Angle(),0.0f);
+            chassis_vw = PID_Calculate(&Steer_Chassis.PID_Follow, Class_C2G_Communication.Return_Yaw_Angle(),0.0f);
             Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, chassis_vw);
             break;
         }
         case Chassis_Control_Mode_Gyring:
         {
-            Slope_VW.TIM_Calculate_GetOut(0.5f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
-            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.5f);
+            chassis_vw =Slope_VW.TIM_Calculate_GetOut(0.0f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.0f);
             break;
         }
         default:
