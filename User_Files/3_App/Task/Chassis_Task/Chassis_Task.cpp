@@ -467,9 +467,8 @@ void Wave_Output()
 
 void Chassis_Control_Task()
 {
-    cmd_vx = Slope_VX.TIM_Calculate_GetOut((float)rc_channels.ch[1] / 1640.0f,Steer_Chassis.Get_Chassis_Now_Velocity_X());
-    cmd_vy = Slope_VY.TIM_Calculate_GetOut((float)(-rc_channels.ch[0]) / 1640.0f,Steer_Chassis.Get_Chassis_Now_Velocity_Y());
-    cmd_vw = Slope_VW.TIM_Calculate_GetOut((float)-rc_channels.ch[3] / 390.0f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
+    cmd_vx = Slope_VX.TIM_Calculate_GetOut(Class_C2G_Communication.Return_Right_Joystick_X(),Steer_Chassis.Get_Chassis_Now_Velocity_X());
+    cmd_vy = Slope_VY.TIM_Calculate_GetOut(Class_C2G_Communication.Return_Right_Joystick_Y(),Steer_Chassis.Get_Chassis_Now_Velocity_Y());
 
     const float yaw_angle = Basic_Math_Modulus_Normalization(Class_C2G_Communication.Return_Yaw_Angle(), 2.0f * PI);
     const float cos_yaw = arm_cos_f32(yaw_angle);
@@ -500,6 +499,7 @@ void Chassis_Control_Task()
         }
         case Chassis_Control_Mode_Gyring:
         {
+            Slope_VW.TIM_Calculate_GetOut(0.5f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
             Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.5f);
             break;
         }
