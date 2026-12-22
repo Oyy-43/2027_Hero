@@ -308,4 +308,26 @@ float Basic_Math_Modulus_Normalization(float x, float modulus)
     return (tmp - modulus / 2.0f);
 }
 
+/**
+ * @brief 求符号函数
+ *
+ * @param x 输入
+ * @return float 输出
+ */
+float Basic_Math_Sign(float x)
+{
+    if (x > 0.0f)
+    {
+        return (1.0f);
+    }
+    else if (x < 0.0f)
+    {
+        return (-1.0f);
+    }
+    else
+    {
+        return (0.0f);
+    }
+}
+
 /************************ COPYRIGHT(C) USTC-ROBOWALKER **************************/

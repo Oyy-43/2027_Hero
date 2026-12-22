@@ -40,6 +40,8 @@ class Steer_Chassis_Control : public Class_Chassis_Control
 
     inline const float *Get_Steer_Target_Angle() const;   //四个舵轮有效目标角(已按最小转角策略更新)
 
+    inline 
+
     //运动学逆解，从底盘的目标速度和旋转速度求出每个动力轮的目标速度
     void Chassis_to_Motors();
 

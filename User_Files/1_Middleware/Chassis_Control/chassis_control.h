@@ -68,6 +68,8 @@ class Class_Chassis_Control
 
     _PID_TypeDef PID_Spin;    //旋转速度PID
 
+    _PID_TypeDef PID_Follow;     //底盘跟随模式下的旋转速度PID
+
     inline void Set_X_Target(const float &__Target_Velocity_X);
 
     inline void Set_Y_Target(const float &__Target_Velocity_Y);
@@ -77,6 +79,8 @@ class Class_Chassis_Control
     inline float *Get_Motor_Target_Torque();
 
     inline float *Get_Motor_Target_Omega();
+
+    inline Enum_Chassis_Control_Mode Get_Chassis_Control_Mode() const;
 
     void Init();
 
@@ -139,6 +143,16 @@ inline float *Class_Chassis_Control::Get_Motor_Target_Torque()
 inline float *Class_Chassis_Control::Get_Motor_Target_Omega()
 {
     return (Chassis_Data.Motor_Target_Omega);
+}
+
+/**
+ * @brief 获取底盘控制模式
+ *
+ * @return Enum_Chassis_Control_Mode 底盘控制模式
+ */
+inline Enum_Chassis_Control_Mode Class_Chassis_Control::Get_Chassis_Control_Mode() const
+{
+    return Chassis_Control_Mode;
 }
 
 #endif //__CHASSIS_CONTROL_H__

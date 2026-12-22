@@ -37,10 +37,11 @@ void Class_B2B_Communication::unpacked_data(uint8_t *Buffer)
     G2C_Receiveddata1.Right_Joystick_X = static_cast<int16_t>((static_cast<uint16_t>(Buffer[0]) << 8) |static_cast<uint16_t>(Buffer[1]));
     G2C_Receiveddata1.Right_Joystick_Y = static_cast<int16_t>((static_cast<uint16_t>(Buffer[2]) << 8) |static_cast<uint16_t>(Buffer[3]));
     G2C_Receiveddata1.Chassis_TargetStatus =static_cast<E_Chassis_targetstatus>(Buffer[4]);
-    G2C_Receiveddata1.Chassis_TargetMode =static_cast<E_Chassis_targetmode>(Buffer[5]);
+    G2C_Receiveddata1.Chassis_TargetMode =static_cast<Enum_Chassis_Control_Mode>(Buffer[5]);
     G2C_Receiveddata1.yaw_encoder = static_cast<uint16_t>((static_cast<uint16_t>(Buffer[6]) << 8) |static_cast<uint16_t>(Buffer[7]));
 
-    G2C_Receiveddata1.Yaw_Angle = (float)G2C_Receiveddata1.yaw_encoder * Encoder_To_Rad_16Bit;
+    const float encoder_angle = (float)G2C_Receiveddata1.yaw_encoder * Encoder_To_Rad_16Bit;
+    G2C_Receiveddata1.Yaw_Angle = fmodf(2.0f * PI - encoder_angle, 2.0f * PI);
     if (G2C_Receiveddata1.Yaw_Angle < 0.0f)
     {
         G2C_Receiveddata1.Yaw_Angle += 2.0f * PI;

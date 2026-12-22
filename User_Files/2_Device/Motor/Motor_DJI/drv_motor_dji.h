@@ -7,6 +7,7 @@
 #include "1_Middleware/Algorithm/PID/alg_pid.h"
 #include "1_Middleware/Algorithm/Basic/alg_basic.h"
 #include "1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.h"
+#include "1_Middleware/Algorithm/Feedforward/alg_fedfward.h"
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
@@ -384,9 +385,11 @@ public:
 
     _PID_TypeDef PID_Omega;
 
+    Feedforward Feedforward_Cal;
+
     Class_Filter_Frequency<> Filter_Angle;
 
-    Class_Filter_Frequency<12> Filter_Omega;
+    Class_Filter_Frequency<1> Filter_Omega;
 
     // 前馈的扭矩, Nm
     float Feedforward_Torque = 0.0f;
@@ -499,6 +502,8 @@ protected:
     float Target_Omega = 0.0f;
     // 目标的扭矩, Nm
     float Target_Torque = 0.0f;
+    // 设定的目标扭矩, Nm
+    float Set_Torque = 0.0f;
     // 前馈的速度, rad/s
     float Feedforward_Omega = 0.0f;
 

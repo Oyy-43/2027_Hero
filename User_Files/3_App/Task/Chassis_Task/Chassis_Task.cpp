@@ -42,13 +42,13 @@
 /* Private types -------------------------------------------------------------*/
 Class_Motor_DJI_C620 Motor_C620[4];
 Class_Motor_DM_Normal Motor_DM_6220[4];
-Class_Motor_DM_Normal Motor_DM_6216[3];
+Class_Motor_DM_Normal  Motor_DM_6216[3];
 
 Steer_Chassis_Control Steer_Chassis;
 Class_Chassis_PowerControl Chassis_PowerControl;
 Class_Slope Slope_VX,Slope_VY,Slope_VW,Slope_F1,Slope_F2,Slope_B;
 float cmd_vx,cmd_vy,cmd_vw;
-float chassis_vx,chassis_vy;
+
 float test_angleL, test_angleR = 0.0f;
 /* Private variables ---------------------------------------------------------*/
 
@@ -361,9 +361,9 @@ void Motor_Init()
     Motor_C620[2].Init(&hfdcan2, Motor_DJI_ID_0x203, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.145f);
     Motor_C620[3].Init(&hfdcan2, Motor_DJI_ID_0x204, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.155f);
 
-    Motor_DM_6216[0].Init(&hfdcan2, 0x15, 0x5, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,0.0f,false);  //MAX:27,50
-    Motor_DM_6216[1].Init(&hfdcan2, 0x16, 0x6, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,0.0f,false);
-    Motor_DM_6216[2].Init(&hfdcan2, 0x17, 0x7, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.5f,-0.1782f,false);
+    Motor_DM_6216[0].Init(&hfdcan2, 0x15, 0x5, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);  //MAX:27,50
+    Motor_DM_6216[1].Init(&hfdcan2, 0x16, 0x6, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);
+    Motor_DM_6216[2].Init(&hfdcan2, 0x17, 0x7, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);
 
     Motor_DM_6220[0].Init(&hfdcan1, 0x11, 0x01, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
     Motor_DM_6220[1].Init(&hfdcan1, 0x12, 0x02, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
@@ -477,6 +477,37 @@ void Chassis_Control_Task()
     const float chassis_vx = cos_yaw * cmd_vx + sin_yaw * cmd_vy;
     const float chassis_vy = -sin_yaw * cmd_vx + cos_yaw * cmd_vy;
 
+
+    Steer_Chassis.Set_Chassis_Control_Mode(Class_C2G_Communication.Return_Chassis_TargetMode());
+
+    switch (Steer_Chassis.Get_Chassis_Control_Mode())
+    {
+        case Chassis_Control_Mode_Stop:
+        {
+            Steer_Chassis.Set_Target_Velocity(0.0f,0.0f,0.0f);
+            break;
+        }
+        case Chassis_Control_Mode_Normal:
+        {
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.0f);
+            break;
+        }
+        case Chassis_Control_Mode_Follow:
+        {
+            const float chassis_vw = PID_Calculate(&Steer_Chassis.PID_Follow, Class_C2G_Communication.Return_Yaw_Angle(),0.0f);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, chassis_vw);
+            break;
+        }
+        case Chassis_Control_Mode_Gyring:
+        {
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.5f);
+            break;
+        }
+        default:
+            Steer_Chassis.Set_Target_Velocity(0.0f, 0.0f, 0.0f);
+            break;
+    }
+
     Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, cmd_vw);
 
     Steer_Chassis.TIM_Calculate_PeriodElapsedCallback(Motor_C620[0].Get_Now_Omega(),Motor_C620[1].Get_Now_Omega(),-Motor_C620[2].Get_Now_Omega(),
@@ -497,11 +528,6 @@ void Chassis_Control_Task()
     Motor_DM_6220[1].Set_Target_Angle(-Steer_Chassis.Get_Steer_Target_Angle()[1]);
     Motor_DM_6220[2].Set_Target_Angle(-Steer_Chassis.Get_Steer_Target_Angle()[2]);
     Motor_DM_6220[3].Set_Target_Angle(-Steer_Chassis.Get_Steer_Target_Angle()[3]);
-    // const bool steering_enabled = Class_LiftControl.FsmStatus.Status == Chassis_lift_status_IDLE;
-    // Motor_DM_6220[0].Set_Target_Angle(steering_enabled ? -Steer_Chassis.Get_Steer_Target_Angle()[0] : 0.0f);
-    // Motor_DM_6220[1].Set_Target_Angle(steering_enabled ? -Steer_Chassis.Get_Steer_Target_Angle()[1] : 0.0f);
-    // Motor_DM_6220[2].Set_Target_Angle(steering_enabled ? -Steer_Chassis.Get_Steer_Target_Angle()[2] : 0.0f);
-    // Motor_DM_6220[3].Set_Target_Angle(steering_enabled ? -Steer_Chassis.Get_Steer_Target_Angle()[3] : 0.0f);
 }
 
 void Motor_6220SendMessage(void)

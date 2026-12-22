@@ -1,7 +1,7 @@
 #pragma once
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-
+#include "1_Middleware/Chassis_Control/chassis_control.h"
 
 /* Exported macros -----------------------------------------------------------*/
 
@@ -20,12 +20,6 @@ enum E_Chassis_targetstatus
     Chassis_TargetStatus_FrontDoneBacklift,
 };
 
-enum E_Chassis_targetmode
-{
-    Normal_Mode = 0,
-    Follow_Mode,
-    Gyro_Mode,
-};
 
 /**
  * @brief 云台向底盘发送的数据
@@ -36,7 +30,7 @@ struct S_G2Ccommundata
     int16_t Right_Joystick_X;
     int16_t Right_Joystick_Y;
     E_Chassis_targetstatus Chassis_TargetStatus;
-    E_Chassis_targetmode Chassis_TargetMode;
+    Enum_Chassis_Control_Mode Chassis_TargetMode;
     uint16_t yaw_encoder;
     float Yaw_Angle;
 };
@@ -68,7 +62,7 @@ public:
 
     inline E_Chassis_targetstatus Return_Chassis_TargetStatus();
 
-    inline E_Chassis_targetmode Return_Chassis_TargetMode();
+    inline Enum_Chassis_Control_Mode Return_Chassis_TargetMode();
 
     inline float Return_Yaw_Angle();
 
@@ -100,7 +94,7 @@ inline E_Chassis_targetstatus Class_B2B_Communication::Return_Chassis_TargetStat
     return G2C_Receiveddata1.Chassis_TargetStatus;
 }
 
-inline E_Chassis_targetmode Class_B2B_Communication::Return_Chassis_TargetMode()
+inline Enum_Chassis_Control_Mode Class_B2B_Communication::Return_Chassis_TargetMode()
 {
     return G2C_Receiveddata1.Chassis_TargetMode;
 }
