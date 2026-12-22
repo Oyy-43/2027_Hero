@@ -22,11 +22,16 @@ enum E_Chassis_targetstatus
     Chassis_TargetStatus_FrontDoneBacklift,
 };
 
-enum E_Chassis_targetmode
+/**
+ * @brief 底盘控制模式
+ *
+ */
+enum Enum_Chassis_Control_Mode
 {
-    Normal_Mode = 0,
-    Follow_Mode,
-    Gyro_Mode,
+    Chassis_Control_Mode_Stop = 0,
+    Chassis_Control_Mode_Normal,
+    Chassis_Control_Mode_Follow,
+    Chassis_Control_Mode_Gyring,
 };
 
 struct S_communication_parameters
@@ -56,7 +61,7 @@ public:
         //决策底盘状态
     E_Chassis_targetstatus Decide_Chassis_TargetStatus();
         //决策底盘模式
-    E_Chassis_targetmode Decide_Chassis_TargetMode();
+    Enum_Chassis_Control_Mode Decide_Chassis_TargetMode();
         //发送遥控器数据
     void Send_RemoteControl_Data();
 
@@ -67,7 +72,7 @@ private:
     //云台版目标发送数据
     E_Chassis_targetstatus Chassis_TargetStatus = Chassis_TargetStatus_Idle;
 
-    E_Chassis_targetmode Chassis_TargetMode = Normal_Mode;
+    Enum_Chassis_Control_Mode Chassis_TargetMode = Chassis_Control_Mode_Normal;
 };
 
 /* Exported function declarations --------------------------------------------*/

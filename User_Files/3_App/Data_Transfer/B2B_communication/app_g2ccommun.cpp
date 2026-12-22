@@ -78,19 +78,27 @@ E_Chassis_targetstatus Class_B2B_Communication::Decide_Chassis_TargetStatus()
     return Chassis_TargetStatus;
 }
 
-E_Chassis_targetmode Class_B2B_Communication::Decide_Chassis_TargetMode()
+Enum_Chassis_Control_Mode Class_B2B_Communication::Decide_Chassis_TargetMode()
 {
-    if(RC_Data_Transfer.Lever_SB_Status == Lever_MID)
+
+    if(RC_Data_Transfer.Lever_SB_Status != Lever_DOWN)
     {
-        Chassis_TargetMode = Normal_Mode;
+        Chassis_TargetMode = Chassis_Control_Mode_Stop;
     }
-    else if(RC_Data_Transfer.Lever_SA_Status == Lever_UP)
+    else
     {
-        Chassis_TargetMode = Follow_Mode;
-    }
-    else if(RC_Data_Transfer.Lever_SA_Status == Lever_DOWN)
-    {
-        Chassis_TargetMode = Gyro_Mode;
+        if(RC_Data_Transfer.Lever_SC_Status == Lever_MID)
+        {
+            Chassis_TargetMode = Chassis_Control_Mode_Normal;
+        }
+        else if(RC_Data_Transfer.Lever_SC_Status == Lever_UP)
+        {
+            Chassis_TargetMode = Chassis_Control_Mode_Follow;
+        }
+        else if(RC_Data_Transfer.Lever_SC_Status == Lever_DOWN)
+        {
+            Chassis_TargetMode = Chassis_Control_Mode_Gyring;
+        }
     }
     return Chassis_TargetMode;
 }

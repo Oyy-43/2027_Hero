@@ -8,17 +8,7 @@
 /* Exported macros -----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
-/**
- * @brief 底盘控制模式
- *
- */
-enum Enum_Chassis_Control_Mode
-{
-    Chassis_Control_Mode_Stop = 0,
-    Chassis_Control_Mode_Normal,
-    Chassis_Control_Mode_Follow,
-    Chassis_Control_Mode_Gyring,
-};
+
 
 /**
  * @brief 底盘数据结构

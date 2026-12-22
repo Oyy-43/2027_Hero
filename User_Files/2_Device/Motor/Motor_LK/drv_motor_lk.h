@@ -15,7 +15,7 @@
 #define MF_Torque_to_Current_Mapping 153.236f           //  2048/0.81/16.5
 #define MG_Torque_Constant 0.16f                        // MG6010E-i6v3电机轴扭矩常数，单位：Nm/A
 #define MG_Torque_to_Current_Mapping (1.0f / (MG_Current_Mapping * MG_Torque_Constant)) // 单位：协议电流刻度/Nm
-#define Encoder_To_Rad_18Bit 0.0000958738f              //  2*PI/65536，16位编码器每圈65536个计数
+#define Encoder_To_Rad_16Bit 0.0000958738f              //  2*PI/65536，16位编码器每圈65536个计数
 /* Exported types ------------------------------------------------------------*/
 /**
  * @brief 瓴控状态

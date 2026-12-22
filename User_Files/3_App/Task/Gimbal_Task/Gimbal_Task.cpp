@@ -33,7 +33,6 @@
 #include "3_App/Task/Gimbal_Task/Dial/Dial_Control.h"
 #include "3_App/Task/Gimbal_Task/Combination/combine.h"
 #include <stdbool.h>
-#include "steer_control.h"
 #include "Shoot/Shoot_Control.h"
 #include "2_Device/IMU/HiPUNC/Hi12_MI1.h"
 
@@ -111,12 +110,6 @@ void CAN1_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 
             break;
         }
-        case (0x21):
-        {
-            Motor_DM_4340P.CAN_RxCpltCallback();
-
-            break;
-        }
         case (0x22):
         {
             Motor_PitchJ1_8009P.CAN_RxCpltCallback();
@@ -175,7 +168,12 @@ void CAN3_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
     {
         Motor_Yaw_MG6010E.CAN_RxCpltCallback();
     }
+    if(Header.Identifier == 0x20)
+    {
+        Motor_DM_4340P.CAN_RxCpltCallback();
+    }
 }
+
 /**
  * @brief 每3600s调用一次
  *
@@ -363,7 +361,7 @@ void Task_Loop()
  */
 void Motor_Init()
 {
-    Motor_DM_4340P.Init(&hfdcan1,0x21, 0x11, Motor_DM_Control_Method_NORMAL_MIT_Position,12.5f,10.0f,28.0f,0.0f,0.0f,false);
+    Motor_DM_4340P.Init(&hfdcan3,0x20, 0x0A, Motor_DM_Control_Method_NORMAL_MIT_Position,12.5f,10.0f,28.0f,0.0f,0.0f,false);
 
     // Motor_DM_8009.Init(&hfdcan2,0x15, 0x05, Motor_DM_Control_Method_NORMAL_MIT_Omega,3.14f,20.0f,45.0f,0.0f,0.0f,true);
 
@@ -372,7 +370,7 @@ void Motor_Init()
     PID_Init(&Motor_Yaw_MG6010E.PID_Omega,5.28f,0.0f,0.0f,0.001f,0.98f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
     PID_Init(&Motor_Yaw_MG6010E.PID_Angle,26.0f,0.0f,0.0f,0.001f,16.50f,0.00f,0.00f,0.00f,0.0f,0.0f,0.0f,0.0f,None);
 
-    Motor_PitchJ1_8009P.Init(&hfdcan1,0x22, 0xc, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,45.0f,40.0f,0.0f,0.0f,false);
+    Motor_PitchJ1_8009P.Init(&hfdcan1,0x22, 0x0C, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,45.0f,40.0f,0.0f,0.0f,false);
 
     Motor_PitchJ2_4340P.Init(&hfdcan2,0x16,0x06,Motor_DM_Control_Method_NORMAL_MIT_Position,3.14f,10.0f,28.0f,0.0f,0.0f,false);
     

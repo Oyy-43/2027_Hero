@@ -113,13 +113,13 @@ void Class_Motor_LK::Data_Process()
                 }
             }
             Last_Encoder = Rx_Data_Row.Encoder;
-            const float encoder_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_18Bit / Reducer_Ratio;
+            const float encoder_angle = (float)Rx_Data_Row.Encoder * Encoder_To_Rad_16Bit / Reducer_Ratio;
             Rx_Data.Now_Angle = fmodf(2.0f * PI - encoder_angle, 2.0f * PI);
             if (Rx_Data.Now_Angle < 0.0f)
             {
                 Rx_Data.Now_Angle += 2.0f * PI;
             }
-            Rx_Data.Total_Angle = -((float)Encoder_Turn_Count * 65536.0f + (float)Rx_Data_Row.Encoder) * Encoder_To_Rad_18Bit / Reducer_Ratio;
+            Rx_Data.Total_Angle = -((float)Encoder_Turn_Count * 65536.0f + (float)Rx_Data_Row.Encoder) * Encoder_To_Rad_16Bit / Reducer_Ratio;
             if (Filter_Angle.Init_Flag)
             {
                 Filter_Angle.Set_Now(Rx_Data.Now_Angle);
