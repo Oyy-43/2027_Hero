@@ -268,7 +268,7 @@ void Task1ms_Callback()
     // 喂狗
     TIM_1ms_IWDG_PeriodElapsedCallback();
 
-    // Wave_Output();
+    Wave_Output();
 }
 
 /**
@@ -334,7 +334,7 @@ void Task_Init()
     BSP_Power.Set_Power(true, true, true);
 
     //底盘初始化
-    Steer_Chassis.Init(5.8f, 0.1f, 0.4f, 0.4f,59.0f);
+    Steer_Chassis.Init(6.0f, 0.1f, 0.4f, 0.4f,59.0f);
 
     // 标记初始化完成
     init_finished = true;
@@ -356,19 +356,19 @@ void Task_Loop()
  */
 void Motor_Init()
 {
-    Motor_C620[0].Init(&hfdcan2, Motor_DJI_ID_0x201, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.145f);
-    Motor_C620[1].Init(&hfdcan2, Motor_DJI_ID_0x202, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.145f);
-    Motor_C620[2].Init(&hfdcan2, Motor_DJI_ID_0x203, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.145f);
-    Motor_C620[3].Init(&hfdcan2, Motor_DJI_ID_0x204, Motor_DJI_Control_Method_OMEGA, 15.7647058f, 0.155f);
+    Motor_C620[0].Init(&hfdcan2, Motor_DJI_ID_0x201, Motor_DJI_Control_Method_OMEGA, 15.7647058f);
+    Motor_C620[1].Init(&hfdcan2, Motor_DJI_ID_0x202, Motor_DJI_Control_Method_OMEGA, 15.7647058f);
+    Motor_C620[2].Init(&hfdcan2, Motor_DJI_ID_0x203, Motor_DJI_Control_Method_OMEGA, 15.7647058f);
+    Motor_C620[3].Init(&hfdcan2, Motor_DJI_ID_0x204, Motor_DJI_Control_Method_OMEGA, 15.7647058f);
 
     Motor_DM_6216[0].Init(&hfdcan2, 0x15, 0x5, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);  //MAX:27,50
     Motor_DM_6216[1].Init(&hfdcan2, 0x16, 0x6, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);
     Motor_DM_6216[2].Init(&hfdcan2, 0x17, 0x7, Motor_DM_Control_Method_NORMAL_MIT_Position,6.28319f,40.0f,70.0f,0.0f,0.0f,false);
 
-    Motor_DM_6220[0].Init(&hfdcan1, 0x11, 0x01, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
-    Motor_DM_6220[1].Init(&hfdcan1, 0x12, 0x02, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
-    Motor_DM_6220[2].Init(&hfdcan1, 0x13, 0x03, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
-    Motor_DM_6220[3].Init(&hfdcan1, 0x14, 0x04, Motor_DM_Control_Method_NORMAL_MIT_Position,3.141593f,45.0f,10.0f);
+    Motor_DM_6220[0].Init(&hfdcan1, 0x11, 0x01, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14159f,45.0f,10.0f);
+    Motor_DM_6220[1].Init(&hfdcan1, 0x12, 0x02, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14159f,45.0f,10.0f);
+    Motor_DM_6220[2].Init(&hfdcan1, 0x13, 0x03, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14159f,45.0f,10.0f);
+    Motor_DM_6220[3].Init(&hfdcan1, 0x14, 0x04, Motor_DM_Control_Method_NORMAL_MIT_Position,3.14159f,45.0f,10.0f);
 
     Motor_DM_6220[0].CAN_Send_Enter();
     Motor_DM_6220[1].CAN_Send_Enter();
@@ -386,11 +386,16 @@ void Motor_Init()
  */
 void PID_Init_All()
 {   
+    Motor_C620[0].Feedforward_Cal.Init(0.5f, 0.0f, 0.047103f, 0.071482f, 0.5f,0.01f,0.0f,0.0f,0.0f);
+    Motor_C620[1].Feedforward_Cal.Init(0.5f, 0.0f, 0.047103f, 0.071482f, 0.5f,0.01f,0.0f,0.0f,0.0f);
+    Motor_C620[2].Feedforward_Cal.Init(0.5f, 0.0f, 0.047103f, 0.071482f, 0.5f,0.01f,0.0f,0.0f,0.0f);
+    Motor_C620[3].Feedforward_Cal.Init(0.5f, 0.0f, 0.047103f, 0.071482f, 0.5f,0.01f,0.0f,0.0f,0.0f);
+
     //底盘轮向电机PID参数初始化                            //  0.175f 1.25 0.0 2.5f
-    PID_Init(&Motor_C620[0].PID_Omega,6.0f ,0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);   //0.15
-    PID_Init(&Motor_C620[1].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
-    PID_Init(&Motor_C620[2].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
-    PID_Init(&Motor_C620[3].PID_Omega,6.0f, 0.55, 0.05, 0.002f,0.00f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Motor_C620[0].PID_Omega,6.0f ,0.0, 0.00, 0.002f,0.50f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);   //0.15
+    PID_Init(&Motor_C620[1].PID_Omega,6.0f, 0.0, 0.00, 0.002f,0.50f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Motor_C620[2].PID_Omega,6.0f, 0.0, 0.00, 0.002f,0.50f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
+    PID_Init(&Motor_C620[3].PID_Omega,6.0f, 0.0, 0.00, 0.002f,0.50f,0.00f,0.0f,0.0f,0,0,0,0,Integral_Limit);
 
     //抬升电机的PID参数初始化
     PID_Init(&Motor_DM_6216[0].PID_Omega,12.0f, 2.5f, 0.00f, 0.002f,3.00f,7.50f,0.00f,0.00f,0.0f,0.0f,0,0,Integral_Limit);
@@ -443,13 +448,14 @@ void Wave_Output()
     }
      if(press_count%2==1)
      {
-        // ALG_Sin_Generate(&Sin_Out, 1.5f, 3.5f,1000.0f);
+        ALG_Sin_Generate(&Sin_Out, 1.5f, 1.0f,1000.0f);
         // ALG_Sin_Sweep_Generate(&Sin_Out, 0.1f, 50.0f, 1.66f,1.8f,1000.0f);
         // Motor_DM_6220[0].Set_Target_Angle(Sin_Out);
         // ALG_Value_Toggle_Periodic(&Sin_Out, 3.8f,0.0f,3.0f,1000.0f);
-        ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.5f, 1000.0f);
+        // ALG_Sin_Step_Sweep_Generate(&Sin_Out, k_sweep_table, K_SWEEP_TABLE_SIZE, 0.5f, 1000.0f);
         // Motor_DM_6216[2].Set_Target_Omega(Sin_Out);
-        chassis_vx = Sin_Out;
+        chassis_vw = Sin_Out;
+        // Motor_C620[1].Set_Target_Omega(Sin_Out);
         // Motor_DM_6216[2].Set_Control_Torque(Sin_Out+Motor_DM_6216[2].Constant_Feedforward_Torque);        
         // cmd_vy = Sin_Out;
      }
@@ -457,7 +463,8 @@ void Wave_Output()
     {
         // cmd_vy = 0.0f;
         // Motor_DM_6216[2].Set_Target_Angle(0.0f);
-        chassis_vx = 0.0f;
+        chassis_vw = 0.0f;
+        // Motor_C620[1].Set_Target_Omega(0.0f);
         // Motor_DM_6220[2].Set_Target_Angle(0.0f);
         // Motor_DM_6216[2].Set_Target_Omega(0.0f);
         // Motor_DM_6216[2].Set_Control_Torque(0.0f+Motor_DM_6216[2].Constant_Feedforward_Torque);     
@@ -467,18 +474,19 @@ void Wave_Output()
 
 void Chassis_Control_Task()
 {
-    cmd_vx = Slope_VX.TIM_Calculate_GetOut(Class_C2G_Communication.Return_Right_Joystick_X(),Steer_Chassis.Get_Chassis_Now_Velocity_X());
-    cmd_vy = Slope_VY.TIM_Calculate_GetOut(Class_C2G_Communication.Return_Right_Joystick_Y(),Steer_Chassis.Get_Chassis_Now_Velocity_Y());
+    cmd_vx = Slope_VX.TIM_Calculate_GetOut((Class_C2G_Communication.Return_Right_Joystick_X()/1640.0f),Steer_Chassis.Get_Chassis_Now_Velocity_X());
+    cmd_vy = Slope_VY.TIM_Calculate_GetOut((-Class_C2G_Communication.Return_Right_Joystick_Y()/1640.0f),Steer_Chassis.Get_Chassis_Now_Velocity_Y());
 
     const float yaw_angle = Basic_Math_Modulus_Normalization(Class_C2G_Communication.Return_Yaw_Angle(), 2.0f * PI);
     const float cos_yaw = arm_cos_f32(yaw_angle);
     const float sin_yaw = arm_sin_f32(yaw_angle);
-    // chassis_vx = cos_yaw * cmd_vx + sin_yaw * cmd_vy;
-    chassis_vy = -sin_yaw * cmd_vx + cos_yaw * cmd_vy;
+    chassis_vx = cos_yaw * cmd_vx - sin_yaw * cmd_vy;
+    chassis_vy = sin_yaw * cmd_vx + cos_yaw * cmd_vy;
 
 
 
     Steer_Chassis.Set_Chassis_Control_Mode(Class_C2G_Communication.Return_Chassis_TargetMode());
+    // Steer_Chassis.Set_Chassis_Control_Mode(Chassis_Control_Mode_Normal);
 
     switch (Steer_Chassis.Get_Chassis_Control_Mode())
     {
@@ -489,7 +497,7 @@ void Chassis_Control_Task()
         }
         case Chassis_Control_Mode_Normal:
         {
-            Steer_Chassis.Set_Target_Velocity(chassis_vx,0.0f,0.0f);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx,chassis_vy,0.0f);
             break;
         }
         case Chassis_Control_Mode_Follow:
@@ -509,7 +517,7 @@ void Chassis_Control_Task()
             break;
     }
 
-    Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, cmd_vw);
+    Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, chassis_vw);
 
     Steer_Chassis.TIM_Calculate_PeriodElapsedCallback(Motor_C620[0].Get_Now_Omega(),Motor_C620[1].Get_Now_Omega(),-Motor_C620[2].Get_Now_Omega(),
     -Motor_C620[3].Get_Now_Omega(),Motor_DM_6220[0].Get_Now_Angle(),Motor_DM_6220[1].Get_Now_Angle(),Motor_DM_6220[2].Get_Now_Angle(),Motor_DM_6220[3].Get_Now_Angle());
@@ -523,6 +531,11 @@ void Chassis_Control_Task()
     Motor_C620[1].Set_Target_Omega(Steer_Chassis.Get_Motor_Target_Omega()[1]);
     Motor_C620[2].Set_Target_Omega(-Steer_Chassis.Get_Motor_Target_Omega()[2]);
     Motor_C620[3].Set_Target_Omega(-Steer_Chassis.Get_Motor_Target_Omega()[3]);
+
+    Motor_C620[0].Set_Feedforward_Torque(Motor_C620[0].Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_C620[0].Get_Target_Omega(),0.0f));
+    Motor_C620[1].Set_Feedforward_Torque(Motor_C620[1].Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_C620[1].Get_Target_Omega(),0.0f));
+    Motor_C620[2].Set_Feedforward_Torque(Motor_C620[2].Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_C620[2].Get_Target_Omega(),0.0f));
+    Motor_C620[3].Set_Feedforward_Torque(Motor_C620[3].Feedforward_Cal.Feedforward_Calculate(0.0f,Motor_C620[3].Get_Target_Omega(),0.0f));
 
     //舵轮的坐标系其实和底盘的坐标系Z轴是相反的，所以这里要取负号
     Motor_DM_6220[0].Set_Target_Angle(-Steer_Chassis.Get_Steer_Target_Angle()[0]);
