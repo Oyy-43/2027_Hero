@@ -18,6 +18,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 uint8_t G2C_remotecontrol_data[8] = {0};
+uint8_t G2C_remotecontrol_data2[8] = {0};
 /* Private function declarations ---------------------------------------------*/
 void Class_B2B_Communication::Init(E_boardtype __boardtype, FDCAN_HandleTypeDef *hcan,const uint8_t &__CAN_Rx_ID, const uint8_t &__CAN_Tx_ID)
 {
@@ -35,6 +36,7 @@ void Class_B2B_Communication::send_data()
         {
             //发送遥控器数据和底盘目标状态值
             Send_RemoteControl_Data();
+            Send_RemoteControl_Data2();
         }
         break;
         default:
@@ -116,6 +118,20 @@ void Class_B2B_Communication::Send_RemoteControl_Data()
     G2C_remotecontrol_data[6] = (uint8_t)(yaw_encoder >> 8);
     G2C_remotecontrol_data[7] = (uint8_t)(yaw_encoder & 0xFF);
     CAN_Transmit_Data(Parameters.hcan, Parameters.CAN_Tx_ID, G2C_remotecontrol_data, 8);
+}
+
+void Class_B2B_Communication::Send_RemoteControl_Data2()
+{
+    G2C_remotecontrol_data2[0] = (uint8_t)(RC_Data_Transfer.Left_Knob >> 8);
+    G2C_remotecontrol_data2[1] = (uint8_t)(RC_Data_Transfer.Left_Knob & 0xFF);
+    G2C_remotecontrol_data2[2] = 0;
+    G2C_remotecontrol_data2[3] = 0;
+    G2C_remotecontrol_data2[4] = 0;
+    G2C_remotecontrol_data2[5] = 0;
+    G2C_remotecontrol_data2[6] = 0;
+    G2C_remotecontrol_data2[7] = 0;
+
+    CAN_Transmit_Data(Parameters.hcan, Parameters.CAN_Tx_ID+1, G2C_remotecontrol_data2, 8);
 }
 /* Function prototypes -------------------------------------------------------*/
 

@@ -65,6 +65,8 @@ public:
         //发送遥控器数据
     void Send_RemoteControl_Data();
 
+    void Send_RemoteControl_Data2();
+
 private:
     //该通讯类绑定的板子类型和CAN句柄
     S_communication_parameters Parameters;
