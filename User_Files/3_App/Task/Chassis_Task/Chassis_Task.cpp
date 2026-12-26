@@ -164,6 +164,13 @@ void CAN3_Callback(FDCAN_RxHeaderTypeDef &Header, uint8_t *Buffer)
 
             break;
         }
+
+        case(0x02):
+        {
+            Class_C2G_Communication.unpacked_data2(Buffer);
+
+            break;
+        }
     }
 }
 /**
@@ -301,8 +308,9 @@ void Task_Init()
     Slope_VX.Init(0.08f, 0.8f, Slope_First_REAL);
     Slope_VY.Init(0.08f, 0.8f, Slope_First_REAL);
     Slope_VW.Init(0.08f, 0.8f, Slope_First_REAL);
-    Slope_F1.Init(0.01f, 0.01f, Slope_First_REAL);
-    Slope_F2.Init(0.01f, 0.01f, Slope_First_REAL);
+    Slope_F1.Init(0.0075f, 0.0075f, Slope_First_REAL);
+    Slope_F2.Init(0.0075f, 0.0075f, Slope_First_REAL);
+    Slope_B.Init(0.005f, 0.005f, Slope_First_TARGET);
     
     //电机初始化
     Motor_Init();
@@ -474,8 +482,9 @@ void Wave_Output()
 
 void Chassis_Control_Task()
 {
-    cmd_vx = Slope_VX.TIM_Calculate_GetOut((Class_C2G_Communication.Return_Right_Joystick_X()/1640.0f),Steer_Chassis.Get_Chassis_Now_Velocity_X());
-    cmd_vy = Slope_VY.TIM_Calculate_GetOut((-Class_C2G_Communication.Return_Right_Joystick_Y()/1640.0f),Steer_Chassis.Get_Chassis_Now_Velocity_Y());
+    cmd_vx = Slope_VX.TIM_Calculate_GetOut((Class_C2G_Communication.Return_Right_Joystick_X()/820.0f),Steer_Chassis.Get_Chassis_Now_Velocity_X());
+    cmd_vy = Slope_VY.TIM_Calculate_GetOut((-Class_C2G_Communication.Return_Right_Joystick_Y()/820.0f),Steer_Chassis.Get_Chassis_Now_Velocity_Y());
+    cmd_vw = Slope_VW.TIM_Calculate_GetOut((-Class_C2G_Communication.Return_Left_Knob()/820.0f),Steer_Chassis.Get_Chassis_Now_Velocity_W());
 
     const float yaw_angle = Basic_Math_Modulus_Normalization(Class_C2G_Communication.Return_Yaw_Angle(), 2.0f * PI);
     const float cos_yaw = arm_cos_f32(yaw_angle);
@@ -497,19 +506,19 @@ void Chassis_Control_Task()
         }
         case Chassis_Control_Mode_Normal:
         {
-            Steer_Chassis.Set_Target_Velocity(chassis_vx,chassis_vy,0.0f);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx,chassis_vy,cmd_vw);
             break;
         }
         case Chassis_Control_Mode_Follow:
         {
             chassis_vw = PID_Calculate(&Steer_Chassis.PID_Follow, Class_C2G_Communication.Return_Yaw_Angle(),0.0f);
-            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, chassis_vw);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy,cmd_vw+chassis_vw);
             break;
         }
         case Chassis_Control_Mode_Gyring:
         {
             chassis_vw =Slope_VW.TIM_Calculate_GetOut(0.0f,Steer_Chassis.Get_Chassis_Now_Velocity_W());
-            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, 0.0f);
+            Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy,cmd_vw+chassis_vw);
             break;
         }
         default:
@@ -517,7 +526,7 @@ void Chassis_Control_Task()
             break;
     }
 
-    Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, chassis_vw);
+    Steer_Chassis.Set_Target_Velocity(chassis_vx, chassis_vy, cmd_vw+chassis_vw);
 
     Steer_Chassis.TIM_Calculate_PeriodElapsedCallback(Motor_C620[0].Get_Now_Omega(),Motor_C620[1].Get_Now_Omega(),-Motor_C620[2].Get_Now_Omega(),
     -Motor_C620[3].Get_Now_Omega(),Motor_DM_6220[0].Get_Now_Angle(),Motor_DM_6220[1].Get_Now_Angle(),Motor_DM_6220[2].Get_Now_Angle(),Motor_DM_6220[3].Get_Now_Angle());
@@ -556,6 +565,7 @@ void Motor_6216SendMessage(void)
 {   
     Motor_DM_6216[0].Set_Target_Angle(Slope_F1.TIM_Calculate_GetOut(Motor_DM_6216[0].Get_Slope_Target_Angle(),Motor_DM_6216[0].Get_Now_Angle()));
     Motor_DM_6216[1].Set_Target_Angle(Slope_F2.TIM_Calculate_GetOut(Motor_DM_6216[1].Get_Slope_Target_Angle(),Motor_DM_6216[1].Get_Now_Angle()));
+    Motor_DM_6216[2].Set_Target_Angle(Slope_B.TIM_Calculate_GetOut(Motor_DM_6216[2].Get_Slope_Target_Angle(),Motor_DM_6216[2].Get_Now_Angle()));
     Motor_DM_6216[0].TIM_Send_PeriodElapsedCallback();
     Motor_DM_6216[1].TIM_Send_PeriodElapsedCallback();
     Motor_DM_6216[2].TIM_Send_PeriodElapsedCallback();

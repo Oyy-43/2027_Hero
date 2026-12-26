@@ -35,6 +35,11 @@ struct S_G2Ccommundata
     float Yaw_Angle;
 };
 
+struct S_G2Ccommundata2
+{
+    int16_t Left_Knob;
+};
+
 struct S_communication_parameters
 {
     E_boardtype boardtype;
@@ -54,11 +59,15 @@ public:
 
     void unpacked_data(uint8_t *Buffer);
 
+    void unpacked_data2(uint8_t *Buffer);
+
     inline uint8_t Return_Rx_ID();
 
     inline int16_t Return_Right_Joystick_X();
 
     inline int16_t Return_Right_Joystick_Y();
+
+    inline int16_t Return_Left_Knob();
 
     inline E_Chassis_targetstatus Return_Chassis_TargetStatus();
 
@@ -72,6 +81,8 @@ private:
     
     //底盘板接收数据
     S_G2Ccommundata G2C_Receiveddata1;
+
+    S_G2Ccommundata2 G2C_Receiveddata2;
 };
 /* Exported function declarations --------------------------------------------*/
 inline uint8_t Class_B2B_Communication::Return_Rx_ID()
@@ -87,6 +98,11 @@ inline int16_t Class_B2B_Communication::Return_Right_Joystick_X()
 inline int16_t Class_B2B_Communication::Return_Right_Joystick_Y()
 {
     return G2C_Receiveddata1.Right_Joystick_Y;
+}
+
+inline int16_t Class_B2B_Communication::Return_Left_Knob()
+{
+    return G2C_Receiveddata2.Left_Knob;
 }
 
 inline E_Chassis_targetstatus Class_B2B_Communication::Return_Chassis_TargetStatus()

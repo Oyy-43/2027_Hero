@@ -20212,6 +20212,7 @@ Discarded input sections
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .group         0x00000000        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .group         0x00000000        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
@@ -20366,8 +20367,6 @@ Discarded input sections
                 0x00000000      0x100 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .data.Chassis_PowerControl
                 0x00000000       0x6c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .bss.Slope_B   0x00000000       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .bss.cmd_vw    0x00000000        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss.test_angleL
                 0x00000000        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss.test_angleR
@@ -20779,7 +20778,6 @@ Discarded input sections
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .group         0x00000000        0x8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .group         0x00000000        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .group         0x00000000        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .group         0x00000000        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
@@ -20918,8 +20916,6 @@ Discarded input sections
  .data          0x00000000        0x0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .bss           0x00000000        0x0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .text._ZNK21Class_Motor_DM_Normal13Get_Now_AngleEv
-                0x00000000       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .text._ZN21Class_Motor_DM_Normal16Set_Target_AngleERKf
                 0x00000000       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .text._ZN25Class_Chassis_LiftControl9Lift_InitEv
                 0x00000000       0x4c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
@@ -22286,7 +22282,7 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 0x08000000                g_pfnVectors
                 0x080002cc                        . = ALIGN (0x4)
 
-.text           0x080002d0    0x2329c
+.text           0x080002d0    0x233e4
                 0x080002d0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080002d0      0x378 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
@@ -24059,489 +24055,497 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
  .text._ZN23Class_B2B_Communication13unpacked_dataEPh
                 0x0801e138       0xe8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
                 0x0801e138                Class_B2B_Communication::unpacked_data(unsigned char*)
+ .text._ZN23Class_B2B_Communication14unpacked_data2EPh
+                0x0801e220       0x38 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+                0x0801e220                Class_B2B_Communication::unpacked_data2(unsigned char*)
  .text._Z16allocate_tx_dataPK19FDCAN_HandleTypeDefRK17Enum_Motor_DJI_IDRK25Enum_Motor_DJI_Motor_Type
-                0x0801e220      0x3c8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e220                allocate_tx_data(FDCAN_HandleTypeDef const*, Enum_Motor_DJI_ID const&, Enum_Motor_DJI_Motor_Type const&)
+                0x0801e258      0x3c8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e258                allocate_tx_data(FDCAN_HandleTypeDef const*, Enum_Motor_DJI_ID const&, Enum_Motor_DJI_Motor_Type const&)
  .text._Z15power_calculatefffff
-                0x0801e5e8       0x6c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e5e8                power_calculate(float, float, float, float, float)
+                0x0801e620       0x6c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e620                power_calculate(float, float, float, float, float)
  .text._ZN20Class_Motor_DJI_C6204InitEPK19FDCAN_HandleTypeDefRK17Enum_Motor_DJI_IDRK29Enum_Motor_DJI_Control_MethodRKf
-                0x0801e654       0xb8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e654                Class_Motor_DJI_C620::Init(FDCAN_HandleTypeDef const*, Enum_Motor_DJI_ID const&, Enum_Motor_DJI_Control_Method const&, float const&)
+                0x0801e68c       0xb8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e68c                Class_Motor_DJI_C620::Init(FDCAN_HandleTypeDef const*, Enum_Motor_DJI_ID const&, Enum_Motor_DJI_Control_Method const&, float const&)
  .text._ZN20Class_Motor_DJI_C62018CAN_RxCpltCallbackEv
-                0x0801e70c       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e70c                Class_Motor_DJI_C620::CAN_RxCpltCallback()
+                0x0801e744       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e744                Class_Motor_DJI_C620::CAN_RxCpltCallback()
  .text._ZN20Class_Motor_DJI_C62037TIM_100ms_Alive_PeriodElapsedCallbackEv
-                0x0801e730       0x54 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e730                Class_Motor_DJI_C620::TIM_100ms_Alive_PeriodElapsedCallback()
+                0x0801e768       0x54 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e768                Class_Motor_DJI_C620::TIM_100ms_Alive_PeriodElapsedCallback()
  .text._ZN20Class_Motor_DJI_C62035TIM_Calculate_PeriodElapsedCallbackEv
-                0x0801e784       0x8a CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e784                Class_Motor_DJI_C620::TIM_Calculate_PeriodElapsedCallback()
- *fill*         0x0801e80e        0x2 
+                0x0801e7bc       0x8a CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e7bc                Class_Motor_DJI_C620::TIM_Calculate_PeriodElapsedCallback()
+ *fill*         0x0801e846        0x2 
  .text._ZN20Class_Motor_DJI_C62012Data_ProcessEv
-                0x0801e810      0x270 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801e810                Class_Motor_DJI_C620::Data_Process()
+                0x0801e848      0x270 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801e848                Class_Motor_DJI_C620::Data_Process()
  .text._ZN20Class_Motor_DJI_C6207PID_CalEv
-                0x0801ea80       0xc6 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801ea80                Class_Motor_DJI_C620::PID_Cal()
+                0x0801eab8       0xc6 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801eab8                Class_Motor_DJI_C620::PID_Cal()
  .text._ZN20Class_Motor_DJI_C6206OutputEv
-                0x0801eb46       0x4e CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801eb46                Class_Motor_DJI_C620::Output()
+                0x0801eb7e       0x4e CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801eb7e                Class_Motor_DJI_C620::Output()
  .text._ZN22Class_Filter_FrequencyILm50EE7Set_NowERKf
-                0x0801eb94       0x92 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801eb94                Class_Filter_Frequency<50ul>::Set_Now(float const&)
- *fill*         0x0801ec26        0x2 
+                0x0801ebcc       0x92 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801ebcc                Class_Filter_Frequency<50ul>::Set_Now(float const&)
+ *fill*         0x0801ec5e        0x2 
  .text._ZN22Class_Filter_FrequencyILm50EE35TIM_Calculate_PeriodElapsedCallbackEv
-                0x0801ec28       0x8c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801ec28                Class_Filter_Frequency<50ul>::TIM_Calculate_PeriodElapsedCallback()
+                0x0801ec60       0x8c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801ec60                Class_Filter_Frequency<50ul>::TIM_Calculate_PeriodElapsedCallback()
  .text._ZNK22Class_Filter_FrequencyILm50EE7Get_OutEv
-                0x0801ecb4       0x20 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801ecb4                Class_Filter_Frequency<50ul>::Get_Out() const
+                0x0801ecec       0x20 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801ecec                Class_Filter_Frequency<50ul>::Get_Out() const
  .text._ZN22Class_Filter_FrequencyILm1EE7Set_NowERKf
-                0x0801ecd4       0x94 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801ecd4                Class_Filter_Frequency<1ul>::Set_Now(float const&)
+                0x0801ed0c       0x94 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801ed0c                Class_Filter_Frequency<1ul>::Set_Now(float const&)
  .text._ZN22Class_Filter_FrequencyILm1EE35TIM_Calculate_PeriodElapsedCallbackEv
-                0x0801ed68       0x72 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801ed68                Class_Filter_Frequency<1ul>::TIM_Calculate_PeriodElapsedCallback()
+                0x0801eda0       0x72 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801eda0                Class_Filter_Frequency<1ul>::TIM_Calculate_PeriodElapsedCallback()
  .text._ZNK22Class_Filter_FrequencyILm1EE7Get_OutEv
-                0x0801edda       0x1e CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
-                0x0801edda                Class_Filter_Frequency<1ul>::Get_Out() const
+                0x0801ee12       0x1e CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0801ee12                Class_Filter_Frequency<1ul>::Get_Out() const
  .text._ZN21Class_Motor_DM_Normal4InitEPK19FDCAN_HandleTypeDefRKhS4_RK28Enum_Motor_DM_Control_MethodRKfS9_S9_S9_S9_RKb
-                0x0801edf8      0x138 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801edf8                Class_Motor_DM_Normal::Init(FDCAN_HandleTypeDef const*, unsigned char const&, unsigned char const&, Enum_Motor_DM_Control_Method const&, float const&, float const&, float const&, float const&, float const&, bool const&)
+                0x0801ee30      0x138 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801ee30                Class_Motor_DM_Normal::Init(FDCAN_HandleTypeDef const*, unsigned char const&, unsigned char const&, Enum_Motor_DM_Control_Method const&, float const&, float const&, float const&, float const&, float const&, bool const&)
  .text._ZN21Class_Motor_DM_Normal18CAN_RxCpltCallbackEv
-                0x0801ef30       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801ef30                Class_Motor_DM_Normal::CAN_RxCpltCallback()
+                0x0801ef68       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801ef68                Class_Motor_DM_Normal::CAN_RxCpltCallback()
  .text._ZNK21Class_Motor_DM_Normal14CAN_Send_EnterEv
-                0x0801ef54       0x2c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801ef54                Class_Motor_DM_Normal::CAN_Send_Enter() const
+                0x0801ef8c       0x2c CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801ef8c                Class_Motor_DM_Normal::CAN_Send_Enter() const
  .text._ZN21Class_Motor_DM_Normal30TIM_Send_PeriodElapsedCallbackEv
-                0x0801ef80      0x2a4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801ef80                Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
+                0x0801efb8      0x2a4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801efb8                Class_Motor_DM_Normal::TIM_Send_PeriodElapsedCallback()
  .text._ZN21Class_Motor_DM_Normal12Data_ProcessEv
-                0x0801f224      0x1f8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801f224                Class_Motor_DM_Normal::Data_Process()
+                0x0801f25c      0x1f8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801f25c                Class_Motor_DM_Normal::Data_Process()
  .text._ZN21Class_Motor_DM_Normal6OutputEv
-                0x0801f41c      0x2a8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
-                0x0801f41c                Class_Motor_DM_Normal::Output()
+                0x0801f454      0x2a8 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x0801f454                Class_Motor_DM_Normal::Output()
  .text._ZNK21Class_Motor_DM_Normal13Get_Now_AngleEv
-                0x0801f6c4       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f6c4                Class_Motor_DM_Normal::Get_Now_Angle() const
+                0x0801f6fc       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f6fc                Class_Motor_DM_Normal::Get_Now_Angle() const
  .text._ZN21Class_Motor_DM_Normal16Set_Target_AngleERKf
-                0x0801f6e4       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f6e4                Class_Motor_DM_Normal::Set_Target_Angle(float const&)
+                0x0801f71c       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f71c                Class_Motor_DM_Normal::Set_Target_Angle(float const&)
  .text._ZNK21Class_Motor_DM_Normal22Get_Slope_Target_AngleEv
-                0x0801f704       0x22 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f704                Class_Motor_DM_Normal::Get_Slope_Target_Angle() const
+                0x0801f73c       0x22 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f73c                Class_Motor_DM_Normal::Get_Slope_Target_Angle() const
  .text._ZN12Class_WS28127Set_RGBERKhS1_S1_
-                0x0801f726       0x32 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f726                Class_WS2812::Set_RGB(unsigned char const&, unsigned char const&, unsigned char const&)
+                0x0801f75e       0x32 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f75e                Class_WS2812::Set_RGB(unsigned char const&, unsigned char const&, unsigned char const&)
  .text._ZN11Class_Power10Set_DC24_0ERKb
-                0x0801f758       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f758                Class_Power::Set_DC24_0(bool const&)
+                0x0801f790       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f790                Class_Power::Set_DC24_0(bool const&)
  .text._ZN11Class_Power10Set_DC24_1ERKb
-                0x0801f788       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f788                Class_Power::Set_DC24_1(bool const&)
+                0x0801f7c0       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f7c0                Class_Power::Set_DC24_1(bool const&)
  .text._ZN11Class_Power7Set_DC5ERKb
-                0x0801f7b8       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f7b8                Class_Power::Set_DC5(bool const&)
+                0x0801f7f0       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f7f0                Class_Power::Set_DC5(bool const&)
  .text._ZN11Class_Power9Set_PowerERKbS1_S1_
-                0x0801f7e8       0x2e CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f7e8                Class_Power::Set_Power(bool const&, bool const&, bool const&)
+                0x0801f820       0x2e CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f820                Class_Power::Set_Power(bool const&, bool const&, bool const&)
  .text._ZNK9Class_Key14Get_Key_StatusEv
-                0x0801f816       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f816                Class_Key::Get_Key_Status() const
+                0x0801f84e       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f84e                Class_Key::Get_Key_Status() const
  .text._ZNK20Class_Motor_DJI_C62013Get_Now_OmegaEv
-                0x0801f82e       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f82e                Class_Motor_DJI_C620::Get_Now_Omega() const
+                0x0801f866       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f866                Class_Motor_DJI_C620::Get_Now_Omega() const
  .text._ZNK20Class_Motor_DJI_C62016Get_Target_OmegaEv
-                0x0801f84e       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f84e                Class_Motor_DJI_C620::Get_Target_Omega() const
+                0x0801f886       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f886                Class_Motor_DJI_C620::Get_Target_Omega() const
  .text._ZN20Class_Motor_DJI_C62016Set_Target_OmegaERKf
-                0x0801f86e       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f86e                Class_Motor_DJI_C620::Set_Target_Omega(float const&)
+                0x0801f8a6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f8a6                Class_Motor_DJI_C620::Set_Target_Omega(float const&)
  .text._ZN20Class_Motor_DJI_C62017Set_Target_TorqueERKf
-                0x0801f88e       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f88e                Class_Motor_DJI_C620::Set_Target_Torque(float const&)
+                0x0801f8c6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f8c6                Class_Motor_DJI_C620::Set_Target_Torque(float const&)
  .text._ZN20Class_Motor_DJI_C62022Set_Feedforward_TorqueERKf
-                0x0801f8ae       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f8ae                Class_Motor_DJI_C620::Set_Feedforward_Torque(float const&)
+                0x0801f8e6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f8e6                Class_Motor_DJI_C620::Set_Feedforward_Torque(float const&)
  .text._ZN21Class_Chassis_Control23Get_Motor_Target_TorqueEv
-                0x0801f8ce       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f8ce                Class_Chassis_Control::Get_Motor_Target_Torque()
+                0x0801f906       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f906                Class_Chassis_Control::Get_Motor_Target_Torque()
  .text._ZN21Class_Chassis_Control22Get_Motor_Target_OmegaEv
-                0x0801f8e8       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f8e8                Class_Chassis_Control::Get_Motor_Target_Omega()
+                0x0801f920       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f920                Class_Chassis_Control::Get_Motor_Target_Omega()
  .text._ZNK21Class_Chassis_Control24Get_Chassis_Control_ModeEv
-                0x0801f902       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f902                Class_Chassis_Control::Get_Chassis_Control_Mode() const
+                0x0801f93a       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f93a                Class_Chassis_Control::Get_Chassis_Control_Mode() const
  .text._ZNK21Steer_Chassis_Control26Get_Chassis_Now_Velocity_XEv
-                0x0801f91c       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f91c                Steer_Chassis_Control::Get_Chassis_Now_Velocity_X() const
+                0x0801f954       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f954                Steer_Chassis_Control::Get_Chassis_Now_Velocity_X() const
  .text._ZNK21Steer_Chassis_Control26Get_Chassis_Now_Velocity_YEv
-                0x0801f93c       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f93c                Steer_Chassis_Control::Get_Chassis_Now_Velocity_Y() const
+                0x0801f974       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f974                Steer_Chassis_Control::Get_Chassis_Now_Velocity_Y() const
  .text._ZNK21Steer_Chassis_Control26Get_Chassis_Now_Velocity_WEv
-                0x0801f95c       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f95c                Steer_Chassis_Control::Get_Chassis_Now_Velocity_W() const
+                0x0801f994       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f994                Steer_Chassis_Control::Get_Chassis_Now_Velocity_W() const
  .text._ZNK21Steer_Chassis_Control22Get_Steer_Target_AngleEv
-                0x0801f97c       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f97c                Steer_Chassis_Control::Get_Steer_Target_Angle() const
+                0x0801f9b4       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f9b4                Steer_Chassis_Control::Get_Steer_Target_Angle() const
  .text._ZN21Steer_Chassis_Control19Set_Target_VelocityERKfS1_S1_
-                0x0801f996       0x38 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f996                Steer_Chassis_Control::Set_Target_Velocity(float const&, float const&, float const&)
+                0x0801f9ce       0x38 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801f9ce                Steer_Chassis_Control::Set_Target_Velocity(float const&, float const&, float const&)
  .text._ZN21Steer_Chassis_Control24Set_Chassis_Control_ModeERK25Enum_Chassis_Control_Mode
-                0x0801f9ce       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f9ce                Steer_Chassis_Control::Set_Chassis_Control_Mode(Enum_Chassis_Control_Mode const&)
+                0x0801fa06       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa06                Steer_Chassis_Control::Set_Chassis_Control_Mode(Enum_Chassis_Control_Mode const&)
  .text._ZN23Class_B2B_Communication23Return_Right_Joystick_XEv
-                0x0801f9ee       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801f9ee                Class_B2B_Communication::Return_Right_Joystick_X()
+                0x0801fa26       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa26                Class_B2B_Communication::Return_Right_Joystick_X()
  .text._ZN23Class_B2B_Communication23Return_Right_Joystick_YEv
-                0x0801fa08       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fa08                Class_B2B_Communication::Return_Right_Joystick_Y()
+                0x0801fa40       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa40                Class_B2B_Communication::Return_Right_Joystick_Y()
+ .text._ZN23Class_B2B_Communication16Return_Left_KnobEv
+                0x0801fa5a       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa5a                Class_B2B_Communication::Return_Left_Knob()
  .text._ZN23Class_B2B_Communication25Return_Chassis_TargetModeEv
-                0x0801fa22       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fa22                Class_B2B_Communication::Return_Chassis_TargetMode()
+                0x0801fa74       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa74                Class_B2B_Communication::Return_Chassis_TargetMode()
  .text._ZN23Class_B2B_Communication16Return_Yaw_AngleEv
-                0x0801fa3a       0x1e CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fa3a                Class_B2B_Communication::Return_Yaw_Angle()
+                0x0801fa8c       0x1e CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fa8c                Class_B2B_Communication::Return_Yaw_Angle()
  .text._ZN11FeedforwardC2Ev
-                0x0801fa58       0x52 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fa58                Feedforward::Feedforward()
-                0x0801fa58                Feedforward::Feedforward()
+                0x0801faaa       0x52 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801faaa                Feedforward::Feedforward()
+                0x0801faaa                Feedforward::Feedforward()
  .text._ZN22Class_Filter_FrequencyILm50EEC2Ev
-                0x0801faaa       0x46 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801faaa                Class_Filter_Frequency<50ul>::Class_Filter_Frequency()
-                0x0801faaa                Class_Filter_Frequency<50ul>::Class_Filter_Frequency()
+                0x0801fafc       0x46 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fafc                Class_Filter_Frequency<50ul>::Class_Filter_Frequency()
+                0x0801fafc                Class_Filter_Frequency<50ul>::Class_Filter_Frequency()
  .text._ZN22Class_Filter_FrequencyILm1EEC2Ev
-                0x0801faf0       0x40 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801faf0                Class_Filter_Frequency<1ul>::Class_Filter_Frequency()
-                0x0801faf0                Class_Filter_Frequency<1ul>::Class_Filter_Frequency()
+                0x0801fb42       0x40 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fb42                Class_Filter_Frequency<1ul>::Class_Filter_Frequency()
+                0x0801fb42                Class_Filter_Frequency<1ul>::Class_Filter_Frequency()
+ *fill*         0x0801fb82        0x2 
  .text._ZN20Class_Motor_DJI_C620C2Ev
-                0x0801fb30      0x114 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fb30                Class_Motor_DJI_C620::Class_Motor_DJI_C620()
-                0x0801fb30                Class_Motor_DJI_C620::Class_Motor_DJI_C620()
+                0x0801fb84      0x114 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fb84                Class_Motor_DJI_C620::Class_Motor_DJI_C620()
+                0x0801fb84                Class_Motor_DJI_C620::Class_Motor_DJI_C620()
  .text._ZN9Class_SMCC2Ev
-                0x0801fc44       0xd6 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fc44                Class_SMC::Class_SMC()
-                0x0801fc44                Class_SMC::Class_SMC()
+                0x0801fc98       0xd6 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fc98                Class_SMC::Class_SMC()
+                0x0801fc98                Class_SMC::Class_SMC()
  .text._ZN21Class_Motor_DM_NormalC2Ev
-                0x0801fd1a       0xea CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fd1a                Class_Motor_DM_Normal::Class_Motor_DM_Normal()
-                0x0801fd1a                Class_Motor_DM_Normal::Class_Motor_DM_Normal()
+                0x0801fd6e       0xea CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fd6e                Class_Motor_DM_Normal::Class_Motor_DM_Normal()
+                0x0801fd6e                Class_Motor_DM_Normal::Class_Motor_DM_Normal()
  .text._Z13CAN1_CallbackR21FDCAN_RxHeaderTypeDefPh
-                0x0801fe04       0x64 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fe04                CAN1_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
+                0x0801fe58       0x64 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fe58                CAN1_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
  .text._Z13CAN2_CallbackR21FDCAN_RxHeaderTypeDefPh
-                0x0801fe68       0xa8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801fe68                CAN2_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
+                0x0801febc       0xa8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801febc                CAN2_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
  .text._Z13CAN3_CallbackR21FDCAN_RxHeaderTypeDefPh
-                0x0801ff10       0x28 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff10                CAN3_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
+                0x0801ff64       0x38 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801ff64                CAN3_Callback(FDCAN_RxHeaderTypeDef&, unsigned char*)
  .text.Task3600s_Callback
-                0x0801ff38       0x14 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff38                Task3600s_Callback
+                0x0801ff9c       0x14 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801ff9c                Task3600s_Callback
  .text._Z18Task500ms_Callbackv
-                0x0801ff4c        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff4c                Task500ms_Callback()
+                0x0801ffb0        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801ffb0                Task500ms_Callback()
  .text._Z18Task100ms_Callbackv
-                0x0801ff58       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff58                Task100ms_Callback()
+                0x0801ffbc       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801ffbc                Task100ms_Callback()
  .text._Z34Task1ms_Chassis_Calculate_Callbackv
-                0x0801ff88        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff88                Task1ms_Chassis_Calculate_Callback()
+                0x0801ffec        0xc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801ffec                Task1ms_Chassis_Calculate_Callback()
  .text.Task1ms_Callback
-                0x0801ff94      0x100 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x0801ff94                Task1ms_Callback
+                0x0801fff8      0x100 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0801fff8                Task1ms_Callback
  .text.Task_Init
-                0x08020094      0x220 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x08020094                Task_Init
+                0x080200f8      0x248 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x080200f8                Task_Init
  .text.Motor_Init
-                0x080202b4      0x450 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x080202b4                Motor_Init
+                0x08020340      0x450 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x08020340                Motor_Init
  .text.PID_Init_All
-                0x08020704      0x540 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x08020704                PID_Init_All
+                0x08020790      0x540 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x08020790                PID_Init_All
  .text.Wave_Output
-                0x08020c44       0x80 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x08020c44                Wave_Output
+                0x08020cd0       0x80 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x08020cd0                Wave_Output
  .text.Chassis_Control_Task
-                0x08020cc4      0x524 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x08020cc4                Chassis_Control_Task
+                0x08020d50      0x59c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x08020d50                Chassis_Control_Task
  .text._Z21Motor_6220SendMessagev
-                0x080211e8       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x080211e8                Motor_6220SendMessage()
+                0x080212ec       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x080212ec                Motor_6220SendMessage()
  .text._Z21Motor_6216SendMessagev
-                0x08021218       0xa4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x08021218                Motor_6216SendMessage()
+                0x0802131c       0xe0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x0802131c                Motor_6216SendMessage()
  .text.Chassis_Task_Func
-                0x080212bc       0x44 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x080212bc                Chassis_Task_Func
+                0x080213fc       0x44 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x080213fc                Chassis_Task_Func
  .text._Z41__static_initialization_and_destruction_0v
-                0x08021300       0x60 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x08021440       0x60 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .text._GLOBAL__sub_I_Motor_C620
-                0x08021360        0xa CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x080214a0        0xa CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .text._ZNK15Class_Timestamp19Get_Now_MicrosecondEv
-                0x0802136a       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x0802136a                Class_Timestamp::Get_Now_Microsecond() const
+                0x080214aa       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x080214aa                Class_Timestamp::Get_Now_Microsecond() const
  .text._ZNK21Class_Motor_DM_Normal13Get_Angle_MaxEv
-                0x08021386       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x08021386                Class_Motor_DM_Normal::Get_Angle_Max() const
+                0x080214c6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x080214c6                Class_Motor_DM_Normal::Get_Angle_Max() const
  .text._ZNK21Class_Motor_DM_Normal16Get_Target_AngleEv
-                0x080213a6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x080213a6                Class_Motor_DM_Normal::Get_Target_Angle() const
+                0x080214e6       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x080214e6                Class_Motor_DM_Normal::Get_Target_Angle() const
  .text._ZN21Class_Motor_DM_Normal22Set_Slope_Target_AngleERKf
-                0x080213c6       0x22 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x080213c6                Class_Motor_DM_Normal::Set_Slope_Target_Angle(float const&)
+                0x08021506       0x22 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x08021506                Class_Motor_DM_Normal::Set_Slope_Target_Angle(float const&)
  .text._ZN23Class_B2B_Communication27Return_Chassis_TargetStatusEv
-                0x080213e8       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x080213e8                Class_B2B_Communication::Return_Chassis_TargetStatus()
+                0x08021528       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x08021528                Class_B2B_Communication::Return_Chassis_TargetStatus()
  .text._ZN25Class_Chassis_LiftControl8Lift_RunEv
-                0x08021400      0x3a0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x08021400                Class_Chassis_LiftControl::Lift_Run()
+                0x08021540      0x3a4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x08021540                Class_Chassis_LiftControl::Lift_Run()
  .text._ZN25Class_Chassis_LiftControl17Lift_Event_UpdateEv
-                0x080217a0      0x1a4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x080217a0                Class_Chassis_LiftControl::Lift_Event_Update()
+                0x080218e4      0x1a4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x080218e4                Class_Chassis_LiftControl::Lift_Event_Update()
  .text._ZN25Class_Chassis_LiftControl19Lift_Position_CheckE21ChassisLift_MotorEnum
-                0x08021944       0x9c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
-                0x08021944                Class_Chassis_LiftControl::Lift_Position_Check(ChassisLift_MotorEnum)
+                0x08021a88       0x9c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x08021a88                Class_Chassis_LiftControl::Lift_Position_Check(ChassisLift_MotorEnum)
  .text._ZN19Class_IMU_DM_BMI088C2Ev
-                0x080219e0       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x080219e0                Class_IMU_DM_BMI088::Class_IMU_DM_BMI088()
-                0x080219e0                Class_IMU_DM_BMI088::Class_IMU_DM_BMI088()
+                0x08021b24       0x24 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021b24                Class_IMU_DM_BMI088::Class_IMU_DM_BMI088()
+                0x08021b24                Class_IMU_DM_BMI088::Class_IMU_DM_BMI088()
  .text._ZN19Class_IMU_DM_BMI08811BMI088_InitEP25Struct_UART_Manage_Objecth
-                0x08021a04      0x148 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x08021a04                Class_IMU_DM_BMI088::BMI088_Init(Struct_UART_Manage_Object*, unsigned char)
+                0x08021b48      0x148 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021b48                Class_IMU_DM_BMI088::BMI088_Init(Struct_UART_Manage_Object*, unsigned char)
  .text._ZN19Class_IMU_DM_BMI08831BMI_088_TIM1msCall_Send_RequestEv
-                0x08021b4c       0xa0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x08021b4c                Class_IMU_DM_BMI088::BMI_088_TIM1msCall_Send_Request()
+                0x08021c90       0xa0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021c90                Class_IMU_DM_BMI088::BMI_088_TIM1msCall_Send_Request()
  .text._ZN19Class_IMU_DM_BMI08813Data_UnpackedEPht
-                0x08021bec       0xde CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x08021bec                Class_IMU_DM_BMI088::Data_Unpacked(unsigned char*, unsigned short)
- *fill*         0x08021cca        0x2 
+                0x08021d30       0xde CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021d30                Class_IMU_DM_BMI088::Data_Unpacked(unsigned char*, unsigned short)
+ *fill*         0x08021e0e        0x2 
  .text._Z23DM_BMI088_Idle_CallbackPht
-                0x08021ccc       0xf0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x08021ccc                DM_BMI088_Idle_Callback(unsigned char*, unsigned short)
+                0x08021e10       0xf0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021e10                DM_BMI088_Idle_Callback(unsigned char*, unsigned short)
  .text._Z41__static_initialization_and_destruction_0v
-                0x08021dbc       0x14 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x08021f00       0x14 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
  .text._GLOBAL__sub_I_DM_BMI088
-                0x08021dd0        0xa CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- *fill*         0x08021dda        0x2 
+                0x08021f14        0xa CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ *fill*         0x08021f1e        0x2 
  .text.arm_atan2_f32
-                0x08021ddc      0x44c D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
-                0x08021ddc                arm_atan2_f32
+                0x08021f20      0x44c D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+                0x08021f20                arm_atan2_f32
  .text.arm_cos_f32
-                0x08022228      0x10c D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
-                0x08022228                arm_cos_f32
+                0x0802236c      0x10c D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+                0x0802236c                arm_cos_f32
  .text.arm_sin_f32
-                0x08022334      0x104 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
-                0x08022334                arm_sin_f32
- .text.fmod     0x08022438       0x50 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-w_fmod.o)
-                0x08022438                fmod
- .text.fmodf    0x08022488       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_fmod.o)
-                0x08022488                fmodf
- .text.sqrtf    0x080224d0       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_sqrt.o)
-                0x080224d0                sqrtf
- .text.tanhf    0x08022514       0xf8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
-                0x08022514                tanhf
- .text.expm1f   0x0802260c      0x26c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_expm1.o)
-                0x0802260c                expm1f
- .text.sinf     0x08022878      0x1ec C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sinf.o)
-                0x08022878                sinf
- *fill*         0x08022a64        0x4 
- .text.cosf     0x08022a68      0x1b4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-cosf.o)
-                0x08022a68                cosf
+                0x08022478      0x104 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+                0x08022478                arm_sin_f32
+ *fill*         0x0802257c        0x4 
+ .text.fmod     0x08022580       0x50 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-w_fmod.o)
+                0x08022580                fmod
+ .text.fmodf    0x080225d0       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_fmod.o)
+                0x080225d0                fmodf
+ .text.sqrtf    0x08022618       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_sqrt.o)
+                0x08022618                sqrtf
+ .text.tanhf    0x0802265c       0xf8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
+                0x0802265c                tanhf
+ .text.expm1f   0x08022754      0x26c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_expm1.o)
+                0x08022754                expm1f
+ .text.sinf     0x080229c0      0x1ec C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sinf.o)
+                0x080229c0                sinf
+ *fill*         0x08022bac        0x4 
+ .text.cosf     0x08022bb0      0x1b4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-cosf.o)
+                0x08022bb0                cosf
  .text.with_errnof
-                0x08022c1c       0x1c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
- .text.xflowf   0x08022c38       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
+                0x08022d64       0x1c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
+ .text.xflowf   0x08022d80       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
  .text.__math_oflowf
-                0x08022c58        0xc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
-                0x08022c58                __math_oflowf
+                0x08022da0        0xc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
+                0x08022da0                __math_oflowf
  .text.__math_invalidf
-                0x08022c64       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
-                0x08022c64                __math_invalidf
+                0x08022dac       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
+                0x08022dac                __math_invalidf
  .text.__ieee754_sqrtf
-                0x08022c84        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_sqrt.o)
-                0x08022c84                __ieee754_sqrtf
+                0x08022dcc        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_sqrt.o)
+                0x08022dcc                __ieee754_sqrtf
  .text.__ieee754_fmod
-                0x08022c8c      0x3bc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
-                0x08022c8c                __ieee754_fmod
+                0x08022dd4      0x3bc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
+                0x08022dd4                __ieee754_fmod
  .text.__ieee754_fmodf
-                0x08023048      0x184 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
-                0x08023048                __ieee754_fmodf
- .text.fabsf    0x080231cc       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_fabs.o)
-                0x080231cc                fabsf
+                0x08023190      0x184 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
+                0x08023190                __ieee754_fmodf
+ .text.fabsf    0x08023314       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_fabs.o)
+                0x08023314                fabsf
  .text.__udivmoddi4
-                0x080231dc      0x2f8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x080231dc                __udivmoddi4
- .text.memset   0x080234d4       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memset.o)
-                0x080234d4                memset
- .text.__errno  0x080234e4        0xc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-errno.o)
-                0x080234e4                __errno
+                0x08023324      0x2f8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x08023324                __udivmoddi4
+ .text.memset   0x0802361c       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memset.o)
+                0x0802361c                memset
+ .text.__errno  0x0802362c        0xc C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-errno.o)
+                0x0802362c                __errno
  .text.__libc_init_array
-                0x080234f0       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-init.o)
-                0x080234f0                __libc_init_array
- .text.memcpy   0x08023538       0x1c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
-                0x08023538                memcpy
+                0x08023638       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-init.o)
+                0x08023638                __libc_init_array
+ .text.memcpy   0x08023680       0x1c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+                0x08023680                memcpy
  *(.glue_7)
- .glue_7        0x08023554        0x0 linker stubs
+ .glue_7        0x0802369c        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08023554        0x0 linker stubs
+ .glue_7t       0x0802369c        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08023554        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .eh_frame      0x0802369c        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  *(.init)
- .init          0x08023554        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x08023554                _init
- .init          0x08023558        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
+ .init          0x0802369c        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x0802369c                _init
+ .init          0x080236a0        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
  *(.fini)
- .fini          0x08023560        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x08023560                _fini
- .fini          0x08023564        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
-                0x0802356c                        . = ALIGN (0x4)
-                0x0802356c                        _etext = .
+ .fini          0x080236a8        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x080236a8                _fini
+ .fini          0x080236ac        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
+                0x080236b4                        . = ALIGN (0x4)
+                0x080236b4                        _etext = .
 
-.vfp11_veneer   0x0802356c        0x0
- .vfp11_veneer  0x0802356c        0x0 linker stubs
+.vfp11_veneer   0x080236b4        0x0
+ .vfp11_veneer  0x080236b4        0x0 linker stubs
 
-.v4_bx          0x0802356c        0x0
- .v4_bx         0x0802356c        0x0 linker stubs
+.v4_bx          0x080236b4        0x0
+ .v4_bx         0x080236b4        0x0 linker stubs
 
-.iplt           0x0802356c        0x0
- .iplt          0x0802356c        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.iplt           0x080236b4        0x0
+ .iplt          0x080236b4        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x08023570      0xba8
-                0x08023570                        . = ALIGN (0x4)
+.rodata         0x080236b8      0xba8
+                0x080236b8                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x08023570       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .rodata        0x080235bc        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- *fill*         0x080235c1        0x3 
- .rodata        0x080235c4        0xd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- *fill*         0x080235d1        0x3 
- .rodata        0x080235d4       0x14 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
+ .rodata        0x080236b8       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .rodata        0x08023704        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ *fill*         0x08023709        0x3 
+ .rodata        0x0802370c        0xd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+ *fill*         0x08023719        0x3 
+ .rodata        0x0802371c       0x14 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
  *(.rodata*)
  .rodata.D1CorePrescTable
-                0x080235e8       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
-                0x080235e8                D1CorePrescTable
+                0x08023730       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+                0x08023730                D1CorePrescTable
  .rodata.flagBitshiftOffset.0
-                0x080235f8        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+                0x08023740        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
  .rodata.DLCtoBytes
-                0x08023600       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+                0x08023748       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
  .rodata.UARTPrescTable
-                0x08023610       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
-                0x08023610                UARTPrescTable
+                0x08023758       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+                0x08023758                UARTPrescTable
  .rodata.numerator.1
-                0x08023628        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x08023770        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
  .rodata.denominator.0
-                0x08023630        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x08023778        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
  .rodata.uxTopUsedPriority
-                0x08023638        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
-                0x08023638                uxTopUsedPriority
+                0x08023780        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x08023780                uxTopUsedPriority
  .rodata.USBD_HS_ProductStrDescriptor.str1.4
-                0x0802363c       0x8b CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
+                0x08023784       0x8b CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
                                  0x16 (size before relaxing)
  .rodata.USBD_HS_ManufacturerStrDescriptor.str1.4
-                0x080236c7       0x13 CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
+                0x0802380f       0x13 CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
  .rodata.USBD_HS_ConfigStrDescriptor.str1.4
-                0x080236c7        0xb CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
+                0x0802380f        0xb CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
  .rodata.USBD_HS_InterfaceStrDescriptor.str1.4
-                0x080236c7        0xe CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
+                0x0802380f        0xe CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
  .rodata.str1.4
-                0x080236c7       0x43 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
- *fill*         0x080236c7        0x1 
+                0x0802380f       0x43 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+ *fill*         0x0802380f        0x1 
  .rodata.defaultTask_attributes
-                0x080236c8       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
-                0x080236c8                defaultTask_attributes
+                0x08023810       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+                0x08023810                defaultTask_attributes
  .rodata.Chassis_Task_attributes
-                0x080236ec       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
-                0x080236ec                Chassis_Task_attributes
+                0x08023834       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+                0x08023834                Chassis_Task_attributes
  .rodata.Gimbal_Task_attributes
-                0x08023710       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
-                0x08023710                Gimbal_Task_attributes
+                0x08023858       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+                0x08023858                Gimbal_Task_attributes
  .rodata.Shoot_Task_attributes
-                0x08023734       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
-                0x08023734                Shoot_Task_attributes
+                0x0802387c       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+                0x0802387c                Shoot_Task_attributes
  .rodata.Robo_DecisionT_attributes
-                0x08023758       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
-                0x08023758                Robo_DecisionT_attributes
+                0x080238a0       0x24 CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+                0x080238a0                Robo_DecisionT_attributes
  .rodata.BASIC_MATH_RPM_TO_RADPS
-                0x0802377c        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
-                0x0802377c                BASIC_MATH_RPM_TO_RADPS
+                0x080238c4        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
+                0x080238c4                BASIC_MATH_RPM_TO_RADPS
  .rodata.BASIC_MATH_CELSIUS_TO_KELVIN
-                0x08023780        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
-                0x08023780                BASIC_MATH_CELSIUS_TO_KELVIN
+                0x080238c8        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
+                0x080238c8                BASIC_MATH_CELSIUS_TO_KELVIN
  .rodata.SQRT_2_half
-                0x08023784        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
-                0x08023784                SQRT_2_half
+                0x080238cc        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
+                0x080238cc                SQRT_2_half
  .rodata.atan2_coefs_f32
-                0x08023788       0x28 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+                0x080238d0       0x28 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
  .rodata.sinTable_f32
-                0x080237b0      0x804 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
-                0x080237b0                sinTable_f32
- .rodata.tiny   0x08023fb4        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
- .rodata.two    0x08023fb8        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
- .rodata.one    0x08023fbc        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
+                0x080238f8      0x804 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+                0x080238f8                sinTable_f32
+ .rodata.tiny   0x080240fc        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
+ .rodata.two    0x08024100        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
+ .rodata.one    0x08024104        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
  .rodata.__inv_pio4
-                0x08023fc0       0x60 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sincosf_data.o)
-                0x08023fc0                __inv_pio4
+                0x08024108       0x60 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sincosf_data.o)
+                0x08024108                __inv_pio4
  .rodata.__sincosf_table
-                0x08024020       0xe0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sincosf_data.o)
-                0x08024020                __sincosf_table
- .rodata.Zero   0x08024100       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
- .rodata.Zero   0x08024110        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
-                0x08024118                        . = ALIGN (0x4)
+                0x08024168       0xe0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sincosf_data.o)
+                0x08024168                __sincosf_table
+ .rodata.Zero   0x08024248       0x10 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
+ .rodata.Zero   0x08024258        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
+                0x08024260                        . = ALIGN (0x4)
 
-.ARM.extab      0x08024118        0x0
-                0x08024118                        . = ALIGN (0x4)
+.ARM.extab      0x08024260        0x0
+                0x08024260                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08024118                        . = ALIGN (0x4)
+                0x08024260                        . = ALIGN (0x4)
 
-.ARM            0x08024118        0x8
-                0x08024118                        . = ALIGN (0x4)
-                0x08024118                        __exidx_start = .
+.ARM            0x08024260        0x8
+                0x08024260                        . = ALIGN (0x4)
+                0x08024260                        __exidx_start = .
  *(.ARM.exidx*)
  .ARM.exidx.text.__udivmoddi4
-                0x08024118        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x08024120                        __exidx_end = .
-                0x08024120                        . = ALIGN (0x4)
+                0x08024260        0x8 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x08024268                        __exidx_end = .
+                0x08024268                        . = ALIGN (0x4)
 
-.preinit_array  0x08024120        0x0
-                0x08024120                        . = ALIGN (0x4)
-                0x08024120                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08024268        0x0
+                0x08024268                        . = ALIGN (0x4)
+                0x08024268                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08024120                        PROVIDE (__preinit_array_end = .)
-                0x08024120                        . = ALIGN (0x4)
+                0x08024268                        PROVIDE (__preinit_array_end = .)
+                0x08024268                        . = ALIGN (0x4)
 
-.init_array     0x08024120       0x24
-                0x08024120                        . = ALIGN (0x4)
-                0x08024120                        PROVIDE (__init_array_start = .)
+.init_array     0x08024268       0x24
+                0x08024268                        . = ALIGN (0x4)
+                0x08024268                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08024120        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
- .init_array    0x08024124        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/System/Timestamp/sys_timestamp.cpp.obj
- .init_array    0x08024128        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Key/bsp_key.cpp.obj
- .init_array    0x0802412c        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Power/bsp_power.cpp.obj
- .init_array    0x08024130        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/WS2812/bsp_ws2812.cpp.obj
- .init_array    0x08024134        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp.obj
- .init_array    0x08024138        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
- .init_array    0x0802413c        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .init_array    0x08024140        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x08024144                        PROVIDE (__init_array_end = .)
-                0x08024144                        . = ALIGN (0x4)
+ .init_array    0x08024268        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .init_array    0x0802426c        0x4 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/System/Timestamp/sys_timestamp.cpp.obj
+ .init_array    0x08024270        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Key/bsp_key.cpp.obj
+ .init_array    0x08024274        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Power/bsp_power.cpp.obj
+ .init_array    0x08024278        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/WS2812/bsp_ws2812.cpp.obj
+ .init_array    0x0802427c        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp.obj
+ .init_array    0x08024280        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
+ .init_array    0x08024284        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .init_array    0x08024288        0x4 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x0802428c                        PROVIDE (__init_array_end = .)
+                0x0802428c                        . = ALIGN (0x4)
 
-.fini_array     0x08024144        0x4
-                0x08024144                        . = ALIGN (0x4)
+.fini_array     0x0802428c        0x4
+                0x0802428c                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08024144        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x0802428c        0x4 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08024148                        . = ALIGN (0x4)
-                0x08024148                        _sidata = LOADADDR (.data)
+                0x08024290                        . = ALIGN (0x4)
+                0x08024290                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08024148        0x0
- .rel.iplt      0x08024148        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x08024290        0x0
+ .rel.iplt      0x08024290        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.data           0x20000000      0x268 load address 0x08024148
+.data           0x20000000      0x268 load address 0x08024290
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -24614,16 +24618,16 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 0x20000268                        . = ALIGN (0x4)
 
 .tm_clone_table
-                0x20000268        0x0 load address 0x080243b0
+                0x20000268        0x0 load address 0x080244f8
  .tm_clone_table
                 0x20000268        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  .tm_clone_table
                 0x20000268        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtend.o
 
-.igot.plt       0x20000268        0x0 load address 0x080243b0
+.igot.plt       0x20000268        0x0 load address 0x080244f8
  .igot.plt      0x20000268        0x0 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.tdata          0x20000268        0x0 load address 0x080243b0
+.tdata          0x20000268        0x0 load address 0x080244f8
  *(.tdata .tdata.* .gnu.linkonce.td.*)
                 0x20000268                        . = ALIGN (0x4)
                 0x20000268                        _edata = .
@@ -24640,7 +24644,7 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x20000268        0x0 load address 0x080243b0
+.tbss           0x20000268        0x0 load address 0x080244f8
                 0x20000268                        _sbss = .
                 0x20000268                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
@@ -24657,7 +24661,7 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x20000268     0xc97c load address 0x080243b0
+.bss            0x20000268     0xc9a4 load address 0x080244f8
  *(.bss)
  *(.bss*)
  .bss.completed.1
@@ -24945,75 +24949,80 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 0x200098d0      0x110 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
                 0x200098d0                BSP_W25Q64JV
  .bss.Class_C2G_Communication
-                0x200099e0       0x18 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
+                0x200099e0       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
                 0x200099e0                Class_C2G_Communication
+ *fill*         0x200099fc        0x4 
  .bss.Class_LiftControl
-                0x200099f8       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
-                0x200099f8                Class_LiftControl
+                0x20009a00       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
+                0x20009a00                Class_LiftControl
  .bss.Motor_C620
-                0x20009a18      0xf60 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x20009a18                Motor_C620
+                0x20009a20      0xf60 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x20009a20                Motor_C620
  .bss.Motor_DM_6220
-                0x2000a978     0x10a0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000a978                Motor_DM_6220
+                0x2000a980     0x10a0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000a980                Motor_DM_6220
  .bss.Motor_DM_6216
-                0x2000ba18      0xc78 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ba18                Motor_DM_6216
+                0x2000ba20      0xc78 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ba20                Motor_DM_6216
  .bss.Steer_Chassis
-                0x2000c690      0x320 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000c690                Steer_Chassis
- .bss.Slope_VX  0x2000c9b0       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000c9b0                Slope_VX
- .bss.Slope_VY  0x2000c9cc       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000c9cc                Slope_VY
- .bss.Slope_VW  0x2000c9e8       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000c9e8                Slope_VW
- .bss.Slope_F1  0x2000ca04       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca04                Slope_F1
- .bss.Slope_F2  0x2000ca20       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca20                Slope_F2
- .bss.cmd_vx    0x2000ca3c        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca3c                cmd_vx
- .bss.cmd_vy    0x2000ca40        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca40                cmd_vy
+                0x2000c698      0x320 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000c698                Steer_Chassis
+ .bss.Slope_VX  0x2000c9b8       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000c9b8                Slope_VX
+ .bss.Slope_VY  0x2000c9d4       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000c9d4                Slope_VY
+ .bss.Slope_VW  0x2000c9f0       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000c9f0                Slope_VW
+ .bss.Slope_F1  0x2000ca0c       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca0c                Slope_F1
+ .bss.Slope_F2  0x2000ca28       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca28                Slope_F2
+ .bss.Slope_B   0x2000ca44       0x1c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca44                Slope_B
+ .bss.cmd_vx    0x2000ca60        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca60                cmd_vx
+ .bss.cmd_vy    0x2000ca64        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca64                cmd_vy
+ .bss.cmd_vw    0x2000ca68        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca68                cmd_vw
  .bss.chassis_vx
-                0x2000ca44        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca44                chassis_vx
+                0x2000ca6c        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca6c                chassis_vx
  .bss.chassis_vy
-                0x2000ca48        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca48                chassis_vy
+                0x2000ca70        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca70                chassis_vy
  .bss.chassis_vw
-                0x2000ca4c        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca4c                chassis_vw
+                0x2000ca74        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca74                chassis_vw
  .bss.init_finished
-                0x2000ca50        0x1 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
-                0x2000ca50                init_finished
- *fill*         0x2000ca51        0x3 
+                0x2000ca78        0x1 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca78                init_finished
+ *fill*         0x2000ca79        0x3 
  .bss._ZZ16Task1ms_CallbackE4mod2
-                0x2000ca54        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca7c        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss._ZZ16Task1ms_CallbackE5mod50
-                0x2000ca58        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca80        0x4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss._ZZ16Task1ms_CallbackE6mod100
-                0x2000ca5c        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca84        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss._ZZ16Task1ms_CallbackE6mod500
-                0x2000ca5e        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x2000ca86        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .bss._ZZ17Chassis_Task_FuncE4mod2
-                0x2000ca60        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- *fill*         0x2000ca62        0x2 
+                0x2000ca88        0x2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ *fill*         0x2000ca8a        0x2 
  .bss.DM_BMI088
-                0x2000ca64       0x2c CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
-                0x2000ca64                DM_BMI088
+                0x2000ca8c       0x2c CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x2000ca8c                DM_BMI088
  .bss._ZZ23DM_BMI088_Idle_CallbackPhtE6packet
-                0x2000ca90       0x18 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x2000cab8       0x18 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
  .bss._ZZ23DM_BMI088_Idle_CallbackPhtE8received
-                0x2000caa8        0x2 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- *fill*         0x2000caaa        0x2 
- .bss.__sf      0x2000caac      0x138 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-findfp.o)
-                0x2000caac                __sf
+                0x2000cad0        0x2 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ *fill*         0x2000cad2        0x2 
+ .bss.__sf      0x2000cad4      0x138 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-findfp.o)
+                0x2000cad4                __sf
  *(COMMON)
-                0x2000cbe4                        . = ALIGN (0x4)
-                0x2000cbe4                        _ebss = .
-                0x2000cbe4                        __bss_end__ = _ebss
+                0x2000cc0c                        . = ALIGN (0x4)
+                0x2000cc0c                        _ebss = .
+                0x2000cc0c                        __bss_end__ = _ebss
                 [!provide]                        PROVIDE (__bss_end = .)
                 [!provide]                        PROVIDE (__non_tls_bss_start = ADDR (.bss))
                 [!provide]                        PROVIDE (__bss_start = __tbss_start)
@@ -25051,16 +25060,16 @@ LOAD C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thum
                 0x30002a20                        _eram_d2 = .
 
 ._user_heap_stack
-                0x2000cbe4     0xc004
-                0x2000cbe8                        . = ALIGN (0x8)
- *fill*         0x2000cbe4        0x4 
+                0x2000cc0c     0xc004
+                0x2000cc10                        . = ALIGN (0x8)
+ *fill*         0x2000cc0c        0x4 
                 [!provide]                        PROVIDE (end = .)
-                0x2000cbe8                        PROVIDE (_end = .)
-                0x20014be8                        . = (. + _Min_Heap_Size)
- *fill*         0x2000cbe8     0x8000 
-                0x20018be8                        . = (. + _Min_Stack_Size)
- *fill*         0x20014be8     0x4000 
-                0x20018be8                        . = ALIGN (0x8)
+                0x2000cc10                        PROVIDE (_end = .)
+                0x20014c10                        . = (. + _Min_Heap_Size)
+ *fill*         0x2000cc10     0x8000 
+                0x20018c10                        . = (. + _Min_Stack_Size)
+ *fill*         0x20014c10     0x4000 
+                0x20018c10                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a:*(*)
@@ -25380,7 +25389,7 @@ LOAD linker stubs
  .comment       0x00000089       0x44 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
  .comment       0x00000089       0x44 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_info     0x00000000    0x8150d
+.debug_info     0x00000000    0x816c2
  .debug_info    0x00000000      0xbff cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_info    0x00000bff     0x2bae cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_info    0x000037ad     0x18c1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -25454,19 +25463,19 @@ LOAD linker stubs
  .debug_info    0x0005bbbe     0x2f72 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp.obj
  .debug_info    0x0005eb30     0x2f39 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
  .debug_info    0x00061a69     0x318b CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
- .debug_info    0x00064bf4     0x28d0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
- .debug_info    0x000674c4     0x2514 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
- .debug_info    0x000699d8     0x4364 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
- .debug_info    0x0006dd3c     0x463d CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
- .debug_info    0x00072379     0x74bb CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .debug_info    0x00079834     0x43fb CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .debug_info    0x0007dc2f     0x232e CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- .debug_info    0x0007ff5d      0x342 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
- .debug_info    0x0008029f      0x17f D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
- .debug_info    0x0008041e      0x17f D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
- .debug_info    0x0008059d      0xf70 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+ .debug_info    0x00064bf4     0x2933 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
+ .debug_info    0x00067527     0x25ab CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+ .debug_info    0x00069ad2     0x4364 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+ .debug_info    0x0006de36     0x463d CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+ .debug_info    0x00072473     0x7546 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .debug_info    0x000799b9     0x442b CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+ .debug_info    0x0007dde4     0x232e CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ .debug_info    0x00080112      0x342 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+ .debug_info    0x00080454      0x17f D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+ .debug_info    0x000805d3      0x17f D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+ .debug_info    0x00080752      0xf70 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_abbrev   0x00000000     0xdd79
+.debug_abbrev   0x00000000     0xdd90
  .debug_abbrev  0x00000000      0x153 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_abbrev  0x00000153      0x276 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_abbrev  0x000003c9      0x296 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -25541,18 +25550,18 @@ LOAD linker stubs
  .debug_abbrev  0x0000b0cf      0x477 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
  .debug_abbrev  0x0000b546      0x418 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
  .debug_abbrev  0x0000b95e      0x33c CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
- .debug_abbrev  0x0000bc9a      0x302 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
- .debug_abbrev  0x0000bf9c      0x524 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
- .debug_abbrev  0x0000c4c0      0x556 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
- .debug_abbrev  0x0000ca16      0x788 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .debug_abbrev  0x0000d19e      0x48b CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .debug_abbrev  0x0000d629      0x3af CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- .debug_abbrev  0x0000d9d8      0x163 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
- .debug_abbrev  0x0000db3b       0xc6 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
- .debug_abbrev  0x0000dc01       0xc6 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
- .debug_abbrev  0x0000dcc7       0xb2 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+ .debug_abbrev  0x0000bc9a      0x31a CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+ .debug_abbrev  0x0000bfb4      0x524 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+ .debug_abbrev  0x0000c4d8      0x556 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+ .debug_abbrev  0x0000ca2e      0x788 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .debug_abbrev  0x0000d1b6      0x48a CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+ .debug_abbrev  0x0000d640      0x3af CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ .debug_abbrev  0x0000d9ef      0x163 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+ .debug_abbrev  0x0000db52       0xc6 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+ .debug_abbrev  0x0000dc18       0xc6 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+ .debug_abbrev  0x0000dcde       0xb2 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_aranges  0x00000000     0x39f8
+.debug_aranges  0x00000000     0x3a00
  .debug_aranges
                 0x00000000       0x30 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_aranges
@@ -25702,28 +25711,28 @@ LOAD linker stubs
  .debug_aranges
                 0x000034b0       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
  .debug_aranges
-                0x000034d0       0x28 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+                0x000034d0       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
  .debug_aranges
-                0x000034f8      0x110 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x00003500      0x110 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
  .debug_aranges
-                0x00003608       0xf0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x00003610       0xf0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
  .debug_aranges
-                0x000036f8      0x1c8 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x00003700      0x1d0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .debug_aranges
-                0x000038c0       0x70 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x000038d0       0x68 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .debug_aranges
-                0x00003930       0x50 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x00003938       0x50 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
  .debug_aranges
-                0x00003980       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+                0x00003988       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
  .debug_aranges
-                0x000039a0       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+                0x000039a8       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
  .debug_aranges
-                0x000039c0       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+                0x000039c8       0x20 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
  .debug_aranges
-                0x000039e0       0x18 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+                0x000039e8       0x18 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
 .debug_rnglists
-                0x00000000     0x2c2e
+                0x00000000     0x2c34
  .debug_rnglists
                 0x00000000       0x21 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_rnglists
@@ -25873,23 +25882,23 @@ LOAD linker stubs
  .debug_rnglists
                 0x00002847       0x13 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
  .debug_rnglists
-                0x0000285a       0x1a CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+                0x0000285a       0x20 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
  .debug_rnglists
-                0x00002874       0xd7 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+                0x0000287a       0xd7 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
  .debug_rnglists
-                0x0000294b       0xbc CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+                0x00002951       0xbc CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
  .debug_rnglists
-                0x00002a07      0x15e CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+                0x00002a0d      0x164 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
  .debug_rnglists
-                0x00002b65       0x52 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+                0x00002b71       0x4c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
  .debug_rnglists
-                0x00002bb7       0x3b CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+                0x00002bbd       0x3b CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
  .debug_rnglists
-                0x00002bf2       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+                0x00002bf8       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
  .debug_rnglists
-                0x00002c06       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+                0x00002c0c       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
  .debug_rnglists
-                0x00002c1a       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+                0x00002c20       0x14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
 
 .debug_macro    0x00000000    0x5238e
  .debug_macro   0x00000000      0x324 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
@@ -26173,7 +26182,7 @@ LOAD linker stubs
  .debug_macro   0x00051f84      0x20a D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
  .debug_macro   0x0005218e      0x200 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_line     0x00000000    0x5ad01
+.debug_line     0x00000000    0x5ad7c
  .debug_line    0x00000000      0x9ab cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_line    0x000009ab     0x3fe4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_line    0x0000498f     0x1da4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -26248,105 +26257,105 @@ LOAD linker stubs
  .debug_line    0x0004b252      0xfbe CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
  .debug_line    0x0004c210     0x19fa CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
  .debug_line    0x0004dc0a     0x1706 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
- .debug_line    0x0004f310     0x15d2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
- .debug_line    0x000508e2     0x1e34 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
- .debug_line    0x00052716     0x1cea CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
- .debug_line    0x00054400     0x2988 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .debug_line    0x00056d88     0x1900 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .debug_line    0x00058688     0x1060 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- .debug_line    0x000596e8      0x6d2 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
- .debug_line    0x00059dba      0x538 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
- .debug_line    0x0005a2f2      0x535 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
- .debug_line    0x0005a827      0x4da D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+ .debug_line    0x0004f310     0x15fb CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+ .debug_line    0x0005090b     0x1e34 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+ .debug_line    0x0005273f     0x1cea CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+ .debug_line    0x00054429     0x29f6 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .debug_line    0x00056e1f     0x18e4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+ .debug_line    0x00058703     0x1060 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ .debug_line    0x00059763      0x6d2 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+ .debug_line    0x00059e35      0x538 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+ .debug_line    0x0005a36d      0x535 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+ .debug_line    0x0005a8a2      0x4da D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_str      0x00000000   0x19e966
- .debug_str     0x00000000   0x19e966 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+.debug_str      0x00000000   0x19ea0a
+ .debug_str     0x00000000   0x19ea0a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
                              0x16d430 (size before relaxing)
- .debug_str     0x0019e966   0x16e5b6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
- .debug_str     0x0019e966   0x16df63 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
- .debug_str     0x0019e966   0x16dbe7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c.obj
- .debug_str     0x0019e966   0x16d585 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c.obj
- .debug_str     0x0019e966   0x16d884 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c.obj
- .debug_str     0x0019e966   0x16d7b8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
- .debug_str     0x0019e966   0x16dcd0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
- .debug_str     0x0019e966   0x16d435 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
- .debug_str     0x0019e966   0x16db9f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
- .debug_str     0x0019e966   0x16d7b0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj
- .debug_str     0x0019e966   0x16d844 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
- .debug_str     0x0019e966   0x16dd95 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
- .debug_str     0x0019e966   0x16e474 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
- .debug_str     0x0019e966   0x16e499 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
- .debug_str     0x0019e966   0x16e3b9 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
- .debug_str     0x0019e966   0x16f239 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .debug_str     0x0019e966   0x16d0a3 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_iwdg.c.obj
- .debug_str     0x0019e966   0x16dea2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c.obj
- .debug_str     0x0019e966   0x16db3b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
- .debug_str     0x0019e966   0x16e358 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
- .debug_str     0x0019e966   0x16d918 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
- .debug_str     0x0019e966   0x16ecdb cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c.obj
- .debug_str     0x0019e966   0x16eb06 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c.obj
- .debug_str     0x0019e966   0x16e9db cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c.obj
- .debug_str     0x0019e966   0x16f3c6 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c.obj
- .debug_str     0x0019e966     0xadad cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
- .debug_str     0x0019e966     0xd823 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
- .debug_str     0x0019e966     0xe03f cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .debug_str     0x0019e966     0xdb0d cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .debug_str     0x0019e966   0x1764e4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
- .debug_str     0x0019e966     0xc5b2 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .debug_str     0x0019e966     0x9c29 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- .debug_str     0x0019e966   0x1703f4 CMakeFiles/Hero_2027.dir/USB_DEVICE/Target/usbd_conf.c.obj
- .debug_str     0x0019e966   0x16edc0 CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usb_device.c.obj
- .debug_str     0x0019e966   0x16e90c CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
- .debug_str     0x0019e966   0x16eddd CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_cdc_if.c.obj
- .debug_str     0x0019e966   0x173f88 CMakeFiles/Hero_2027.dir/Core/Src/main.c.obj
- .debug_str     0x0019e966   0x16d564 CMakeFiles/Hero_2027.dir/Core/Src/gpio.c.obj
- .debug_str     0x0019e966   0x172b9f CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
- .debug_str     0x0019e966   0x16dce7 CMakeFiles/Hero_2027.dir/Core/Src/adc.c.obj
- .debug_str     0x0019e966   0x16dca6 CMakeFiles/Hero_2027.dir/Core/Src/dma.c.obj
- .debug_str     0x0019e966   0x16e2f9 CMakeFiles/Hero_2027.dir/Core/Src/fdcan.c.obj
- .debug_str     0x0019e966   0x16d327 CMakeFiles/Hero_2027.dir/Core/Src/iwdg.c.obj
- .debug_str     0x0019e966   0x16dca7 CMakeFiles/Hero_2027.dir/Core/Src/mdma.c.obj
- .debug_str     0x0019e966   0x16e747 CMakeFiles/Hero_2027.dir/Core/Src/octospi.c.obj
- .debug_str     0x0019e966   0x16dee5 CMakeFiles/Hero_2027.dir/Core/Src/spi.c.obj
- .debug_str     0x0019e966   0x16e630 CMakeFiles/Hero_2027.dir/Core/Src/tim.c.obj
- .debug_str     0x0019e966   0x16e7d1 CMakeFiles/Hero_2027.dir/Core/Src/usart.c.obj
- .debug_str     0x0019e966   0x16eb4e CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_it.c.obj
- .debug_str     0x0019e966   0x16dc96 CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_hal_msp.c.obj
- .debug_str     0x0019e966   0x16e117 CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_str     0x0019e966       0x8c CMakeFiles/Hero_2027.dir/startup_stm32h723xx.s.obj
- .debug_str     0x0019e966    0x12e48 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
- .debug_str     0x0019e966   0x16eeef CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/PID/alg_pid.c.obj
- .debug_str     0x0019e966   0x16d515 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/SingWave/alg_sin.c.obj
- .debug_str     0x0019e966    0x12e40 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Slope/alg_slope.cpp.obj
- .debug_str     0x0019e966   0x1788df CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Feedforward/alg_fedfward.cpp.obj
- .debug_str     0x0019e966   0x178aba CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/SMC/alg_smc.cpp.obj
- .debug_str     0x0019e966   0x178249 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/CAN/drv_can.cpp.obj
- .debug_str     0x0019e966   0x177d1c CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/SPI/drv_spi.cpp.obj
- .debug_str     0x0019e966   0x1781cf CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/OSPI/drv_ospi.cpp.obj
- .debug_str     0x0019e966   0x177c7b CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/UART/drv_uart.cpp.obj
- .debug_str     0x0019e966   0x1780f6 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/CRSF/crsf.cpp.obj
- .debug_str     0x0019e966   0x17750d CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/ADC/drv_adc.cpp.obj
- .debug_str     0x0019e966   0x176d31 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/WDG/drv_wdg.cpp.obj
- .debug_str     0x0019e966   0x177792 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/System/Timestamp/sys_timestamp.cpp.obj
- .debug_str     0x0019e966   0x176f06 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Key/bsp_key.cpp.obj
- .debug_str     0x0019e966   0x1776b1 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Power/bsp_power.cpp.obj
- .debug_str     0x0019e966   0x17783c CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/WS2812/bsp_ws2812.cpp.obj
- .debug_str     0x0019e966   0x179d05 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp.obj
- .debug_str     0x0019e966   0x178c5f CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
- .debug_str     0x0019e966   0x179abe CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
- .debug_str     0x0019e966   0x17a590 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
- .debug_str     0x0019e966   0x179344 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
- .debug_str     0x0019e966   0x17aeff CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
- .debug_str     0x0019e966   0x17b66a CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
- .debug_str     0x0019e966   0x17f0ea CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .debug_str     0x0019e966   0x17bba0 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .debug_str     0x0019e966   0x177a72 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- .debug_str     0x0019e966     0x95f9 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
- .debug_str     0x0019e966     0x9b14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
- .debug_str     0x0019e966     0x9b14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
- .debug_str     0x0019e966     0xa2bb D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
+ .debug_str     0x0019ea0a   0x16e5b6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
+ .debug_str     0x0019ea0a   0x16df63 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
+ .debug_str     0x0019ea0a   0x16dbe7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c.obj
+ .debug_str     0x0019ea0a   0x16d585 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c.obj
+ .debug_str     0x0019ea0a   0x16d884 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c.obj
+ .debug_str     0x0019ea0a   0x16d7b8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
+ .debug_str     0x0019ea0a   0x16dcd0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
+ .debug_str     0x0019ea0a   0x16d435 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
+ .debug_str     0x0019ea0a   0x16db9f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+ .debug_str     0x0019ea0a   0x16d7b0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj
+ .debug_str     0x0019ea0a   0x16d844 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
+ .debug_str     0x0019ea0a   0x16dd95 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
+ .debug_str     0x0019ea0a   0x16e474 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+ .debug_str     0x0019ea0a   0x16e499 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
+ .debug_str     0x0019ea0a   0x16e3b9 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
+ .debug_str     0x0019ea0a   0x16f239 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .debug_str     0x0019ea0a   0x16d0a3 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_iwdg.c.obj
+ .debug_str     0x0019ea0a   0x16dea2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c.obj
+ .debug_str     0x0019ea0a   0x16db3b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+ .debug_str     0x0019ea0a   0x16e358 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+ .debug_str     0x0019ea0a   0x16d918 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+ .debug_str     0x0019ea0a   0x16ecdb cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c.obj
+ .debug_str     0x0019ea0a   0x16eb06 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c.obj
+ .debug_str     0x0019ea0a   0x16e9db cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c.obj
+ .debug_str     0x0019ea0a   0x16f3c6 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c.obj
+ .debug_str     0x0019ea0a     0xadad cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
+ .debug_str     0x0019ea0a     0xd823 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
+ .debug_str     0x0019ea0a     0xe03f cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .debug_str     0x0019ea0a     0xdb0d cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+ .debug_str     0x0019ea0a   0x1764e4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+ .debug_str     0x0019ea0a     0xc5b2 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .debug_str     0x0019ea0a     0x9c29 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ .debug_str     0x0019ea0a   0x1703f4 CMakeFiles/Hero_2027.dir/USB_DEVICE/Target/usbd_conf.c.obj
+ .debug_str     0x0019ea0a   0x16edc0 CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usb_device.c.obj
+ .debug_str     0x0019ea0a   0x16e90c CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_desc.c.obj
+ .debug_str     0x0019ea0a   0x16eddd CMakeFiles/Hero_2027.dir/USB_DEVICE/App/usbd_cdc_if.c.obj
+ .debug_str     0x0019ea0a   0x173f88 CMakeFiles/Hero_2027.dir/Core/Src/main.c.obj
+ .debug_str     0x0019ea0a   0x16d564 CMakeFiles/Hero_2027.dir/Core/Src/gpio.c.obj
+ .debug_str     0x0019ea0a   0x172b9f CMakeFiles/Hero_2027.dir/Core/Src/freertos.c.obj
+ .debug_str     0x0019ea0a   0x16dce7 CMakeFiles/Hero_2027.dir/Core/Src/adc.c.obj
+ .debug_str     0x0019ea0a   0x16dca6 CMakeFiles/Hero_2027.dir/Core/Src/dma.c.obj
+ .debug_str     0x0019ea0a   0x16e2f9 CMakeFiles/Hero_2027.dir/Core/Src/fdcan.c.obj
+ .debug_str     0x0019ea0a   0x16d327 CMakeFiles/Hero_2027.dir/Core/Src/iwdg.c.obj
+ .debug_str     0x0019ea0a   0x16dca7 CMakeFiles/Hero_2027.dir/Core/Src/mdma.c.obj
+ .debug_str     0x0019ea0a   0x16e747 CMakeFiles/Hero_2027.dir/Core/Src/octospi.c.obj
+ .debug_str     0x0019ea0a   0x16dee5 CMakeFiles/Hero_2027.dir/Core/Src/spi.c.obj
+ .debug_str     0x0019ea0a   0x16e630 CMakeFiles/Hero_2027.dir/Core/Src/tim.c.obj
+ .debug_str     0x0019ea0a   0x16e7d1 CMakeFiles/Hero_2027.dir/Core/Src/usart.c.obj
+ .debug_str     0x0019ea0a   0x16eb4e CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_it.c.obj
+ .debug_str     0x0019ea0a   0x16dc96 CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+ .debug_str     0x0019ea0a   0x16e117 CMakeFiles/Hero_2027.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+ .debug_str     0x0019ea0a       0x8c CMakeFiles/Hero_2027.dir/startup_stm32h723xx.s.obj
+ .debug_str     0x0019ea0a    0x12e48 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Basic/alg_basic.cpp.obj
+ .debug_str     0x0019ea0a   0x16eeef CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/PID/alg_pid.c.obj
+ .debug_str     0x0019ea0a   0x16d515 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/SingWave/alg_sin.c.obj
+ .debug_str     0x0019ea0a    0x12e40 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Slope/alg_slope.cpp.obj
+ .debug_str     0x0019ea0a   0x1788df CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/Feedforward/alg_fedfward.cpp.obj
+ .debug_str     0x0019ea0a   0x178aba CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Algorithm/SMC/alg_smc.cpp.obj
+ .debug_str     0x0019ea0a   0x178249 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/CAN/drv_can.cpp.obj
+ .debug_str     0x0019ea0a   0x177d1c CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/SPI/drv_spi.cpp.obj
+ .debug_str     0x0019ea0a   0x1781cf CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/OSPI/drv_ospi.cpp.obj
+ .debug_str     0x0019ea0a   0x177c7b CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/UART/drv_uart.cpp.obj
+ .debug_str     0x0019ea0a   0x1780f6 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/CRSF/crsf.cpp.obj
+ .debug_str     0x0019ea0a   0x17750d CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/ADC/drv_adc.cpp.obj
+ .debug_str     0x0019ea0a   0x176d31 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Driver/WDG/drv_wdg.cpp.obj
+ .debug_str     0x0019ea0a   0x177792 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/System/Timestamp/sys_timestamp.cpp.obj
+ .debug_str     0x0019ea0a   0x176f06 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Key/bsp_key.cpp.obj
+ .debug_str     0x0019ea0a   0x1776b1 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Power/bsp_power.cpp.obj
+ .debug_str     0x0019ea0a   0x17783c CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/WS2812/bsp_ws2812.cpp.obj
+ .debug_str     0x0019ea0a   0x179d05 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/Buzzer/bsp_buzzer.cpp.obj
+ .debug_str     0x0019ea0a   0x178c5f CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
+ .debug_str     0x0019ea0a   0x179abe CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
+ .debug_str     0x0019ea0a   0x17a63e CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
+ .debug_str     0x0019ea0a   0x1793f2 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+ .debug_str     0x0019ea0a   0x17aeff CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+ .debug_str     0x0019ea0a   0x17b66a CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+ .debug_str     0x0019ea0a   0x17f198 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .debug_str     0x0019ea0a   0x17bc3f CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+ .debug_str     0x0019ea0a   0x177a72 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ .debug_str     0x0019ea0a     0x95f9 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+ .debug_str     0x0019ea0a     0x9b14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+ .debug_str     0x0019ea0a     0x9b14 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+ .debug_str     0x0019ea0a     0xa2bb D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_common_tables.c.obj)
 
-.debug_frame    0x00000000     0xf668
+.debug_frame    0x00000000     0xf690
  .debug_frame   0x00000000       0x68 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_frame   0x00000068     0x121c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_frame   0x00001284      0x724 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -26420,35 +26429,35 @@ LOAD linker stubs
  .debug_frame   0x0000d77c      0x178 CMakeFiles/Hero_2027.dir/User_Files/2_Device/BSP/W25Q64JV/bsp_w25q64jv.cpp.obj
  .debug_frame   0x0000d8f4      0x258 CMakeFiles/Hero_2027.dir/User_Files/1_Middleware/Chassis_Control/Steer_Chassis/steer_control.cpp.obj
  .debug_frame   0x0000db4c       0x30 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/App_DataTransfer.cpp.obj
- .debug_frame   0x0000db7c       0x5c CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
- .debug_frame   0x0000dbd8      0x4b0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
- .debug_frame   0x0000e088      0x430 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
- .debug_frame   0x0000e4b8      0x824 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
- .debug_frame   0x0000ecdc      0x1cc CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
- .debug_frame   0x0000eea8      0x108 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
- .debug_frame   0x0000efb0       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
- .debug_frame   0x0000efe8       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
- .debug_frame   0x0000f020       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
- .debug_frame   0x0000f058       0x50 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-w_fmod.o)
- .debug_frame   0x0000f0a8       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_fmod.o)
- .debug_frame   0x0000f0ec       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_sqrt.o)
- .debug_frame   0x0000f130       0x5c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
- .debug_frame   0x0000f18c       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_expm1.o)
- .debug_frame   0x0000f1ac       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sinf.o)
- .debug_frame   0x0000f1f4       0x38 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-cosf.o)
- .debug_frame   0x0000f22c       0x98 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
- .debug_frame   0x0000f2c4       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_sqrt.o)
- .debug_frame   0x0000f2e4       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
- .debug_frame   0x0000f328       0x3c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
- .debug_frame   0x0000f364       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_fabs.o)
- .debug_frame   0x0000f384       0xac C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
- .debug_frame   0x0000f430       0x2c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x0000f45c       0x34 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
- .debug_frame   0x0000f490      0x144 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-findfp.o)
- .debug_frame   0x0000f5d4       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memset.o)
- .debug_frame   0x0000f5f4       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-errno.o)
- .debug_frame   0x0000f614       0x2c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-init.o)
- .debug_frame   0x0000f640       0x28 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x0000db7c       0x84 CMakeFiles/Hero_2027.dir/User_Files/3_App/Data_Transfer/B2B_communication/app_c2gcommun.cpp.obj
+ .debug_frame   0x0000dc00      0x4b0 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DJI/drv_motor_dji.cpp.obj
+ .debug_frame   0x0000e0b0      0x430 CMakeFiles/Hero_2027.dir/User_Files/2_Device/Motor/Motor_DM/drv_motor_dm.cpp.obj
+ .debug_frame   0x0000e4e0      0x84c CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_Task.cpp.obj
+ .debug_frame   0x0000ed2c      0x1a4 CMakeFiles/Hero_2027.dir/User_Files/3_App/Task/Chassis_Task/Chassis_LiftControl/Chassis_LiftControl.cpp.obj
+ .debug_frame   0x0000eed0      0x108 CMakeFiles/Hero_2027.dir/User_Files/2_Device/IMU/DM_BMI088/imu_dm_bmi0888.cpp.obj
+ .debug_frame   0x0000efd8       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_atan2_f32.c.obj)
+ .debug_frame   0x0000f010       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_cos_f32.c.obj)
+ .debug_frame   0x0000f048       0x38 D:/A New RM/2027_HeroProject/Hero_2027/User_Files/1_Middleware/DSP/Lib/Debug/libDSP_Library.a(arm_sin_f32.c.obj)
+ .debug_frame   0x0000f080       0x50 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-w_fmod.o)
+ .debug_frame   0x0000f0d0       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_fmod.o)
+ .debug_frame   0x0000f114       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-wf_sqrt.o)
+ .debug_frame   0x0000f158       0x5c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_tanh.o)
+ .debug_frame   0x0000f1b4       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_expm1.o)
+ .debug_frame   0x0000f1d4       0x48 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sinf.o)
+ .debug_frame   0x0000f21c       0x38 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-cosf.o)
+ .debug_frame   0x0000f254       0x98 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-math_errf.o)
+ .debug_frame   0x0000f2ec       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_sqrt.o)
+ .debug_frame   0x0000f30c       0x44 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-e_fmod.o)
+ .debug_frame   0x0000f350       0x3c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-ef_fmod.o)
+ .debug_frame   0x0000f38c       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a(libm_a-sf_fabs.o)
+ .debug_frame   0x0000f3ac       0xac C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x0000f458       0x2c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x0000f484       0x34 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x0000f4b8      0x144 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-findfp.o)
+ .debug_frame   0x0000f5fc       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memset.o)
+ .debug_frame   0x0000f61c       0x20 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-errno.o)
+ .debug_frame   0x0000f63c       0x2c C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-init.o)
+ .debug_frame   0x0000f668       0x28 C:/Users/25774/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
 
 .debug_line_str
                 0x00000000      0x156

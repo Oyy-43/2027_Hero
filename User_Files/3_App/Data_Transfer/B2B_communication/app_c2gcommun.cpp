@@ -47,5 +47,15 @@ void Class_B2B_Communication::unpacked_data(uint8_t *Buffer)
         G2C_Receiveddata1.Yaw_Angle += 2.0f * PI;
     }
 }
+
+void Class_B2B_Communication::unpacked_data2(uint8_t *Buffer)
+{
+    if (Buffer == nullptr)
+    {
+        return;
+    }
+
+    G2C_Receiveddata2.Left_Knob = static_cast<int16_t>((static_cast<uint16_t>(Buffer[0]) << 8) |static_cast<uint16_t>(Buffer[1]));
+}
 /* Function prototypes -------------------------------------------------------*/
 
