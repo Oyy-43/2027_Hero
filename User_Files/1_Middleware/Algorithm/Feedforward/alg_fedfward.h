@@ -31,6 +31,9 @@ public:
     void Init(const float __Max_Out, const float __J, const float __B, const float __F_c, const float __Eps, const float __Eps_min,
         const float __K, const float __Gama, const float __Gravity_Maxout);
 
+    void Reset(const float __Max_Out, const float __J, const float __B, const float __F_c, const float __Eps, const float __Eps_min,
+        const float __K, const float __Gama, const float __Gravity_Maxout);
+
     //进行前馈计算
     float Feedforward_Calculate(const float __Target_Accel, const float __Target_Omega,const float __Beta);
 private:

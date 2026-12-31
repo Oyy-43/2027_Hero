@@ -125,7 +125,7 @@ void Combine_FSM::Combine_FSM_Event_Update()
     State_time = Current_Time - Begin_Time;
     Event = Combine_Event_None;
 
-    if(State == Combine_State_DisSetZero && RC_Data_Transfer.Botton1_Event == TRIG_PRESSED_FREE)
+    if(State == Combine_State_DisSetZero && RC_Data_Transfer.Botton3_Event == TRIG_PRESSED_FREE)
     {
         Event = Combine_Event_SetZero;
     }
@@ -138,7 +138,7 @@ void Combine_FSM::Combine_FSM_Event_Update()
             Event = Combine_Event_Stock;
         }
     }
-    if(State == Combine_State_Combined && RC_Data_Transfer.Botton2_Event == TRIG_PRESSED_FREE)
+    if(State == Combine_State_Combined && RC_Data_Transfer.Botton4_Event == TRIG_PRESSED_FREE)
     {
         Event = Combine_Event_To_Free;
     }
@@ -146,7 +146,7 @@ void Combine_FSM::Combine_FSM_Event_Update()
     {
         Event = Combine_Event_FreeDone;
     }
-    if(State == Combine_State_Free &&  RC_Data_Transfer.Botton2_Event == TRIG_FREE_PRESSED)
+    if(State == Combine_State_Free &&  RC_Data_Transfer.Botton4_Event == TRIG_FREE_PRESSED)
     {
         Event = Combine_Event_To_Combined;
     }

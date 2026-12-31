@@ -36,6 +36,23 @@ void Feedforward::Init(const float __Max_Out, const float __J, const float __B, 
     Feedforward_Output = 0.0f;
 }
 
+void Feedforward::Reset(const float __Max_Out, const float __J, const float __B, const float __F_c, const float __Eps, const float __Eps_min,
+    const float __K, const float __Gama , const float __Gravity_Maxout)
+{
+    Max_Out = __Max_Out;
+    Joint_Parameters.J = __J;
+    Joint_Parameters.B = __B;
+    Joint_Parameters.F_c = __F_c;
+    Joint_Parameters.Eps = __Eps;
+    Joint_Parameters.Eps_min = __Eps_min;
+    Gravity_Parameters.K = __K;
+    Gravity_Parameters.Gama = __Gama;
+    Gravity_Parameters.Maxout = __Gravity_Maxout;
+    Gravity_Output = 0.0f;
+    Joint_Output = 0.0f;
+    Feedforward_Output = 0.0f;
+}
+
 float Feedforward::Feedforward_Calculate(const float __Target_Accel, const float __Target_Omega, const float __Beta)
 {
     if (!isfinite(__Target_Accel) || !isfinite(__Target_Omega) || !isfinite(__Beta))
