@@ -68,6 +68,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/EKF/alg_filter_ekf.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/Kalman/alg_filter_kalman.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/Low_Pass_Filter/
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Matrix/alg_matrix.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/DataTrans/alg_transData.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SingWave/alg_sin.c
@@ -75,6 +76,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Feedforward/alg_fedfward.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SMC/alg_smc.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Move_Planner/alg_motion_planner.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/Low_Pass_Filter/alg_Low_Pass.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CAN/drv_can.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/SPI/drv_spi.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/OSPI/drv_ospi.cpp    
@@ -123,6 +125,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Feedforward
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/SMC
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Move_Planner
+    ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Algorithm/Filter/Low_Pass_Filter
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/CAN
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/SPI
     ${CMAKE_CURRENT_SOURCE_DIR}/User_Files/1_Middleware/Driver/OSPI

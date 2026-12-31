@@ -7,6 +7,7 @@
 #include "1_Middleware/Algorithm/PID/alg_pid.h"
 #include "1_Middleware/Algorithm/Basic/alg_basic.h"
 #include "1_Middleware/Algorithm/Filter/Frequency/alg_filter_frequency.h"
+#include "1_Middleware/Algorithm/Filter/Low_Pass_Filter/alg_Low_Pass.h"
 #include "1_Middleware/Algorithm/SMC/alg_smc.h"
 #include "1_Middleware/Algorithm/Feedforward/alg_fedfward.h"
 
@@ -203,6 +204,8 @@ public:
     PID_TypeDef PID_Omega;
 
     Feedforward Feedforward_Cal;
+
+    Class_Low_Pass Order_Low_Pass;
 
     Class_SMC SMC;
 
